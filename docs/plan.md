@@ -1,0 +1,22 @@
+# Kế hoạch
+
+## Phase 0 — Chuẩn bị (không cần GPU)
+1. Quét toàn bộ 50 file `data/culture_trip/C*.json`: độ dài, số token CLIP/T5, dấu hiệu drift; xuất bảng.
+2. Chọn ~15 prompt dev từ complex (phủ số thực thể 2–7, loại thực thể, quan hệ; có cả prompt chứa thực thể trùng simple). Ghi vào `data/multi/dev15.txt`.
+3. Xác định nơi lưu ảnh tham chiếu thật và cách dựng "image bank theo thực thể" cho 141 thực thể (hỏi người dùng).
+4. Viết contract v3 cho dev15 (thực thể + quan hệ + confusables) và công cụ chấm theo thực thể.
+
+## Phase 1 — Pilot baseline (cần GPU, hỏi trước)
+Chạy A, I0, refs-only, SAVIER-naive trên dev15 × 2 generator × 3 seed. Đo ESR/AllEnt, BIND, LEAK, REG.
+Quyết định: nếu SAVIER-naive đã tốt → nhánh dự phòng; nếu hỏng → xác định H1–H6 nào đóng góp (ablation).
+
+## Phase 2 — SAVIER-M tối thiểu
+M0 + M1 + M2 + M3 rule-based, thực thi E-local (inpaint) trước; sau đó E-global nếu pilot cho thấy cần.
+
+## Phase 3 — Đánh giá đầy đủ
+Test ~35 prompt, ≥3 seed, nhãn người, judge thứ hai, ImageRAG, ablation nguồn ảnh.
+
+## Quyết định đang chờ
+- Vị trí ảnh tham chiếu + có đóng băng trước khi sinh không.
+- Máy GPU dùng để chạy (A100 thuê?).
+- Có thêm judge thứ hai nào.
