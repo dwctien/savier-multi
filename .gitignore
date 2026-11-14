@@ -8,3 +8,4 @@ outputs/
 .env
 !results/**/*.png
 !results/*.png
+results/
