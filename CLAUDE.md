@@ -14,8 +14,11 @@ hướng tới bài journal. Đây là bản clone từ `D:\Projects\SAVIER` (ta
   `ctig/agents/inpaint.py|vietrepair.py|copilot.py`, `scripts/run_arms.py`, `docs/HANDOFF.md`, `research/findings.md`).
   **Chỉ đọc, không sửa.** Cần gì thì copy/viết lại trong repo này.
 - `D:\Projects\SAVIER` — code public, giữ nguyên bản paper.
-- Ảnh tham chiếu (`selected/<pid>/`, `candidates/`) **không nằm trong repo**; vị trí thật chưa xác nhận (có thể trên máy GPU).
-  Hỏi người dùng trước khi giả định đường dẫn.
+- Ảnh tham chiếu bộ complex: `data/reference_images_complex/` (ảnh bị gitignore, không commit). `candidates/<pid>/` = top-20 Bing
+  theo prompt; `selected/<pid>/` = 3–4 ảnh tác giả chọn/tự tìm thêm. Ánh xạ ảnh→thực thể: `data/multi/ref_entity_map.json`.
+  **Đã đóng băng 2026-11-14** (`data/multi/ref_freeze_manifest.json`, sha256 từng ảnh): không sửa `selected/`.
+  Ảnh tham chiếu bộ simple vẫn chưa rõ vị trí; hỏi người dùng.
+- User study: không dùng ảnh `selected/` làm ảnh mẫu cho người chấm (vòng tròn); cần bộ riêng, không trùng.
 
 ## Cấu trúc
 - `savier/` — pipeline gốc: `agents.py` (Curator/Observer/Refiner + machine checks + `build_P1`), `pipeline.py`

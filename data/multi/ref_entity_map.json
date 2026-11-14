@@ -1,0 +1,2152 @@
+{
+ "version": 1,
+ "exported_at": "2026-11-14T14:37:03.314Z",
+ "source": "data/reference_images_complex/selected",
+ "note": "Ánh xạ ảnh selected → thực thể, gán tay bởi tác giả. Một ảnh có thể thuộc nhiều thực thể.",
+ "prompts": {
+  "C001": {
+   "entities": [
+    "ông đồ",
+    "thư pháp mực tàu",
+    "Văn Miếu - Quốc Tử Giám"
+   ],
+   "images": {
+    "01.jpg": [
+     "ông đồ",
+     "thư pháp mực tàu"
+    ],
+    "02.jpg": [
+     "ông đồ",
+     "thư pháp mực tàu"
+    ],
+    "03.jpg": [
+     "Văn Miếu - Quốc Tử Giám"
+    ],
+    "04.jpg": [
+     "Văn Miếu - Quốc Tử Giám"
+    ]
+   },
+   "entity_images": {
+    "ông đồ": [
+     "01.jpg",
+     "02.jpg"
+    ],
+    "thư pháp mực tàu": [
+     "01.jpg",
+     "02.jpg"
+    ],
+    "Văn Miếu - Quốc Tử Giám": [
+     "03.jpg",
+     "04.jpg"
+    ]
+   }
+  },
+  "C002": {
+   "entities": [
+    "áo bà ba",
+    "khăn rằn",
+    "chợ nổi"
+   ],
+   "images": {
+    "01.jpg": [
+     "chợ nổi"
+    ],
+    "02.png": [
+     "chợ nổi"
+    ],
+    "03.jpg": [
+     "áo bà ba",
+     "khăn rằn"
+    ],
+    "04.jpg": [
+     "áo bà ba",
+     "khăn rằn"
+    ]
+   },
+   "entity_images": {
+    "áo bà ba": [
+     "03.jpg",
+     "04.jpg"
+    ],
+    "khăn rằn": [
+     "03.jpg",
+     "04.jpg"
+    ],
+    "chợ nổi": [
+     "01.jpg",
+     "02.png"
+    ]
+   }
+  },
+  "C003": {
+   "entities": [
+    "múa rối nước",
+    "rối gỗ",
+    "thủy đình"
+   ],
+   "images": {
+    "01.jpg": [
+     "múa rối nước",
+     "rối gỗ",
+     "thủy đình"
+    ],
+    "02.jpg": [
+     "múa rối nước",
+     "rối gỗ",
+     "thủy đình"
+    ],
+    "03.jpg": [
+     "múa rối nước",
+     "rối gỗ",
+     "thủy đình"
+    ],
+    "04.jpg": [
+     "múa rối nước",
+     "rối gỗ",
+     "thủy đình"
+    ]
+   },
+   "entity_images": {
+    "múa rối nước": [
+     "01.jpg",
+     "02.jpg",
+     "03.jpg",
+     "04.jpg"
+    ],
+    "rối gỗ": [
+     "01.jpg",
+     "02.jpg",
+     "03.jpg",
+     "04.jpg"
+    ],
+    "thủy đình": [
+     "01.jpg",
+     "02.jpg",
+     "03.jpg",
+     "04.jpg"
+    ]
+   }
+  },
+  "C004": {
+   "entities": [
+    "váy xòe thổ cẩm H'Mông",
+    "cao nguyên đá Đồng Văn"
+   ],
+   "images": {
+    "01.webp": [
+     "váy xòe thổ cẩm H'Mông"
+    ],
+    "02.jpg": [
+     "váy xòe thổ cẩm H'Mông"
+    ],
+    "03.jpg": [
+     "cao nguyên đá Đồng Văn"
+    ],
+    "04.jpg": [
+     "cao nguyên đá Đồng Văn"
+    ]
+   },
+   "entity_images": {
+    "váy xòe thổ cẩm H'Mông": [
+     "01.webp",
+     "02.jpg"
+    ],
+    "cao nguyên đá Đồng Văn": [
+     "03.jpg",
+     "04.jpg"
+    ]
+   }
+  },
+  "C005": {
+   "entities": [
+    "nhã nhạc cung đình Huế",
+    "đàn nguyệt",
+    "trống bản",
+    "Điện Thái Hòa"
+   ],
+   "images": {
+    "01.jpg": [
+     "nhã nhạc cung đình Huế",
+     "Điện Thái Hòa"
+    ],
+    "02.webp": [
+     "nhã nhạc cung đình Huế",
+     "Điện Thái Hòa"
+    ],
+    "03.jpg": [
+     "nhã nhạc cung đình Huế",
+     "đàn nguyệt",
+     "trống bản"
+    ],
+    "04.jpg": [
+     "nhã nhạc cung đình Huế",
+     "đàn nguyệt",
+     "trống bản"
+    ]
+   },
+   "entity_images": {
+    "nhã nhạc cung đình Huế": [
+     "01.jpg",
+     "02.webp",
+     "03.jpg",
+     "04.jpg"
+    ],
+    "đàn nguyệt": [
+     "03.jpg",
+     "04.jpg"
+    ],
+    "trống bản": [
+     "03.jpg",
+     "04.jpg"
+    ],
+    "Điện Thái Hòa": [
+     "01.jpg",
+     "02.webp"
+    ]
+   }
+  },
+  "C006": {
+   "entities": [
+    "bánh chưng",
+    "Tết Nguyên Đán",
+    "cành đào",
+    "mâm ngũ quả"
+   ],
+   "images": {
+    "01.jpg": [
+     "bánh chưng",
+     "Tết Nguyên Đán"
+    ],
+    "02.jpg": [
+     "bánh chưng",
+     "Tết Nguyên Đán"
+    ],
+    "03.jpg": [
+     "Tết Nguyên Đán",
+     "cành đào",
+     "mâm ngũ quả"
+    ],
+    "04.jpeg": [
+     "Tết Nguyên Đán",
+     "cành đào",
+     "mâm ngũ quả"
+    ]
+   },
+   "entity_images": {
+    "bánh chưng": [
+     "01.jpg",
+     "02.jpg"
+    ],
+    "Tết Nguyên Đán": [
+     "01.jpg",
+     "02.jpg",
+     "03.jpg",
+     "04.jpeg"
+    ],
+    "cành đào": [
+     "03.jpg",
+     "04.jpeg"
+    ],
+    "mâm ngũ quả": [
+     "03.jpg",
+     "04.jpeg"
+    ]
+   }
+  },
+  "C007": {
+   "entities": [
+    "ruộng bậc thang Mù Cang Chải",
+    "liềm gặt lúa",
+    "bó lúa"
+   ],
+   "images": {
+    "01.jpeg": [
+     "ruộng bậc thang Mù Cang Chải"
+    ],
+    "02.jpg": [
+     "ruộng bậc thang Mù Cang Chải"
+    ],
+    "03.jpg": [
+     "ruộng bậc thang Mù Cang Chải",
+     "bó lúa"
+    ],
+    "04.webp": [
+     "ruộng bậc thang Mù Cang Chải"
+    ]
+   },
+   "entity_images": {
+    "ruộng bậc thang Mù Cang Chải": [
+     "01.jpeg",
+     "02.jpg",
+     "03.jpg",
+     "04.webp"
+    ],
+    "liềm gặt lúa": [],
+    "bó lúa": [
+     "03.jpg"
+    ]
+   }
+  },
+  "C008": {
+   "entities": [
+    "hội Lim",
+    "hát quan họ",
+    "áo tứ thân",
+    "nón quai thao",
+    "áo the",
+    "khăn xếp",
+    "thuyền rồng"
+   ],
+   "images": {
+    "01.jpg": [
+     "hội Lim",
+     "hát quan họ",
+     "áo tứ thân",
+     "nón quai thao",
+     "áo the",
+     "khăn xếp",
+     "thuyền rồng"
+    ],
+    "02.jpg": [
+     "hội Lim",
+     "hát quan họ",
+     "áo tứ thân",
+     "nón quai thao",
+     "áo the",
+     "khăn xếp",
+     "thuyền rồng"
+    ],
+    "03.jpg": [
+     "hội Lim",
+     "hát quan họ",
+     "áo tứ thân",
+     "nón quai thao",
+     "áo the",
+     "khăn xếp",
+     "thuyền rồng"
+    ],
+    "04.jpg": [
+     "hội Lim",
+     "hát quan họ",
+     "áo tứ thân",
+     "nón quai thao",
+     "áo the",
+     "khăn xếp",
+     "thuyền rồng"
+    ]
+   },
+   "entity_images": {
+    "hội Lim": [
+     "01.jpg",
+     "02.jpg",
+     "03.jpg",
+     "04.jpg"
+    ],
+    "hát quan họ": [
+     "01.jpg",
+     "02.jpg",
+     "03.jpg",
+     "04.jpg"
+    ],
+    "áo tứ thân": [
+     "01.jpg",
+     "02.jpg",
+     "03.jpg",
+     "04.jpg"
+    ],
+    "nón quai thao": [
+     "01.jpg",
+     "02.jpg",
+     "03.jpg",
+     "04.jpg"
+    ],
+    "áo the": [
+     "01.jpg",
+     "02.jpg",
+     "03.jpg",
+     "04.jpg"
+    ],
+    "khăn xếp": [
+     "01.jpg",
+     "02.jpg",
+     "03.jpg",
+     "04.jpg"
+    ],
+    "thuyền rồng": [
+     "01.jpg",
+     "02.jpg",
+     "03.jpg",
+     "04.jpg"
+    ]
+   }
+  },
+  "C009": {
+   "entities": [
+    "cốm",
+    "gói lá sen",
+    "cối đá chày gỗ",
+    "rơm nếp"
+   ],
+   "images": {
+    "01.jpg": [
+     "cốm",
+     "gói lá sen",
+     "rơm nếp"
+    ],
+    "02.jpg": [
+     "cốm",
+     "gói lá sen",
+     "rơm nếp"
+    ],
+    "03.png": [
+     "cốm",
+     "gói lá sen"
+    ],
+    "04.jpg": [
+     "cốm",
+     "cối đá chày gỗ"
+    ]
+   },
+   "entity_images": {
+    "cốm": [
+     "01.jpg",
+     "02.jpg",
+     "03.png",
+     "04.jpg"
+    ],
+    "gói lá sen": [
+     "01.jpg",
+     "02.jpg",
+     "03.png"
+    ],
+    "cối đá chày gỗ": [
+     "04.jpg"
+    ],
+    "rơm nếp": [
+     "01.jpg",
+     "02.jpg"
+    ]
+   }
+  },
+  "C010": {
+   "entities": [
+    "lễ hội Katê",
+    "áo dài Chăm",
+    "khăn matra",
+    "tháp Po Klong Garai"
+   ],
+   "images": {
+    "01.jpg": [
+     "lễ hội Katê",
+     "áo dài Chăm",
+     "khăn matra"
+    ],
+    "02.webp": [
+     "lễ hội Katê",
+     "áo dài Chăm",
+     "khăn matra"
+    ],
+    "03.jpg": [
+     "lễ hội Katê",
+     "áo dài Chăm",
+     "khăn matra",
+     "tháp Po Klong Garai"
+    ],
+    "04.jpg": [
+     "lễ hội Katê",
+     "áo dài Chăm",
+     "khăn matra",
+     "tháp Po Klong Garai"
+    ]
+   },
+   "entity_images": {
+    "lễ hội Katê": [
+     "01.jpg",
+     "02.webp",
+     "03.jpg",
+     "04.jpg"
+    ],
+    "áo dài Chăm": [
+     "01.jpg",
+     "02.webp",
+     "03.jpg",
+     "04.jpg"
+    ],
+    "khăn matra": [
+     "01.jpg",
+     "02.webp",
+     "03.jpg",
+     "04.jpg"
+    ],
+    "tháp Po Klong Garai": [
+     "03.jpg",
+     "04.jpg"
+    ]
+   }
+  },
+  "C011": {
+   "entities": [
+    "đờn ca tài tử",
+    "đàn kìm",
+    "đàn cò",
+    "vườn cây trái miệt vườn"
+   ],
+   "images": {
+    "01.jpg": [
+     "đờn ca tài tử",
+     "đàn kìm",
+     "đàn cò"
+    ],
+    "02.jpg": [
+     "đờn ca tài tử",
+     "đàn kìm",
+     "đàn cò"
+    ],
+    "03.jpg": [
+     "đờn ca tài tử",
+     "đàn kìm",
+     "đàn cò"
+    ]
+   },
+   "entity_images": {
+    "đờn ca tài tử": [
+     "01.jpg",
+     "02.jpg",
+     "03.jpg"
+    ],
+    "đàn kìm": [
+     "01.jpg",
+     "02.jpg",
+     "03.jpg"
+    ],
+    "đàn cò": [
+     "01.jpg",
+     "02.jpg",
+     "03.jpg"
+    ],
+    "vườn cây trái miệt vườn": []
+   }
+  },
+  "C012": {
+   "entities": [
+    "bánh xèo",
+    "bếp củi chảo gang",
+    "rau sống"
+   ],
+   "images": {
+    "01.webp": [
+     "bánh xèo",
+     "bếp củi chảo gang"
+    ],
+    "02.jpeg": [
+     "bánh xèo",
+     "bếp củi chảo gang"
+    ],
+    "03.jpg": [
+     "bánh xèo",
+     "rau sống"
+    ],
+    "04.jpg": [
+     "bánh xèo",
+     "rau sống"
+    ]
+   },
+   "entity_images": {
+    "bánh xèo": [
+     "01.webp",
+     "02.jpeg",
+     "03.jpg",
+     "04.jpg"
+    ],
+    "bếp củi chảo gang": [
+     "01.webp",
+     "02.jpeg"
+    ],
+    "rau sống": [
+     "03.jpg",
+     "04.jpg"
+    ]
+   }
+  },
+  "C013": {
+   "entities": [
+    "tranh Đông Hồ",
+    "ván khắc gỗ",
+    "giấy điệp"
+   ],
+   "images": {
+    "01.jpg": [
+     "tranh Đông Hồ",
+     "giấy điệp"
+    ],
+    "02.jpeg": [
+     "tranh Đông Hồ",
+     "giấy điệp"
+    ],
+    "03.jpg": [
+     "tranh Đông Hồ",
+     "ván khắc gỗ",
+     "giấy điệp"
+    ],
+    "04.jpg": [
+     "tranh Đông Hồ",
+     "ván khắc gỗ",
+     "giấy điệp"
+    ]
+   },
+   "entity_images": {
+    "tranh Đông Hồ": [
+     "01.jpg",
+     "02.jpeg",
+     "03.jpg",
+     "04.jpg"
+    ],
+    "ván khắc gỗ": [
+     "03.jpg",
+     "04.jpg"
+    ],
+    "giấy điệp": [
+     "01.jpg",
+     "02.jpeg",
+     "03.jpg",
+     "04.jpg"
+    ]
+   }
+  },
+  "C014": {
+   "entities": [
+    "áo dài",
+    "xe đạp",
+    "hàng cây phượng"
+   ],
+   "images": {
+    "01.webp": [
+     "áo dài",
+     "xe đạp",
+     "hàng cây phượng"
+    ],
+    "02.jpg": [
+     "áo dài",
+     "xe đạp",
+     "hàng cây phượng"
+    ],
+    "03.webp": [
+     "áo dài",
+     "xe đạp",
+     "hàng cây phượng"
+    ],
+    "04.jpg": [
+     "áo dài",
+     "xe đạp",
+     "hàng cây phượng"
+    ]
+   },
+   "entity_images": {
+    "áo dài": [
+     "01.webp",
+     "02.jpg",
+     "03.webp",
+     "04.jpg"
+    ],
+    "xe đạp": [
+     "01.webp",
+     "02.jpg",
+     "03.webp",
+     "04.jpg"
+    ],
+    "hàng cây phượng": [
+     "01.webp",
+     "02.jpg",
+     "03.webp",
+     "04.jpg"
+    ]
+   }
+  },
+  "C015": {
+   "entities": [
+    "lễ ăn hỏi",
+    "tráp sơn đỏ trầu cau",
+    "bánh phu thê"
+   ],
+   "images": {
+    "01.webp": [
+     "lễ ăn hỏi",
+     "tráp sơn đỏ trầu cau",
+     "bánh phu thê"
+    ],
+    "02.jpg": [
+     "lễ ăn hỏi",
+     "tráp sơn đỏ trầu cau",
+     "bánh phu thê"
+    ],
+    "03.jpg": [
+     "lễ ăn hỏi",
+     "tráp sơn đỏ trầu cau"
+    ],
+    "04.jpg": [
+     "lễ ăn hỏi",
+     "tráp sơn đỏ trầu cau"
+    ]
+   },
+   "entity_images": {
+    "lễ ăn hỏi": [
+     "01.webp",
+     "02.jpg",
+     "03.jpg",
+     "04.jpg"
+    ],
+    "tráp sơn đỏ trầu cau": [
+     "01.webp",
+     "02.jpg",
+     "03.jpg",
+     "04.jpg"
+    ],
+    "bánh phu thê": [
+     "01.webp",
+     "02.jpg"
+    ]
+   }
+  },
+  "C016": {
+   "entities": [
+    "hát bội",
+    "vẽ mặt tuồng",
+    "đình làng",
+    "trống chầu"
+   ],
+   "images": {
+    "01.jpeg": [
+     "hát bội",
+     "vẽ mặt tuồng"
+    ],
+    "02.jpg": [
+     "hát bội",
+     "vẽ mặt tuồng"
+    ],
+    "03.jpg": [
+     "hát bội",
+     "vẽ mặt tuồng"
+    ],
+    "04.jpg": [
+     "trống chầu"
+    ]
+   },
+   "entity_images": {
+    "hát bội": [
+     "01.jpeg",
+     "02.jpg",
+     "03.jpg"
+    ],
+    "vẽ mặt tuồng": [
+     "01.jpeg",
+     "02.jpg",
+     "03.jpg"
+    ],
+    "đình làng": [],
+    "trống chầu": [
+     "04.jpg"
+    ]
+   }
+  },
+  "C017": {
+   "entities": [
+    "mì Quảng",
+    "bánh tráng mè",
+    "quán ăn bình dân"
+   ],
+   "images": {
+    "01.jpeg": [
+     "mì Quảng",
+     "bánh tráng mè"
+    ],
+    "02.jpg": [
+     "mì Quảng",
+     "bánh tráng mè"
+    ],
+    "03.png": [
+     "mì Quảng",
+     "bánh tráng mè"
+    ]
+   },
+   "entity_images": {
+    "mì Quảng": [
+     "01.jpeg",
+     "02.jpg",
+     "03.png"
+    ],
+    "bánh tráng mè": [
+     "01.jpeg",
+     "02.jpg",
+     "03.png"
+    ],
+    "quán ăn bình dân": []
+   }
+  },
+  "C018": {
+   "entities": [
+    "đồi chè",
+    "hái chè",
+    "sọt tre",
+    "trang phục truyền thống H'Mông"
+   ],
+   "images": {
+    "01.jpg": [
+     "đồi chè",
+     "hái chè",
+     "sọt tre",
+     "trang phục truyền thống H'Mông"
+    ],
+    "02.jpg": [
+     "đồi chè",
+     "hái chè",
+     "sọt tre",
+     "trang phục truyền thống H'Mông"
+    ],
+    "03.jpg": [
+     "đồi chè",
+     "hái chè",
+     "sọt tre",
+     "trang phục truyền thống H'Mông"
+    ],
+    "04.jpg": [
+     "đồi chè",
+     "hái chè",
+     "sọt tre",
+     "trang phục truyền thống H'Mông"
+    ]
+   },
+   "entity_images": {
+    "đồi chè": [
+     "01.jpg",
+     "02.jpg",
+     "03.jpg",
+     "04.jpg"
+    ],
+    "hái chè": [
+     "01.jpg",
+     "02.jpg",
+     "03.jpg",
+     "04.jpg"
+    ],
+    "sọt tre": [
+     "01.jpg",
+     "02.jpg",
+     "03.jpg",
+     "04.jpg"
+    ],
+    "trang phục truyền thống H'Mông": [
+     "01.jpg",
+     "02.jpg",
+     "03.jpg",
+     "04.jpg"
+    ]
+   }
+  },
+  "C019": {
+   "entities": [
+    "ca trù",
+    "phách tre",
+    "đàn đáy",
+    "trống chầu quan viên",
+    "áo dài the",
+    "khăn vấn"
+   ],
+   "images": {
+    "01.jpg": [
+     "ca trù",
+     "phách tre",
+     "đàn đáy",
+     "trống chầu quan viên",
+     "áo dài the",
+     "khăn vấn"
+    ],
+    "02.webp": [
+     "ca trù",
+     "phách tre",
+     "đàn đáy",
+     "trống chầu quan viên",
+     "áo dài the",
+     "khăn vấn"
+    ],
+    "03.jpg": [
+     "ca trù",
+     "phách tre",
+     "đàn đáy",
+     "trống chầu quan viên",
+     "áo dài the",
+     "khăn vấn"
+    ],
+    "04.jpg": [
+     "ca trù",
+     "phách tre",
+     "đàn đáy",
+     "trống chầu quan viên",
+     "áo dài the",
+     "khăn vấn"
+    ]
+   },
+   "entity_images": {
+    "ca trù": [
+     "01.jpg",
+     "02.webp",
+     "03.jpg",
+     "04.jpg"
+    ],
+    "phách tre": [
+     "01.jpg",
+     "02.webp",
+     "03.jpg",
+     "04.jpg"
+    ],
+    "đàn đáy": [
+     "01.jpg",
+     "02.webp",
+     "03.jpg",
+     "04.jpg"
+    ],
+    "trống chầu quan viên": [
+     "01.jpg",
+     "02.webp",
+     "03.jpg",
+     "04.jpg"
+    ],
+    "áo dài the": [
+     "01.jpg",
+     "02.webp",
+     "03.jpg",
+     "04.jpg"
+    ],
+    "khăn vấn": [
+     "01.jpg",
+     "02.webp",
+     "03.jpg",
+     "04.jpg"
+    ]
+   }
+  },
+  "C020": {
+   "entities": [
+    "bánh tét",
+    "nhân đậu xanh thịt mỡ"
+   ],
+   "images": {
+    "01.jpg": [
+     "bánh tét"
+    ],
+    "02.jpg": [
+     "bánh tét"
+    ],
+    "03.jpg": [
+     "bánh tét",
+     "nhân đậu xanh thịt mỡ"
+    ],
+    "04.jpg": [
+     "bánh tét",
+     "nhân đậu xanh thịt mỡ"
+    ]
+   },
+   "entity_images": {
+    "bánh tét": [
+     "01.jpg",
+     "02.jpg",
+     "03.jpg",
+     "04.jpg"
+    ],
+    "nhân đậu xanh thịt mỡ": [
+     "03.jpg",
+     "04.jpg"
+    ]
+   }
+  },
+  "C021": {
+   "entities": [
+    "nón lá",
+    "áo nâu",
+    "Tràng An"
+   ],
+   "images": {
+    "01.webp": [
+     "Tràng An"
+    ],
+    "02.webp": [
+     "nón lá",
+     "Tràng An"
+    ],
+    "03.jpg": [
+     "Tràng An"
+    ],
+    "04.jpg": [
+     "nón lá",
+     "Tràng An"
+    ]
+   },
+   "entity_images": {
+    "nón lá": [
+     "02.webp",
+     "04.jpg"
+    ],
+    "áo nâu": [],
+    "Tràng An": [
+     "01.webp",
+     "02.webp",
+     "03.jpg",
+     "04.jpg"
+    ]
+   }
+  },
+  "C022": {
+   "entities": [
+    "đàn t'rưng",
+    "trang phục thổ cẩm Gia Rai"
+   ],
+   "images": {
+    "01.jpg": [
+     "đàn t'rưng",
+     "trang phục thổ cẩm Gia Rai"
+    ],
+    "02.jpg": [
+     "đàn t'rưng",
+     "trang phục thổ cẩm Gia Rai"
+    ],
+    "03.jpg": [
+     "đàn t'rưng",
+     "trang phục thổ cẩm Gia Rai"
+    ],
+    "04.jpg": [
+     "đàn t'rưng",
+     "trang phục thổ cẩm Gia Rai"
+    ]
+   },
+   "entity_images": {
+    "đàn t'rưng": [
+     "01.jpg",
+     "02.jpg",
+     "03.jpg",
+     "04.jpg"
+    ],
+    "trang phục thổ cẩm Gia Rai": [
+     "01.jpg",
+     "02.jpg",
+     "03.jpg",
+     "04.jpg"
+    ]
+   }
+  },
+  "C023": {
+   "entities": [
+    "nước mắm Phú Quốc",
+    "thùng gỗ ủ chượp",
+    "biển đảo Phú Quốc"
+   ],
+   "images": {
+    "01.webp": [
+     "nước mắm Phú Quốc",
+     "thùng gỗ ủ chượp"
+    ],
+    "02.jpg": [
+     "nước mắm Phú Quốc",
+     "thùng gỗ ủ chượp"
+    ],
+    "03.webp": [
+     "nước mắm Phú Quốc",
+     "thùng gỗ ủ chượp"
+    ],
+    "04.jpg": [
+     "nước mắm Phú Quốc",
+     "thùng gỗ ủ chượp"
+    ]
+   },
+   "entity_images": {
+    "nước mắm Phú Quốc": [
+     "01.webp",
+     "02.jpg",
+     "03.webp",
+     "04.jpg"
+    ],
+    "thùng gỗ ủ chượp": [
+     "01.webp",
+     "02.jpg",
+     "03.webp",
+     "04.jpg"
+    ],
+    "biển đảo Phú Quốc": []
+   }
+  },
+  "C024": {
+   "entities": [
+    "làm gốm",
+    "lò bầu gạch cổ"
+   ],
+   "images": {
+    "01.jpg": [
+     "làm gốm"
+    ],
+    "02.png": [
+     "làm gốm"
+    ],
+    "03.jpg": [
+     "lò bầu gạch cổ"
+    ],
+    "04.jpg": [
+     "lò bầu gạch cổ"
+    ]
+   },
+   "entity_images": {
+    "làm gốm": [
+     "01.jpg",
+     "02.png"
+    ],
+    "lò bầu gạch cổ": [
+     "03.jpg",
+     "04.jpg"
+    ]
+   }
+  },
+  "C025": {
+   "entities": [
+    "xích lô",
+    "Nhà thờ Lớn Hà Nội"
+   ],
+   "images": {
+    "01.jpg": [
+     "xích lô",
+     "Nhà thờ Lớn Hà Nội"
+    ],
+    "02.webp": [
+     "xích lô",
+     "Nhà thờ Lớn Hà Nội"
+    ],
+    "03.jpg": [
+     "xích lô",
+     "Nhà thờ Lớn Hà Nội"
+    ]
+   },
+   "entity_images": {
+    "xích lô": [
+     "01.jpg",
+     "02.webp",
+     "03.jpg"
+    ],
+    "Nhà thờ Lớn Hà Nội": [
+     "01.jpg",
+     "02.webp",
+     "03.jpg"
+    ]
+   }
+  },
+  "C026": {
+   "entities": [
+    "cải lương",
+    "phục trang cải lương",
+    "mão hoa cải lương"
+   ],
+   "images": {
+    "01.jpg": [
+     "cải lương",
+     "phục trang cải lương",
+     "mão hoa cải lương"
+    ],
+    "02.webp": [
+     "cải lương",
+     "phục trang cải lương",
+     "mão hoa cải lương"
+    ],
+    "03.jpg": [
+     "cải lương",
+     "phục trang cải lương",
+     "mão hoa cải lương"
+    ],
+    "04.webp": [
+     "cải lương",
+     "phục trang cải lương",
+     "mão hoa cải lương"
+    ]
+   },
+   "entity_images": {
+    "cải lương": [
+     "01.jpg",
+     "02.webp",
+     "03.jpg",
+     "04.webp"
+    ],
+    "phục trang cải lương": [
+     "01.jpg",
+     "02.webp",
+     "03.jpg",
+     "04.webp"
+    ],
+    "mão hoa cải lương": [
+     "01.jpg",
+     "02.webp",
+     "03.jpg",
+     "04.webp"
+    ]
+   }
+  },
+  "C027": {
+   "entities": [
+    "làng hương",
+    "bó chân hương"
+   ],
+   "images": {
+    "01.jpg": [
+     "làng hương",
+     "bó chân hương"
+    ],
+    "02.jpg": [
+     "làng hương",
+     "bó chân hương"
+    ],
+    "03.png": [
+     "làng hương",
+     "bó chân hương"
+    ],
+    "04.jpg": [
+     "làng hương",
+     "bó chân hương"
+    ]
+   },
+   "entity_images": {
+    "làng hương": [
+     "01.jpg",
+     "02.jpg",
+     "03.png",
+     "04.jpg"
+    ],
+    "bó chân hương": [
+     "01.jpg",
+     "02.jpg",
+     "03.png",
+     "04.jpg"
+    ]
+   }
+  },
+  "C028": {
+   "entities": [
+    "ruộng muối",
+    "cào muối gỗ",
+    "ụ muối"
+   ],
+   "images": {
+    "01.jpg": [
+     "ruộng muối",
+     "cào muối gỗ",
+     "ụ muối"
+    ],
+    "02.webp": [
+     "ruộng muối",
+     "cào muối gỗ",
+     "ụ muối"
+    ],
+    "03.webp": [
+     "ruộng muối",
+     "cào muối gỗ",
+     "ụ muối"
+    ],
+    "04.jpg": [
+     "ruộng muối",
+     "cào muối gỗ",
+     "ụ muối"
+    ]
+   },
+   "entity_images": {
+    "ruộng muối": [
+     "01.jpg",
+     "02.webp",
+     "03.webp",
+     "04.jpg"
+    ],
+    "cào muối gỗ": [
+     "01.jpg",
+     "02.webp",
+     "03.webp",
+     "04.jpg"
+    ],
+    "ụ muối": [
+     "01.jpg",
+     "02.webp",
+     "03.webp",
+     "04.jpg"
+    ]
+   }
+  },
+  "C029": {
+   "entities": [
+    "áo dài nam",
+    "khăn xếp",
+    "đàn bầu"
+   ],
+   "images": {
+    "01.webp": [
+     "áo dài nam",
+     "khăn xếp",
+     "đàn bầu"
+    ],
+    "02.webp": [
+     "áo dài nam",
+     "khăn xếp",
+     "đàn bầu"
+    ],
+    "03.jpg": [
+     "đàn bầu"
+    ],
+    "04.webp": [
+     "áo dài nam",
+     "đàn bầu"
+    ]
+   },
+   "entity_images": {
+    "áo dài nam": [
+     "01.webp",
+     "02.webp",
+     "04.webp"
+    ],
+    "khăn xếp": [
+     "01.webp",
+     "02.webp"
+    ],
+    "đàn bầu": [
+     "01.webp",
+     "02.webp",
+     "03.jpg",
+     "04.webp"
+    ]
+   }
+  },
+  "C030": {
+   "entities": [
+    "cầu Long Biên",
+    "sông Hồng"
+   ],
+   "images": {
+    "01.jpg": [
+     "cầu Long Biên",
+     "sông Hồng"
+    ],
+    "02.webp": [
+     "cầu Long Biên",
+     "sông Hồng"
+    ],
+    "03.webp": [
+     "cầu Long Biên",
+     "sông Hồng"
+    ],
+    "04.webp": [
+     "cầu Long Biên"
+    ]
+   },
+   "entity_images": {
+    "cầu Long Biên": [
+     "01.jpg",
+     "02.webp",
+     "03.webp",
+     "04.webp"
+    ],
+    "sông Hồng": [
+     "01.jpg",
+     "02.webp",
+     "03.webp"
+    ]
+   }
+  },
+  "C031": {
+   "entities": [
+    "tranh Hàng Trống",
+    "tranh Ngũ Hổ",
+    "tô màu bút lông"
+   ],
+   "images": {
+    "01.jpg": [
+     "tranh Hàng Trống",
+     "tô màu bút lông"
+    ],
+    "02.png": [
+     "tranh Hàng Trống",
+     "tô màu bút lông"
+    ],
+    "03.jpg": [
+     "tranh Hàng Trống",
+     "tô màu bút lông"
+    ],
+    "04.jpg": [
+     "tranh Hàng Trống",
+     "tô màu bút lông"
+    ]
+   },
+   "entity_images": {
+    "tranh Hàng Trống": [
+     "01.jpg",
+     "02.png",
+     "03.jpg",
+     "04.jpg"
+    ],
+    "tranh Ngũ Hổ": [],
+    "tô màu bút lông": [
+     "01.jpg",
+     "02.png",
+     "03.jpg",
+     "04.jpg"
+    ]
+   }
+  },
+  "C032": {
+   "entities": [
+    "nón lá",
+    "gánh hàng rong"
+   ],
+   "images": {
+    "01.jpg": [
+     "nón lá",
+     "gánh hàng rong"
+    ],
+    "02.png": [
+     "nón lá",
+     "gánh hàng rong"
+    ],
+    "03.jpg": [
+     "nón lá",
+     "gánh hàng rong"
+    ],
+    "04.jpeg": [
+     "nón lá",
+     "gánh hàng rong"
+    ]
+   },
+   "entity_images": {
+    "nón lá": [
+     "01.jpg",
+     "02.png",
+     "03.jpg",
+     "04.jpeg"
+    ],
+    "gánh hàng rong": [
+     "01.jpg",
+     "02.png",
+     "03.jpg",
+     "04.jpeg"
+    ]
+   }
+  },
+  "C033": {
+   "entities": [
+    "phở bò",
+    "rau thơm"
+   ],
+   "images": {
+    "01.jpg": [
+     "phở bò",
+     "rau thơm"
+    ],
+    "02.jpg": [
+     "phở bò",
+     "rau thơm"
+    ],
+    "03.png": [
+     "phở bò",
+     "rau thơm"
+    ]
+   },
+   "entity_images": {
+    "phở bò": [
+     "01.jpg",
+     "02.jpg",
+     "03.png"
+    ],
+    "rau thơm": [
+     "01.jpg",
+     "02.jpg",
+     "03.png"
+    ]
+   }
+  },
+  "C034": {
+   "entities": [
+    "bánh mì",
+    "xe đẩy bán hàng rong"
+   ],
+   "images": {
+    "01.jpg": [
+     "bánh mì"
+    ],
+    "02.jpg": [
+     "bánh mì"
+    ],
+    "03.webp": [
+     "bánh mì",
+     "xe đẩy bán hàng rong"
+    ],
+    "04.webp": [
+     "bánh mì",
+     "xe đẩy bán hàng rong"
+    ]
+   },
+   "entity_images": {
+    "bánh mì": [
+     "01.jpg",
+     "02.jpg",
+     "03.webp",
+     "04.webp"
+    ],
+    "xe đẩy bán hàng rong": [
+     "03.webp",
+     "04.webp"
+    ]
+   }
+  },
+  "C035": {
+   "entities": [
+    "đèn lồng lụa Hội An",
+    "phố cổ Hội An"
+   ],
+   "images": {
+    "01.png": [
+     "đèn lồng lụa Hội An",
+     "phố cổ Hội An"
+    ],
+    "02.jpg": [
+     "đèn lồng lụa Hội An",
+     "phố cổ Hội An"
+    ],
+    "03.jpg": [
+     "đèn lồng lụa Hội An",
+     "phố cổ Hội An"
+    ],
+    "04.jpg": [
+     "đèn lồng lụa Hội An",
+     "phố cổ Hội An"
+    ]
+   },
+   "entity_images": {
+    "đèn lồng lụa Hội An": [
+     "01.png",
+     "02.jpg",
+     "03.jpg",
+     "04.jpg"
+    ],
+    "phố cổ Hội An": [
+     "01.png",
+     "02.jpg",
+     "03.jpg",
+     "04.jpg"
+    ]
+   }
+  },
+  "C036": {
+   "entities": [
+    "cồng chiêng Tây Nguyên",
+    "nhà rông Tây Nguyên"
+   ],
+   "images": {
+    "01.jpg": [
+     "cồng chiêng Tây Nguyên",
+     "nhà rông Tây Nguyên"
+    ],
+    "02.jpg": [
+     "cồng chiêng Tây Nguyên",
+     "nhà rông Tây Nguyên"
+    ],
+    "03.jpg": [
+     "cồng chiêng Tây Nguyên",
+     "nhà rông Tây Nguyên"
+    ],
+    "04.jpeg": [
+     "cồng chiêng Tây Nguyên"
+    ]
+   },
+   "entity_images": {
+    "cồng chiêng Tây Nguyên": [
+     "01.jpg",
+     "02.jpg",
+     "03.jpg",
+     "04.jpeg"
+    ],
+    "nhà rông Tây Nguyên": [
+     "01.jpg",
+     "02.jpg",
+     "03.jpg"
+    ]
+   }
+  },
+  "C037": {
+   "entities": [
+    "đèn ông sao",
+    "Tết Trung Thu"
+   ],
+   "images": {
+    "01.png": [
+     "đèn ông sao",
+     "Tết Trung Thu"
+    ],
+    "02.jpg": [
+     "đèn ông sao",
+     "Tết Trung Thu"
+    ],
+    "03.webp": [
+     "đèn ông sao",
+     "Tết Trung Thu"
+    ],
+    "04.webp": [
+     "đèn ông sao",
+     "Tết Trung Thu"
+    ]
+   },
+   "entity_images": {
+    "đèn ông sao": [
+     "01.png",
+     "02.jpg",
+     "03.webp",
+     "04.webp"
+    ],
+    "Tết Trung Thu": [
+     "01.png",
+     "02.jpg",
+     "03.webp",
+     "04.webp"
+    ]
+   }
+  },
+  "C038": {
+   "entities": [
+    "áo dài",
+    "đàn tranh"
+   ],
+   "images": {
+    "01.webp": [
+     "áo dài",
+     "đàn tranh"
+    ],
+    "02.jpg": [
+     "áo dài",
+     "đàn tranh"
+    ],
+    "03.jpg": [
+     "áo dài",
+     "đàn tranh"
+    ],
+    "04.jpg": [
+     "áo dài",
+     "đàn tranh"
+    ]
+   },
+   "entity_images": {
+    "áo dài": [
+     "01.webp",
+     "02.jpg",
+     "03.jpg",
+     "04.jpg"
+    ],
+    "đàn tranh": [
+     "01.webp",
+     "02.jpg",
+     "03.jpg",
+     "04.jpg"
+    ]
+   }
+  },
+  "C039": {
+   "entities": [
+    "áo the khăn xếp",
+    "đọc văn tế",
+    "bàn thờ gia tiên"
+   ],
+   "images": {
+    "01.jpg": [
+     "áo the khăn xếp",
+     "bàn thờ gia tiên"
+    ],
+    "02.webp": [
+     "đọc văn tế",
+     "bàn thờ gia tiên"
+    ],
+    "03.jpg": [
+     "bàn thờ gia tiên"
+    ],
+    "04.webp": [
+     "bàn thờ gia tiên"
+    ]
+   },
+   "entity_images": {
+    "áo the khăn xếp": [
+     "01.jpg"
+    ],
+    "đọc văn tế": [
+     "02.webp"
+    ],
+    "bàn thờ gia tiên": [
+     "01.jpg",
+     "02.webp",
+     "03.jpg",
+     "04.webp"
+    ]
+   }
+  },
+  "C040": {
+   "entities": [
+    "áo dài cô dâu chú rể",
+    "mâm quả phủ khăn đỏ",
+    "lễ ăn hỏi"
+   ],
+   "images": {
+    "01.png": [
+     "áo dài cô dâu chú rể",
+     "lễ ăn hỏi"
+    ],
+    "02.jpg": [
+     "áo dài cô dâu chú rể",
+     "lễ ăn hỏi"
+    ],
+    "03.jpg": [
+     "mâm quả phủ khăn đỏ",
+     "lễ ăn hỏi"
+    ],
+    "04.jpg": [
+     "mâm quả phủ khăn đỏ",
+     "lễ ăn hỏi"
+    ]
+   },
+   "entity_images": {
+    "áo dài cô dâu chú rể": [
+     "01.png",
+     "02.jpg"
+    ],
+    "mâm quả phủ khăn đỏ": [
+     "03.jpg",
+     "04.jpg"
+    ],
+    "lễ ăn hỏi": [
+     "01.png",
+     "02.jpg",
+     "03.jpg",
+     "04.jpg"
+    ]
+   }
+  },
+  "C041": {
+   "entities": [
+    "chèo thuyền thúng",
+    "làng chài"
+   ],
+   "images": {
+    "01.jpg": [
+     "chèo thuyền thúng",
+     "làng chài"
+    ],
+    "02.jpg": [
+     "chèo thuyền thúng",
+     "làng chài"
+    ],
+    "03.jpg": [
+     "chèo thuyền thúng",
+     "làng chài"
+    ],
+    "04.jpg": [
+     "chèo thuyền thúng",
+     "làng chài"
+    ]
+   },
+   "entity_images": {
+    "chèo thuyền thúng": [
+     "01.jpg",
+     "02.jpg",
+     "03.jpg",
+     "04.jpg"
+    ],
+    "làng chài": [
+     "01.jpg",
+     "02.jpg",
+     "03.jpg",
+     "04.jpg"
+    ]
+   }
+  },
+  "C042": {
+   "entities": [
+    "Tháp Rùa",
+    "hồ Hoàn Kiếm"
+   ],
+   "images": {
+    "01.jpg": [
+     "Tháp Rùa",
+     "hồ Hoàn Kiếm"
+    ],
+    "02.jpeg": [
+     "Tháp Rùa",
+     "hồ Hoàn Kiếm"
+    ],
+    "03.jpg": [
+     "Tháp Rùa",
+     "hồ Hoàn Kiếm"
+    ],
+    "04.jpeg": [
+     "Tháp Rùa",
+     "hồ Hoàn Kiếm"
+    ]
+   },
+   "entity_images": {
+    "Tháp Rùa": [
+     "01.jpg",
+     "02.jpeg",
+     "03.jpg",
+     "04.jpeg"
+    ],
+    "hồ Hoàn Kiếm": [
+     "01.jpg",
+     "02.jpeg",
+     "03.jpg",
+     "04.jpeg"
+    ]
+   }
+  },
+  "C043": {
+   "entities": [
+    "vịnh Hạ Long",
+    "thuyền buồm cánh dơi"
+   ],
+   "images": {
+    "01.jpg": [
+     "vịnh Hạ Long",
+     "thuyền buồm cánh dơi"
+    ],
+    "02.webp": [
+     "vịnh Hạ Long",
+     "thuyền buồm cánh dơi"
+    ],
+    "03.webp": [
+     "vịnh Hạ Long",
+     "thuyền buồm cánh dơi"
+    ],
+    "04.webp": [
+     "vịnh Hạ Long"
+    ]
+   },
+   "entity_images": {
+    "vịnh Hạ Long": [
+     "01.jpg",
+     "02.webp",
+     "03.webp",
+     "04.webp"
+    ],
+    "thuyền buồm cánh dơi": [
+     "01.jpg",
+     "02.webp",
+     "03.webp"
+    ]
+   }
+  },
+  "C044": {
+   "entities": [
+    "múa lân",
+    "ông Địa",
+    "quạt mo",
+    "sân đình"
+   ],
+   "images": {
+    "01.jpg": [
+     "múa lân",
+     "ông Địa",
+     "quạt mo"
+    ],
+    "02.jpg": [
+     "múa lân",
+     "ông Địa",
+     "quạt mo"
+    ],
+    "03.jpg": [
+     "múa lân",
+     "ông Địa",
+     "quạt mo"
+    ],
+    "04.jpg": [
+     "múa lân",
+     "ông Địa",
+     "quạt mo"
+    ]
+   },
+   "entity_images": {
+    "múa lân": [
+     "01.jpg",
+     "02.jpg",
+     "03.jpg",
+     "04.jpg"
+    ],
+    "ông Địa": [
+     "01.jpg",
+     "02.jpg",
+     "03.jpg",
+     "04.jpg"
+    ],
+    "quạt mo": [
+     "01.jpg",
+     "02.jpg",
+     "03.jpg",
+     "04.jpg"
+    ],
+    "sân đình": []
+   }
+  },
+  "C045": {
+   "entities": [
+    "bao lì xì đỏ",
+    "chúc Tết",
+    "Tết Nguyên Đán"
+   ],
+   "images": {
+    "01.webp": [
+     "bao lì xì đỏ",
+     "chúc Tết",
+     "Tết Nguyên Đán"
+    ],
+    "02.jpeg": [
+     "bao lì xì đỏ",
+     "chúc Tết",
+     "Tết Nguyên Đán"
+    ],
+    "03.jpg": [
+     "bao lì xì đỏ",
+     "chúc Tết",
+     "Tết Nguyên Đán"
+    ],
+    "04.jpeg": [
+     "bao lì xì đỏ",
+     "chúc Tết",
+     "Tết Nguyên Đán"
+    ]
+   },
+   "entity_images": {
+    "bao lì xì đỏ": [
+     "01.webp",
+     "02.jpeg",
+     "03.jpg",
+     "04.jpeg"
+    ],
+    "chúc Tết": [
+     "01.webp",
+     "02.jpeg",
+     "03.jpg",
+     "04.jpeg"
+    ],
+    "Tết Nguyên Đán": [
+     "01.webp",
+     "02.jpeg",
+     "03.jpg",
+     "04.jpeg"
+    ]
+   }
+  },
+  "C046": {
+   "entities": [
+    "hát then",
+    "đàn tính",
+    "áo chàm người Tày",
+    "nhà sàn"
+   ],
+   "images": {
+    "01.jpg": [
+     "hát then",
+     "đàn tính",
+     "áo chàm người Tày",
+     "nhà sàn"
+    ],
+    "02.jpg": [
+     "hát then",
+     "đàn tính",
+     "áo chàm người Tày",
+     "nhà sàn"
+    ],
+    "03.jpg": [
+     "hát then",
+     "đàn tính",
+     "áo chàm người Tày"
+    ],
+    "04.jpg": [
+     "hát then",
+     "đàn tính",
+     "áo chàm người Tày",
+     "nhà sàn"
+    ]
+   },
+   "entity_images": {
+    "hát then": [
+     "01.jpg",
+     "02.jpg",
+     "03.jpg",
+     "04.jpg"
+    ],
+    "đàn tính": [
+     "01.jpg",
+     "02.jpg",
+     "03.jpg",
+     "04.jpg"
+    ],
+    "áo chàm người Tày": [
+     "01.jpg",
+     "02.jpg",
+     "03.jpg",
+     "04.jpg"
+    ],
+    "nhà sàn": [
+     "01.jpg",
+     "02.jpg",
+     "04.jpg"
+    ]
+   }
+  },
+  "C047": {
+   "entities": [
+    "dệt thổ cẩm",
+    "khung cửi gỗ",
+    "khăn piêu"
+   ],
+   "images": {
+    "01.jpg": [
+     "khăn piêu"
+    ],
+    "02.jpg": [
+     "khung cửi gỗ",
+     "khăn piêu"
+    ],
+    "03.jpg": [
+     "khung cửi gỗ",
+     "khăn piêu"
+    ],
+    "04.webp": [
+     "khăn piêu"
+    ]
+   },
+   "entity_images": {
+    "dệt thổ cẩm": [],
+    "khung cửi gỗ": [
+     "02.jpg",
+     "03.jpg"
+    ],
+    "khăn piêu": [
+     "01.jpg",
+     "02.jpg",
+     "03.jpg",
+     "04.webp"
+    ]
+   }
+  },
+  "C048": {
+   "entities": [
+    "gỏi cuốn",
+    "bánh tráng",
+    "tương đen đậu phộng"
+   ],
+   "images": {
+    "01.jpg": [
+     "gỏi cuốn",
+     "bánh tráng",
+     "tương đen đậu phộng"
+    ],
+    "02.jpg": [
+     "gỏi cuốn",
+     "bánh tráng",
+     "tương đen đậu phộng"
+    ],
+    "03.jpg": [
+     "gỏi cuốn",
+     "bánh tráng",
+     "tương đen đậu phộng"
+    ],
+    "04.webp": [
+     "gỏi cuốn",
+     "bánh tráng",
+     "tương đen đậu phộng"
+    ]
+   },
+   "entity_images": {
+    "gỏi cuốn": [
+     "01.jpg",
+     "02.jpg",
+     "03.jpg",
+     "04.webp"
+    ],
+    "bánh tráng": [
+     "01.jpg",
+     "02.jpg",
+     "03.jpg",
+     "04.webp"
+    ],
+    "tương đen đậu phộng": [
+     "01.jpg",
+     "02.jpg",
+     "03.jpg",
+     "04.webp"
+    ]
+   }
+  },
+  "C049": {
+   "entities": [
+    "áo dài",
+    "Chùa Cầu Hội An"
+   ],
+   "images": {
+    "01.jpg": [
+     "áo dài",
+     "Chùa Cầu Hội An"
+    ],
+    "02.jpg": [
+     "áo dài",
+     "Chùa Cầu Hội An"
+    ],
+    "03.jpg": [
+     "áo dài",
+     "Chùa Cầu Hội An"
+    ],
+    "04.jpg": [
+     "Chùa Cầu Hội An"
+    ]
+   },
+   "entity_images": {
+    "áo dài": [
+     "01.jpg",
+     "02.jpg",
+     "03.jpg"
+    ],
+    "Chùa Cầu Hội An": [
+     "01.jpg",
+     "02.jpg",
+     "03.jpg",
+     "04.jpg"
+    ]
+   }
+  },
+  "C050": {
+   "entities": [
+    "mâm cỗ Trung Thu",
+    "bánh nướng"
+   ],
+   "images": {
+    "01.png": [
+     "bánh nướng"
+    ],
+    "02.jpg": [
+     "mâm cỗ Trung Thu",
+     "bánh nướng"
+    ],
+    "03.jpg": [
+     "mâm cỗ Trung Thu",
+     "bánh nướng"
+    ],
+    "04.jpg": [
+     "mâm cỗ Trung Thu",
+     "bánh nướng"
+    ]
+   },
+   "entity_images": {
+    "mâm cỗ Trung Thu": [
+     "02.jpg",
+     "03.jpg",
+     "04.jpg"
+    ],
+    "bánh nướng": [
+     "01.png",
+     "02.jpg",
+     "03.jpg",
+     "04.jpg"
+    ]
+   }
+  }
+ }
+}

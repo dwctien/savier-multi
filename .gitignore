@@ -4,6 +4,9 @@ runs/
 outputs/
 *.png
 *.jpg
+*.jpeg
+*.webp
+*.gif
 !docs/*.png
 .env
 !results/**/*.png

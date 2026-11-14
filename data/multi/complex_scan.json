@@ -1,0 +1,1525 @@
+[
+ {
+  "id": "C001",
+  "n_ent": 3,
+  "entities": [
+   "ông đồ",
+   "thư pháp mực tàu",
+   "Văn Miếu - Quốc Tử Giám"
+  ],
+  "shared_with_simple": [
+   "Văn Miếu - Quốc Tử Giám"
+  ],
+  "categories": [
+   "Customs & Rituals",
+   "Architecture & Landmark"
+  ],
+  "words_p0": 25,
+  "words_exp": 213,
+  "clip_tok": 290,
+  "t5_tok": 326,
+  "ent_cov": 0.67,
+  "ent_missing": [
+   "thư pháp mực tàu"
+  ],
+  "p0_keep": 0.47,
+  "nonvis": 12,
+  "foreign": 0,
+  "years": 0,
+  "cjk": 0,
+  "scene_keep": 0.42,
+  "ct_seconds": 1183.0
+ },
+ {
+  "id": "C002",
+  "n_ent": 3,
+  "entities": [
+   "áo bà ba",
+   "khăn rằn",
+   "chợ nổi"
+  ],
+  "shared_with_simple": [
+   "khăn rằn",
+   "chợ nổi"
+  ],
+  "categories": [
+   "Clothing",
+   "Everyday Life & Trades"
+  ],
+  "words_p0": 26,
+  "words_exp": 251,
+  "clip_tok": 355,
+  "t5_tok": 387,
+  "ent_cov": 1.0,
+  "ent_missing": [],
+  "p0_keep": 0.67,
+  "nonvis": 10,
+  "foreign": 0,
+  "years": 0,
+  "cjk": 0,
+  "scene_keep": 0.58,
+  "ct_seconds": 384.1
+ },
+ {
+  "id": "C003",
+  "n_ent": 3,
+  "entities": [
+   "múa rối nước",
+   "rối gỗ",
+   "thủy đình"
+  ],
+  "shared_with_simple": [
+   "múa rối nước"
+  ],
+  "categories": [
+   "Arts & Music",
+   "Architecture & Landmark"
+  ],
+  "words_p0": 25,
+  "words_exp": 113,
+  "clip_tok": 151,
+  "t5_tok": 171,
+  "ent_cov": 0.33,
+  "ent_missing": [
+   "múa rối nước",
+   "rối gỗ"
+  ],
+  "p0_keep": 0.64,
+  "nonvis": 6,
+  "foreign": 0,
+  "years": 0,
+  "cjk": 0,
+  "scene_keep": 0.53,
+  "ct_seconds": 857.5
+ },
+ {
+  "id": "C004",
+  "n_ent": 2,
+  "entities": [
+   "váy xòe thổ cẩm H'Mông",
+   "cao nguyên đá Đồng Văn"
+  ],
+  "shared_with_simple": [],
+  "categories": [
+   "Clothing",
+   "Landscape"
+  ],
+  "words_p0": 20,
+  "words_exp": 312,
+  "clip_tok": 429,
+  "t5_tok": 484,
+  "ent_cov": 0.0,
+  "ent_missing": [
+   "váy xòe thổ cẩm H'Mông",
+   "cao nguyên đá Đồng Văn"
+  ],
+  "p0_keep": 0.93,
+  "nonvis": 26,
+  "foreign": 1,
+  "years": 0,
+  "cjk": 0,
+  "scene_keep": 0.92,
+  "ct_seconds": 970.3
+ },
+ {
+  "id": "C005",
+  "n_ent": 4,
+  "entities": [
+   "nhã nhạc cung đình Huế",
+   "đàn nguyệt",
+   "trống bản",
+   "Điện Thái Hòa"
+  ],
+  "shared_with_simple": [
+   "nhã nhạc cung đình Huế"
+  ],
+  "categories": [
+   "Arts & Music",
+   "Architecture & Landmark"
+  ],
+  "words_p0": 23,
+  "words_exp": 161,
+  "clip_tok": 219,
+  "t5_tok": 238,
+  "ent_cov": 0.75,
+  "ent_missing": [
+   "nhã nhạc cung đình Huế"
+  ],
+  "p0_keep": 0.47,
+  "nonvis": 7,
+  "foreign": 0,
+  "years": 0,
+  "cjk": 0,
+  "scene_keep": 0.47,
+  "ct_seconds": 713.2
+ },
+ {
+  "id": "C006",
+  "n_ent": 4,
+  "entities": [
+   "bánh chưng",
+   "Tết Nguyên Đán",
+   "cành đào",
+   "mâm ngũ quả"
+  ],
+  "shared_with_simple": [
+   "bánh chưng",
+   "cành đào"
+  ],
+  "categories": [
+   "Food & Drink",
+   "Festival"
+  ],
+  "words_p0": 34,
+  "words_exp": 248,
+  "clip_tok": 355,
+  "t5_tok": 392,
+  "ent_cov": 1.0,
+  "ent_missing": [],
+  "p0_keep": 0.61,
+  "nonvis": 8,
+  "foreign": 0,
+  "years": 0,
+  "cjk": 0,
+  "scene_keep": 0.65,
+  "ct_seconds": 1239.0
+ },
+ {
+  "id": "C007",
+  "n_ent": 3,
+  "entities": [
+   "ruộng bậc thang Mù Cang Chải",
+   "liềm gặt lúa",
+   "bó lúa"
+  ],
+  "shared_with_simple": [],
+  "categories": [
+   "Landscape",
+   "Everyday Life & Trades"
+  ],
+  "words_p0": 25,
+  "words_exp": 100,
+  "clip_tok": 125,
+  "t5_tok": 148,
+  "ent_cov": 0.33,
+  "ent_missing": [
+   "ruộng bậc thang Mù Cang Chải",
+   "liềm gặt lúa"
+  ],
+  "p0_keep": 0.79,
+  "nonvis": 2,
+  "foreign": 0,
+  "years": 0,
+  "cjk": 0,
+  "scene_keep": 0.71,
+  "ct_seconds": 688.5
+ },
+ {
+  "id": "C008",
+  "n_ent": 7,
+  "entities": [
+   "hội Lim",
+   "hát quan họ",
+   "áo tứ thân",
+   "nón quai thao",
+   "áo the",
+   "khăn xếp",
+   "thuyền rồng"
+  ],
+  "shared_with_simple": [
+   "hát quan họ",
+   "áo tứ thân",
+   "nón quai thao"
+  ],
+  "categories": [
+   "Festival",
+   "Arts & Music",
+   "Clothing"
+  ],
+  "words_p0": 36,
+  "words_exp": 226,
+  "clip_tok": 304,
+  "t5_tok": 357,
+  "ent_cov": 0.14,
+  "ent_missing": [
+   "hội Lim",
+   "hát quan họ",
+   "áo tứ thân",
+   "nón quai thao",
+   "áo the",
+   "thuyền rồng"
+  ],
+  "p0_keep": 0.14,
+  "nonvis": 6,
+  "foreign": 0,
+  "years": 0,
+  "cjk": 0,
+  "scene_keep": 0.13,
+  "ct_seconds": 2115.3
+ },
+ {
+  "id": "C009",
+  "n_ent": 4,
+  "entities": [
+   "cốm",
+   "gói lá sen",
+   "cối đá chày gỗ",
+   "rơm nếp"
+  ],
+  "shared_with_simple": [
+   "cốm"
+  ],
+  "categories": [
+   "Food & Drink",
+   "Everyday Life & Trades"
+  ],
+  "words_p0": 26,
+  "words_exp": 281,
+  "clip_tok": 367,
+  "t5_tok": 404,
+  "ent_cov": 0.5,
+  "ent_missing": [
+   "gói lá sen",
+   "cối đá chày gỗ"
+  ],
+  "p0_keep": 0.57,
+  "nonvis": 12,
+  "foreign": 2,
+  "years": 0,
+  "cjk": 0,
+  "scene_keep": 0.27,
+  "ct_seconds": 1309.4
+ },
+ {
+  "id": "C010",
+  "n_ent": 4,
+  "entities": [
+   "lễ hội Katê",
+   "áo dài Chăm",
+   "khăn matra",
+   "tháp Po Klong Garai"
+  ],
+  "shared_with_simple": [],
+  "categories": [
+   "Festival",
+   "Clothing",
+   "Architecture & Landmark"
+  ],
+  "words_p0": 25,
+  "words_exp": 117,
+  "clip_tok": 153,
+  "t5_tok": 174,
+  "ent_cov": 0.75,
+  "ent_missing": [
+   "lễ hội Katê"
+  ],
+  "p0_keep": 0.64,
+  "nonvis": 6,
+  "foreign": 0,
+  "years": 0,
+  "cjk": 0,
+  "scene_keep": 0.67,
+  "ct_seconds": 1406.8
+ },
+ {
+  "id": "C011",
+  "n_ent": 4,
+  "entities": [
+   "đờn ca tài tử",
+   "đàn kìm",
+   "đàn cò",
+   "vườn cây trái miệt vườn"
+  ],
+  "shared_with_simple": [],
+  "categories": [
+   "Arts & Music",
+   "Landscape"
+  ],
+  "words_p0": 36,
+  "words_exp": 245,
+  "clip_tok": 356,
+  "t5_tok": 405,
+  "ent_cov": 0.75,
+  "ent_missing": [
+   "vườn cây trái miệt vườn"
+  ],
+  "p0_keep": 0.42,
+  "nonvis": 6,
+  "foreign": 1,
+  "years": 0,
+  "cjk": 0,
+  "scene_keep": 0.53,
+  "ct_seconds": 1292.9
+ },
+ {
+  "id": "C012",
+  "n_ent": 3,
+  "entities": [
+   "bánh xèo",
+   "bếp củi chảo gang",
+   "rau sống"
+  ],
+  "shared_with_simple": [],
+  "categories": [
+   "Food & Drink",
+   "Everyday Life & Trades"
+  ],
+  "words_p0": 27,
+  "words_exp": 238,
+  "clip_tok": 316,
+  "t5_tok": 358,
+  "ent_cov": 0.67,
+  "ent_missing": [
+   "bếp củi chảo gang"
+  ],
+  "p0_keep": 0.71,
+  "nonvis": 6,
+  "foreign": 1,
+  "years": 0,
+  "cjk": 0,
+  "scene_keep": 0.76,
+  "ct_seconds": 1229.0
+ },
+ {
+  "id": "C013",
+  "n_ent": 3,
+  "entities": [
+   "tranh Đông Hồ",
+   "ván khắc gỗ",
+   "giấy điệp"
+  ],
+  "shared_with_simple": [
+   "tranh Đông Hồ"
+  ],
+  "categories": [
+   "Arts & Music",
+   "Everyday Life & Trades"
+  ],
+  "words_p0": 23,
+  "words_exp": 39,
+  "clip_tok": 337,
+  "t5_tok": 72,
+  "ent_cov": 0.0,
+  "ent_missing": [
+   "tranh Đông Hồ",
+   "ván khắc gỗ",
+   "giấy điệp"
+  ],
+  "p0_keep": 0.07,
+  "nonvis": 1,
+  "foreign": 0,
+  "years": 0,
+  "cjk": 98,
+  "scene_keep": 0.06,
+  "ct_seconds": 838.2
+ },
+ {
+  "id": "C014",
+  "n_ent": 3,
+  "entities": [
+   "áo dài",
+   "xe đạp",
+   "hàng cây phượng"
+  ],
+  "shared_with_simple": [
+   "áo dài"
+  ],
+  "categories": [
+   "Clothing",
+   "Everyday Life & Trades"
+  ],
+  "words_p0": 19,
+  "words_exp": 151,
+  "clip_tok": 194,
+  "t5_tok": 220,
+  "ent_cov": 0.33,
+  "ent_missing": [
+   "xe đạp",
+   "hàng cây phượng"
+  ],
+  "p0_keep": 0.55,
+  "nonvis": 6,
+  "foreign": 0,
+  "years": 0,
+  "cjk": 0,
+  "scene_keep": 0.44,
+  "ct_seconds": 802.4
+ },
+ {
+  "id": "C015",
+  "n_ent": 3,
+  "entities": [
+   "lễ ăn hỏi",
+   "tráp sơn đỏ trầu cau",
+   "bánh phu thê"
+  ],
+  "shared_with_simple": [
+   "lễ ăn hỏi"
+  ],
+  "categories": [
+   "Customs & Rituals",
+   "Food & Drink"
+  ],
+  "words_p0": 23,
+  "words_exp": 264,
+  "clip_tok": 376,
+  "t5_tok": 421,
+  "ent_cov": 1.0,
+  "ent_missing": [],
+  "p0_keep": 0.73,
+  "nonvis": 13,
+  "foreign": 1,
+  "years": 0,
+  "cjk": 0,
+  "scene_keep": 0.67,
+  "ct_seconds": 359.0
+ },
+ {
+  "id": "C016",
+  "n_ent": 4,
+  "entities": [
+   "hát bội",
+   "vẽ mặt tuồng",
+   "đình làng",
+   "trống chầu"
+  ],
+  "shared_with_simple": [
+   "đình làng"
+  ],
+  "categories": [
+   "Arts & Music",
+   "Festival",
+   "Architecture & Landmark"
+  ],
+  "words_p0": 30,
+  "words_exp": 184,
+  "clip_tok": 236,
+  "t5_tok": 271,
+  "ent_cov": 0.5,
+  "ent_missing": [
+   "hát bội",
+   "vẽ mặt tuồng"
+  ],
+  "p0_keep": 0.33,
+  "nonvis": 9,
+  "foreign": 0,
+  "years": 0,
+  "cjk": 0,
+  "scene_keep": 0.25,
+  "ct_seconds": 738.0
+ },
+ {
+  "id": "C017",
+  "n_ent": 3,
+  "entities": [
+   "mì Quảng",
+   "bánh tráng mè",
+   "quán ăn bình dân"
+  ],
+  "shared_with_simple": [],
+  "categories": [
+   "Food & Drink",
+   "Everyday Life & Trades"
+  ],
+  "words_p0": 26,
+  "words_exp": 362,
+  "clip_tok": 454,
+  "t5_tok": 524,
+  "ent_cov": 0.67,
+  "ent_missing": [
+   "quán ăn bình dân"
+  ],
+  "p0_keep": 0.73,
+  "nonvis": 13,
+  "foreign": 0,
+  "years": 0,
+  "cjk": 0,
+  "scene_keep": 0.71,
+  "ct_seconds": 949.3
+ },
+ {
+  "id": "C018",
+  "n_ent": 4,
+  "entities": [
+   "đồi chè",
+   "hái chè",
+   "sọt tre",
+   "trang phục truyền thống H'Mông"
+  ],
+  "shared_with_simple": [
+   "trang phục truyền thống H'Mông"
+  ],
+  "categories": [
+   "Landscape",
+   "Everyday Life & Trades",
+   "Clothing"
+  ],
+  "words_p0": 22,
+  "words_exp": 190,
+  "clip_tok": 234,
+  "t5_tok": 282,
+  "ent_cov": 0.0,
+  "ent_missing": [
+   "đồi chè",
+   "hái chè",
+   "sọt tre",
+   "trang phục truyền thống H'Mông"
+  ],
+  "p0_keep": 0.62,
+  "nonvis": 10,
+  "foreign": 0,
+  "years": 0,
+  "cjk": 0,
+  "scene_keep": 0.58,
+  "ct_seconds": 797.9
+ },
+ {
+  "id": "C019",
+  "n_ent": 6,
+  "entities": [
+   "ca trù",
+   "phách tre",
+   "đàn đáy",
+   "trống chầu quan viên",
+   "áo dài the",
+   "khăn vấn"
+  ],
+  "shared_with_simple": [],
+  "categories": [
+   "Arts & Music",
+   "Clothing"
+  ],
+  "words_p0": 45,
+  "words_exp": 260,
+  "clip_tok": 365,
+  "t5_tok": 422,
+  "ent_cov": 0.5,
+  "ent_missing": [
+   "phách tre",
+   "đàn đáy",
+   "áo dài the"
+  ],
+  "p0_keep": 0.39,
+  "nonvis": 20,
+  "foreign": 0,
+  "years": 0,
+  "cjk": 0,
+  "scene_keep": 0.4,
+  "ct_seconds": 2475.4
+ },
+ {
+  "id": "C020",
+  "n_ent": 2,
+  "entities": [
+   "bánh tét",
+   "nhân đậu xanh thịt mỡ"
+  ],
+  "shared_with_simple": [
+   "bánh tét"
+  ],
+  "categories": [
+   "Food & Drink"
+  ],
+  "words_p0": 24,
+  "words_exp": 328,
+  "clip_tok": 428,
+  "t5_tok": 493,
+  "ent_cov": 1.0,
+  "ent_missing": [],
+  "p0_keep": 0.47,
+  "nonvis": 12,
+  "foreign": 0,
+  "years": 0,
+  "cjk": 0,
+  "scene_keep": 0.47,
+  "ct_seconds": 600.5
+ },
+ {
+  "id": "C021",
+  "n_ent": 3,
+  "entities": [
+   "nón lá",
+   "áo nâu",
+   "Tràng An"
+  ],
+  "shared_with_simple": [
+   "nón lá"
+  ],
+  "categories": [
+   "Clothing",
+   "Landscape",
+   "Everyday Life & Trades"
+  ],
+  "words_p0": 27,
+  "words_exp": 231,
+  "clip_tok": 295,
+  "t5_tok": 338,
+  "ent_cov": 0.67,
+  "ent_missing": [
+   "nón lá"
+  ],
+  "p0_keep": 0.4,
+  "nonvis": 6,
+  "foreign": 0,
+  "years": 0,
+  "cjk": 0,
+  "scene_keep": 0.2,
+  "ct_seconds": 635.8
+ },
+ {
+  "id": "C022",
+  "n_ent": 2,
+  "entities": [
+   "đàn t'rưng",
+   "trang phục thổ cẩm Gia Rai"
+  ],
+  "shared_with_simple": [],
+  "categories": [
+   "Arts & Music",
+   "Clothing"
+  ],
+  "words_p0": 16,
+  "words_exp": 118,
+  "clip_tok": 152,
+  "t5_tok": 177,
+  "ent_cov": 0.5,
+  "ent_missing": [
+   "trang phục thổ cẩm Gia Rai"
+  ],
+  "p0_keep": 0.73,
+  "nonvis": 5,
+  "foreign": 0,
+  "years": 0,
+  "cjk": 0,
+  "scene_keep": 0.56,
+  "ct_seconds": 435.2
+ },
+ {
+  "id": "C023",
+  "n_ent": 3,
+  "entities": [
+   "nước mắm Phú Quốc",
+   "thùng gỗ ủ chượp",
+   "biển đảo Phú Quốc"
+  ],
+  "shared_with_simple": [],
+  "categories": [
+   "Food & Drink",
+   "Everyday Life & Trades",
+   "Landscape"
+  ],
+  "words_p0": 29,
+  "words_exp": 347,
+  "clip_tok": 474,
+  "t5_tok": 500,
+  "ent_cov": 0.33,
+  "ent_missing": [
+   "thùng gỗ ủ chượp",
+   "biển đảo Phú Quốc"
+  ],
+  "p0_keep": 0.55,
+  "nonvis": 20,
+  "foreign": 1,
+  "years": 0,
+  "cjk": 0,
+  "scene_keep": 0.56,
+  "ct_seconds": 1370.4
+ },
+ {
+  "id": "C024",
+  "n_ent": 2,
+  "entities": [
+   "làm gốm",
+   "lò bầu gạch cổ"
+  ],
+  "shared_with_simple": [
+   "làm gốm"
+  ],
+  "categories": [
+   "Everyday Life & Trades"
+  ],
+  "words_p0": 15,
+  "words_exp": 201,
+  "clip_tok": 275,
+  "t5_tok": 305,
+  "ent_cov": 0.5,
+  "ent_missing": [
+   "làm gốm"
+  ],
+  "p0_keep": 0.78,
+  "nonvis": 15,
+  "foreign": 0,
+  "years": 0,
+  "cjk": 0,
+  "scene_keep": 0.9,
+  "ct_seconds": 219.9
+ },
+ {
+  "id": "C025",
+  "n_ent": 2,
+  "entities": [
+   "xích lô",
+   "Nhà thờ Lớn Hà Nội"
+  ],
+  "shared_with_simple": [
+   "xích lô"
+  ],
+  "categories": [
+   "Everyday Life & Trades",
+   "Architecture & Landmark"
+  ],
+  "words_p0": 15,
+  "words_exp": 117,
+  "clip_tok": 167,
+  "t5_tok": 196,
+  "ent_cov": 0.5,
+  "ent_missing": [
+   "xích lô"
+  ],
+  "p0_keep": 0.38,
+  "nonvis": 2,
+  "foreign": 0,
+  "years": 0,
+  "cjk": 0,
+  "scene_keep": 0.33,
+  "ct_seconds": 280.0
+ },
+ {
+  "id": "C026",
+  "n_ent": 3,
+  "entities": [
+   "cải lương",
+   "phục trang cải lương",
+   "mão hoa cải lương"
+  ],
+  "shared_with_simple": [
+   "cải lương"
+  ],
+  "categories": [
+   "Arts & Music",
+   "Clothing"
+  ],
+  "words_p0": 19,
+  "words_exp": 242,
+  "clip_tok": 355,
+  "t5_tok": 368,
+  "ent_cov": 1.0,
+  "ent_missing": [],
+  "p0_keep": 0.27,
+  "nonvis": 15,
+  "foreign": 3,
+  "years": 0,
+  "cjk": 0,
+  "scene_keep": 0.3,
+  "ct_seconds": 530.7
+ },
+ {
+  "id": "C027",
+  "n_ent": 2,
+  "entities": [
+   "làng hương",
+   "bó chân hương"
+  ],
+  "shared_with_simple": [],
+  "categories": [
+   "Everyday Life & Trades"
+  ],
+  "words_p0": 24,
+  "words_exp": 157,
+  "clip_tok": 204,
+  "t5_tok": 242,
+  "ent_cov": 1.0,
+  "ent_missing": [],
+  "p0_keep": 0.5,
+  "nonvis": 4,
+  "foreign": 0,
+  "years": 0,
+  "cjk": 0,
+  "scene_keep": 0.53,
+  "ct_seconds": 588.9
+ },
+ {
+  "id": "C028",
+  "n_ent": 3,
+  "entities": [
+   "ruộng muối",
+   "cào muối gỗ",
+   "ụ muối"
+  ],
+  "shared_with_simple": [
+   "ruộng muối"
+  ],
+  "categories": [
+   "Everyday Life & Trades",
+   "Landscape"
+  ],
+  "words_p0": 31,
+  "words_exp": 197,
+  "clip_tok": 244,
+  "t5_tok": 273,
+  "ent_cov": 0.33,
+  "ent_missing": [
+   "ruộng muối",
+   "ụ muối"
+  ],
+  "p0_keep": 0.81,
+  "nonvis": 6,
+  "foreign": 0,
+  "years": 0,
+  "cjk": 0,
+  "scene_keep": 0.8,
+  "ct_seconds": 411.7
+ },
+ {
+  "id": "C029",
+  "n_ent": 3,
+  "entities": [
+   "áo dài nam",
+   "khăn xếp",
+   "đàn bầu"
+  ],
+  "shared_with_simple": [
+   "đàn bầu"
+  ],
+  "categories": [
+   "Clothing",
+   "Arts & Music"
+  ],
+  "words_p0": 15,
+  "words_exp": 93,
+  "clip_tok": 124,
+  "t5_tok": 145,
+  "ent_cov": 0.33,
+  "ent_missing": [
+   "áo dài nam",
+   "khăn xếp"
+  ],
+  "p0_keep": 0.33,
+  "nonvis": 4,
+  "foreign": 0,
+  "years": 0,
+  "cjk": 0,
+  "scene_keep": 0.5,
+  "ct_seconds": 849.0
+ },
+ {
+  "id": "C030",
+  "n_ent": 2,
+  "entities": [
+   "cầu Long Biên",
+   "sông Hồng"
+  ],
+  "shared_with_simple": [],
+  "categories": [
+   "Architecture & Landmark",
+   "Landscape"
+  ],
+  "words_p0": 14,
+  "words_exp": 414,
+  "clip_tok": 535,
+  "t5_tok": 583,
+  "ent_cov": 0.5,
+  "ent_missing": [
+   "cầu Long Biên"
+  ],
+  "p0_keep": 0.8,
+  "nonvis": 22,
+  "foreign": 3,
+  "years": 0,
+  "cjk": 0,
+  "scene_keep": 0.78,
+  "ct_seconds": 379.9
+ },
+ {
+  "id": "C031",
+  "n_ent": 3,
+  "entities": [
+   "tranh Hàng Trống",
+   "tranh Ngũ Hổ",
+   "tô màu bút lông"
+  ],
+  "shared_with_simple": [],
+  "categories": [
+   "Arts & Music",
+   "Everyday Life & Trades"
+  ],
+  "words_p0": 29,
+  "words_exp": 201,
+  "clip_tok": 251,
+  "t5_tok": 282,
+  "ent_cov": 0.67,
+  "ent_missing": [
+   "tranh Ngũ Hổ"
+  ],
+  "p0_keep": 0.72,
+  "nonvis": 13,
+  "foreign": 0,
+  "years": 0,
+  "cjk": 0,
+  "scene_keep": 0.68,
+  "ct_seconds": 814.4
+ },
+ {
+  "id": "C032",
+  "n_ent": 2,
+  "entities": [
+   "nón lá",
+   "gánh hàng rong"
+  ],
+  "shared_with_simple": [
+   "nón lá",
+   "gánh hàng rong"
+  ],
+  "categories": [
+   "Everyday Life & Trades",
+   "Clothing"
+  ],
+  "words_p0": 25,
+  "words_exp": 224,
+  "clip_tok": 274,
+  "t5_tok": 319,
+  "ent_cov": 1.0,
+  "ent_missing": [],
+  "p0_keep": 0.6,
+  "nonvis": 9,
+  "foreign": 0,
+  "years": 0,
+  "cjk": 0,
+  "scene_keep": 0.62,
+  "ct_seconds": 501.9
+ },
+ {
+  "id": "C033",
+  "n_ent": 2,
+  "entities": [
+   "phở bò",
+   "rau thơm"
+  ],
+  "shared_with_simple": [
+   "phở bò"
+  ],
+  "categories": [
+   "Food & Drink"
+  ],
+  "words_p0": 20,
+  "words_exp": 390,
+  "clip_tok": 495,
+  "t5_tok": 559,
+  "ent_cov": 0.5,
+  "ent_missing": [
+   "phở bò"
+  ],
+  "p0_keep": 0.73,
+  "nonvis": 22,
+  "foreign": 1,
+  "years": 0,
+  "cjk": 0,
+  "scene_keep": 0.7,
+  "ct_seconds": 733.3
+ },
+ {
+  "id": "C034",
+  "n_ent": 2,
+  "entities": [
+   "bánh mì",
+   "xe đẩy bán hàng rong"
+  ],
+  "shared_with_simple": [
+   "bánh mì"
+  ],
+  "categories": [
+   "Food & Drink",
+   "Everyday Life & Trades"
+  ],
+  "words_p0": 16,
+  "words_exp": 112,
+  "clip_tok": 159,
+  "t5_tok": 181,
+  "ent_cov": 1.0,
+  "ent_missing": [],
+  "p0_keep": 0.3,
+  "nonvis": 1,
+  "foreign": 0,
+  "years": 0,
+  "cjk": 0,
+  "scene_keep": 0.3,
+  "ct_seconds": 555.6
+ },
+ {
+  "id": "C035",
+  "n_ent": 2,
+  "entities": [
+   "đèn lồng lụa Hội An",
+   "phố cổ Hội An"
+  ],
+  "shared_with_simple": [
+   "phố cổ Hội An"
+  ],
+  "categories": [
+   "Architecture & Landmark"
+  ],
+  "words_p0": 22,
+  "words_exp": 122,
+  "clip_tok": 161,
+  "t5_tok": 177,
+  "ent_cov": 0.0,
+  "ent_missing": [
+   "đèn lồng lụa Hội An",
+   "phố cổ Hội An"
+  ],
+  "p0_keep": 0.33,
+  "nonvis": 9,
+  "foreign": 1,
+  "years": 0,
+  "cjk": 0,
+  "scene_keep": 0.4,
+  "ct_seconds": 537.7
+ },
+ {
+  "id": "C036",
+  "n_ent": 2,
+  "entities": [
+   "cồng chiêng Tây Nguyên",
+   "nhà rông Tây Nguyên"
+  ],
+  "shared_with_simple": [
+   "cồng chiêng Tây Nguyên",
+   "nhà rông Tây Nguyên"
+  ],
+  "categories": [
+   "Arts & Music",
+   "Architecture & Landmark"
+  ],
+  "words_p0": 22,
+  "words_exp": 267,
+  "clip_tok": 358,
+  "t5_tok": 420,
+  "ent_cov": 1.0,
+  "ent_missing": [],
+  "p0_keep": 0.86,
+  "nonvis": 23,
+  "foreign": 1,
+  "years": 0,
+  "cjk": 0,
+  "scene_keep": 0.88,
+  "ct_seconds": 179.4
+ },
+ {
+  "id": "C037",
+  "n_ent": 2,
+  "entities": [
+   "đèn ông sao",
+   "Tết Trung Thu"
+  ],
+  "shared_with_simple": [
+   "Tết Trung Thu"
+  ],
+  "categories": [
+   "Customs & Rituals"
+  ],
+  "words_p0": 22,
+  "words_exp": 356,
+  "clip_tok": 458,
+  "t5_tok": 515,
+  "ent_cov": 1.0,
+  "ent_missing": [],
+  "p0_keep": 0.93,
+  "nonvis": 21,
+  "foreign": 2,
+  "years": 0,
+  "cjk": 0,
+  "scene_keep": 0.93,
+  "ct_seconds": 364.9
+ },
+ {
+  "id": "C038",
+  "n_ent": 2,
+  "entities": [
+   "áo dài",
+   "đàn tranh"
+  ],
+  "shared_with_simple": [
+   "áo dài",
+   "đàn tranh"
+  ],
+  "categories": [
+   "Clothing",
+   "Arts & Music"
+  ],
+  "words_p0": 20,
+  "words_exp": 119,
+  "clip_tok": 164,
+  "t5_tok": 206,
+  "ent_cov": 1.0,
+  "ent_missing": [],
+  "p0_keep": 0.38,
+  "nonvis": 7,
+  "foreign": 0,
+  "years": 0,
+  "cjk": 0,
+  "scene_keep": 0.45,
+  "ct_seconds": 441.4
+ },
+ {
+  "id": "C039",
+  "n_ent": 3,
+  "entities": [
+   "áo the khăn xếp",
+   "đọc văn tế",
+   "bàn thờ gia tiên"
+  ],
+  "shared_with_simple": [
+   "áo the khăn xếp",
+   "đọc văn tế",
+   "bàn thờ gia tiên"
+  ],
+  "categories": [
+   "Customs & Rituals",
+   "Clothing"
+  ],
+  "words_p0": 22,
+  "words_exp": 106,
+  "clip_tok": 143,
+  "t5_tok": 158,
+  "ent_cov": 0.67,
+  "ent_missing": [
+   "áo the khăn xếp"
+  ],
+  "p0_keep": 0.25,
+  "nonvis": 7,
+  "foreign": 0,
+  "years": 0,
+  "cjk": 0,
+  "scene_keep": 0.27,
+  "ct_seconds": 483.5
+ },
+ {
+  "id": "C040",
+  "n_ent": 3,
+  "entities": [
+   "áo dài cô dâu chú rể",
+   "mâm quả phủ khăn đỏ",
+   "lễ ăn hỏi"
+  ],
+  "shared_with_simple": [
+   "lễ ăn hỏi"
+  ],
+  "categories": [
+   "Customs & Rituals",
+   "Clothing"
+  ],
+  "words_p0": 29,
+  "words_exp": 234,
+  "clip_tok": 315,
+  "t5_tok": 339,
+  "ent_cov": 0.67,
+  "ent_missing": [
+   "áo dài cô dâu chú rể"
+  ],
+  "p0_keep": 0.93,
+  "nonvis": 16,
+  "foreign": 0,
+  "years": 0,
+  "cjk": 0,
+  "scene_keep": 0.92,
+  "ct_seconds": 394.0
+ },
+ {
+  "id": "C041",
+  "n_ent": 2,
+  "entities": [
+   "chèo thuyền thúng",
+   "làng chài"
+  ],
+  "shared_with_simple": [
+   "chèo thuyền thúng"
+  ],
+  "categories": [
+   "Landscape",
+   "Everyday Life & Trades"
+  ],
+  "words_p0": 18,
+  "words_exp": 123,
+  "clip_tok": 154,
+  "t5_tok": 173,
+  "ent_cov": 1.0,
+  "ent_missing": [],
+  "p0_keep": 0.36,
+  "nonvis": 2,
+  "foreign": 0,
+  "years": 0,
+  "cjk": 0,
+  "scene_keep": 0.45,
+  "ct_seconds": 466.6
+ },
+ {
+  "id": "C042",
+  "n_ent": 2,
+  "entities": [
+   "Tháp Rùa",
+   "hồ Hoàn Kiếm"
+  ],
+  "shared_with_simple": [],
+  "categories": [
+   "Architecture & Landmark"
+  ],
+  "words_p0": 23,
+  "words_exp": 450,
+  "clip_tok": 588,
+  "t5_tok": 660,
+  "ent_cov": 0.5,
+  "ent_missing": [
+   "hồ Hoàn Kiếm"
+  ],
+  "p0_keep": 0.64,
+  "nonvis": 23,
+  "foreign": 0,
+  "years": 0,
+  "cjk": 0,
+  "scene_keep": 0.69,
+  "ct_seconds": 867.7
+ },
+ {
+  "id": "C043",
+  "n_ent": 2,
+  "entities": [
+   "vịnh Hạ Long",
+   "thuyền buồm cánh dơi"
+  ],
+  "shared_with_simple": [
+   "vịnh Hạ Long"
+  ],
+  "categories": [
+   "Landscape"
+  ],
+  "words_p0": 24,
+  "words_exp": 115,
+  "clip_tok": 164,
+  "t5_tok": 187,
+  "ent_cov": 0.5,
+  "ent_missing": [
+   "vịnh Hạ Long"
+  ],
+  "p0_keep": 0.53,
+  "nonvis": 10,
+  "foreign": 0,
+  "years": 0,
+  "cjk": 0,
+  "scene_keep": 0.5,
+  "ct_seconds": 831.9
+ },
+ {
+  "id": "C044",
+  "n_ent": 4,
+  "entities": [
+   "múa lân",
+   "ông Địa",
+   "quạt mo",
+   "sân đình"
+  ],
+  "shared_with_simple": [
+   "múa lân"
+  ],
+  "categories": [
+   "Festival",
+   "Architecture & Landmark"
+  ],
+  "words_p0": 25,
+  "words_exp": 144,
+  "clip_tok": 196,
+  "t5_tok": 218,
+  "ent_cov": 0.75,
+  "ent_missing": [
+   "sân đình"
+  ],
+  "p0_keep": 0.53,
+  "nonvis": 5,
+  "foreign": 0,
+  "years": 0,
+  "cjk": 0,
+  "scene_keep": 0.4,
+  "ct_seconds": 1446.2
+ },
+ {
+  "id": "C045",
+  "n_ent": 3,
+  "entities": [
+   "bao lì xì đỏ",
+   "chúc Tết",
+   "Tết Nguyên Đán"
+  ],
+  "shared_with_simple": [
+   "bao lì xì đỏ"
+  ],
+  "categories": [
+   "Customs & Rituals",
+   "Festival"
+  ],
+  "words_p0": 30,
+  "words_exp": 527,
+  "clip_tok": 720,
+  "t5_tok": 774,
+  "ent_cov": 0.67,
+  "ent_missing": [
+   "bao lì xì đỏ"
+  ],
+  "p0_keep": 0.37,
+  "nonvis": 24,
+  "foreign": 0,
+  "years": 0,
+  "cjk": 0,
+  "scene_keep": 0.31,
+  "ct_seconds": 872.0
+ },
+ {
+  "id": "C046",
+  "n_ent": 4,
+  "entities": [
+   "hát then",
+   "đàn tính",
+   "áo chàm người Tày",
+   "nhà sàn"
+  ],
+  "shared_with_simple": [],
+  "categories": [
+   "Arts & Music",
+   "Clothing",
+   "Architecture & Landmark"
+  ],
+  "words_p0": 24,
+  "words_exp": 326,
+  "clip_tok": 427,
+  "t5_tok": 487,
+  "ent_cov": 0.75,
+  "ent_missing": [
+   "áo chàm người Tày"
+  ],
+  "p0_keep": 0.53,
+  "nonvis": 34,
+  "foreign": 0,
+  "years": 0,
+  "cjk": 0,
+  "scene_keep": 0.6,
+  "ct_seconds": 1272.1
+ },
+ {
+  "id": "C047",
+  "n_ent": 3,
+  "entities": [
+   "dệt thổ cẩm",
+   "khung cửi gỗ",
+   "khăn piêu"
+  ],
+  "shared_with_simple": [],
+  "categories": [
+   "Everyday Life & Trades",
+   "Clothing"
+  ],
+  "words_p0": 27,
+  "words_exp": 121,
+  "clip_tok": 160,
+  "t5_tok": 179,
+  "ent_cov": 0.33,
+  "ent_missing": [
+   "dệt thổ cẩm",
+   "khăn piêu"
+  ],
+  "p0_keep": 0.63,
+  "nonvis": 7,
+  "foreign": 2,
+  "years": 0,
+  "cjk": 0,
+  "scene_keep": 0.63,
+  "ct_seconds": 524.1
+ },
+ {
+  "id": "C048",
+  "n_ent": 3,
+  "entities": [
+   "gỏi cuốn",
+   "bánh tráng",
+   "tương đen đậu phộng"
+  ],
+  "shared_with_simple": [
+   "gỏi cuốn"
+  ],
+  "categories": [
+   "Food & Drink",
+   "Everyday Life & Trades"
+  ],
+  "words_p0": 30,
+  "words_exp": 230,
+  "clip_tok": 342,
+  "t5_tok": 349,
+  "ent_cov": 0.33,
+  "ent_missing": [
+   "gỏi cuốn",
+   "bánh tráng"
+  ],
+  "p0_keep": 0.19,
+  "nonvis": 8,
+  "foreign": 0,
+  "years": 0,
+  "cjk": 0,
+  "scene_keep": 0.28,
+  "ct_seconds": 779.7
+ },
+ {
+  "id": "C049",
+  "n_ent": 2,
+  "entities": [
+   "áo dài",
+   "Chùa Cầu Hội An"
+  ],
+  "shared_with_simple": [
+   "áo dài"
+  ],
+  "categories": [
+   "Clothing",
+   "Architecture & Landmark"
+  ],
+  "words_p0": 21,
+  "words_exp": 128,
+  "clip_tok": 185,
+  "t5_tok": 204,
+  "ent_cov": 0.5,
+  "ent_missing": [
+   "Chùa Cầu Hội An"
+  ],
+  "p0_keep": 0.9,
+  "nonvis": 7,
+  "foreign": 2,
+  "years": 0,
+  "cjk": 0,
+  "scene_keep": 1.0,
+  "ct_seconds": 611.5
+ },
+ {
+  "id": "C050",
+  "n_ent": 2,
+  "entities": [
+   "mâm cỗ Trung Thu",
+   "bánh nướng"
+  ],
+  "shared_with_simple": [],
+  "categories": [
+   "Food & Drink",
+   "Customs & Rituals"
+  ],
+  "words_p0": 27,
+  "words_exp": 164,
+  "clip_tok": 227,
+  "t5_tok": 263,
+  "ent_cov": 0.5,
+  "ent_missing": [
+   "mâm cỗ Trung Thu"
+  ],
+  "p0_keep": 0.11,
+  "nonvis": 3,
+  "foreign": 0,
+  "years": 0,
+  "cjk": 0,
+  "scene_keep": 0.12,
+  "ct_seconds": 374.6
+ }
+]

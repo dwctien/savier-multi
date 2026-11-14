@@ -3,7 +3,8 @@
 ## Phase 0 — Chuẩn bị (không cần GPU)
 1. Quét toàn bộ 50 file `data/culture_trip/C*.json`: độ dài, số token CLIP/T5, dấu hiệu drift; xuất bảng.
 2. Chọn ~15 prompt dev từ complex (phủ số thực thể 2–7, loại thực thể, quan hệ; có cả prompt chứa thực thể trùng simple). Ghi vào `data/multi/dev15.txt`.
-3. Xác định nơi lưu ảnh tham chiếu thật và cách dựng "image bank theo thực thể" cho 141 thực thể (hỏi người dùng).
+3. ~~Xác định nơi lưu ảnh tham chiếu~~ Xong: `data/reference_images_complex/selected`, ánh xạ ảnh→thực thể ở
+   `data/multi/ref_entity_map.json`, đóng băng 2026-11-14. 9 thực thể chưa có ảnh (C044 "sân đình" thuộc dev15), xem manifest.
 4. Viết contract v3 cho dev15 (thực thể + quan hệ + confusables) và công cụ chấm theo thực thể.
 
 ## Phase 1 — Pilot baseline (cần GPU, hỏi trước)
@@ -17,6 +18,5 @@ M0 + M1 + M2 + M3 rule-based, thực thi E-local (inpaint) trước; sau đó E-
 Test ~35 prompt, ≥3 seed, nhãn người, judge thứ hai, ImageRAG, ablation nguồn ảnh.
 
 ## Quyết định đang chờ
-- Vị trí ảnh tham chiếu + có đóng băng trước khi sinh không.
 - Máy GPU dùng để chạy (A100 thuê?).
 - Có thêm judge thứ hai nào.
