@@ -6,6 +6,8 @@
 3. ~~Xác định nơi lưu ảnh tham chiếu~~ Xong: `data/reference_images_complex/selected`, ánh xạ ảnh→thực thể ở
    `data/multi/ref_entity_map.json`, đóng băng 2026-11-14. 9 thực thể chưa có ảnh (C044 "sân đình" thuộc dev15), xem manifest.
 4. Viết contract v3 cho dev15 (thực thể + quan hệ + confusables) và công cụ chấm theo thực thể.
+   Bản nháp xong (`data/multi/contracts_v3_dev15.json`, `scripts/eval_multi.py`, xem `docs/contract_v3.md`).
+   **Còn lại: người duyệt contract rồi đóng băng trước Phase 1.**
 
 ## Phase 1 — Pilot baseline (cần GPU, hỏi trước)
 Chạy A, I0, refs-only, SAVIER-naive trên dev15 × 2 generator × 3 seed. Đo ESR/AllEnt, BIND, LEAK, REG.
