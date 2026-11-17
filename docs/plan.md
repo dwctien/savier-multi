@@ -10,6 +10,7 @@
    **Còn lại: người duyệt contract rồi đóng băng trước Phase 1.**
 
 ## Phase 1 — Pilot baseline (cần GPU, hỏi trước)
+GPU: HPC Khoa trước, vast.ai khi khan hiếm (hỏi trước). Cần giải quyết trước khi chạy: Mistral-24B (~48 GB) không vừa một A100 40 GB.
 Chạy A, I0, refs-only, SAVIER-naive trên dev15 × 2 generator × 3 seed. Đo ESR/AllEnt, BIND, LEAK, REG.
 Quyết định: nếu SAVIER-naive đã tốt → nhánh dự phòng; nếu hỏng → xác định H1–H6 nào đóng góp (ablation).
 
@@ -20,5 +21,4 @@ M0 + M1 + M2 + M3 rule-based, thực thi E-local (inpaint) trước; sau đó E-
 Test ~35 prompt, ≥3 seed, nhãn người, judge thứ hai, ImageRAG, ablation nguồn ảnh.
 
 ## Quyết định đang chờ
-- Máy GPU dùng để chạy (A100 thuê?).
 - Có thêm judge thứ hai nào.

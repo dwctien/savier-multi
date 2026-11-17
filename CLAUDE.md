@@ -20,6 +20,15 @@ hướng tới bài journal. Đây là bản clone từ `D:\Projects\SAVIER` (ta
   Ảnh tham chiếu bộ simple vẫn chưa rõ vị trí; hỏi người dùng.
 - User study: không dùng ảnh `selected/` làm ảnh mẫu cho người chấm (vòng tròn); cần bộ riêng, không trùng.
 
+## GPU (đã chốt 2026-11-17)
+- **Ưu tiên HPC của Khoa** (Slurm, miễn phí): đọc `docs/gpu/HPC-INFO.md` + `docs/gpu/SLURM-GUIDE.txt` trước khi viết job
+  (khi hai file mâu thuẫn thì theo `SLURM-GUIDE.txt`). `docs/gpu/` là tài liệu riêng, **bị gitignore** (repo có collaborator):
+  chỉ có trên máy người dùng; không chép IP, tên tài khoản hay đường dẫn riêng từ đó vào file được commit. Tóm tắt: mọi GPU là A100 **40 GB**, tối đa 4 GPU và 12 CPU mỗi người,
+  job tối đa 2 ngày, dữ liệu/venv/cache ở `/media02/<user>/<project>`, không chạy việc nặng ở login node, GPU rảnh 60 phút bị giải phóng.
+- **vast.ai chỉ khi HPC khan hiếm**, và vì tốn phí nên **luôn hỏi người dùng trước** khi thuê.
+- Ràng buộc bộ nhớ: README ghi Mistral-Small-3.1-24B (~48 GB bf16) + SDXL cần một GPU 80 GB → trên HPC 40 GB phải chia
+  nhiều GPU hoặc tách giai đoạn; lượng tử hóa làm đổi hành vi so với baseline nên phải đặt sau cờ riêng và ghi rõ.
+
 ## Cấu trúc
 - `savier/` — pipeline gốc: `agents.py` (Curator/Observer/Refiner + machine checks + `build_P1`), `pipeline.py`
   (arms A / I0 / I1), `generators.py` (SDXL + IP-Adapter Plus, FLUX + XLabs IP-Adapter), `llm.py`, `wiki.py`.
@@ -28,6 +37,8 @@ hướng tới bài journal. Đây là bản clone từ `D:\Projects\SAVIER` (ta
   `wiki_curated/`, `multi/` (prompts_complex.json + README + map).
 - `docs/review.md` — tóm tắt review hệ thống và hướng journal. **Đọc trước khi làm gì.**
 - `docs/plan.md` — kế hoạch từng phase và việc cần làm ngay.
+- `research/` — `log.md` (nhật ký theo ngày), `findings.md` (đã biết / giả thuyết / kết quả âm / câu hỏi mở),
+  `experiments/<id>/protocol.md` + `analysis.md`. Đọc `log.md` (vài mục cuối) và `findings.md` khi bắt đầu phiên mới.
 
 ## Tóm tắt SAVIER hiện tại
 P0 → Culture-TRIP expansion → I0. Curator (từ P0 + Wikipedia chọn tay) tạo Preservation Card + Evidence Card;
@@ -47,3 +58,6 @@ Chưa có contract cho C001–C050 (CTIG `contracts.json` chỉ phủ S001–S05
 - Không dùng contract để suy luận lúc inference (chỉ dùng để đánh giá).
 - Khi nói về ảnh tham chiếu: gọi là "curated reference setting" (do tác giả chọn từ ảnh tìm được), không mô tả như retrieval tự động.
 - Việc chưa xác minh phải ghi rõ là chưa xác minh (xem mục cuối `docs/review.md`).
+- Research log: cuối mỗi buổi làm việc thêm một mục vào `research/log.md` (Đã làm · Quyết định + lý do · Mở; chỉ ghi thêm,
+  sai thì ghi đính chính). Có kết quả hoặc bằng chứng mới thì cập nhật `research/findings.md`. Commit cùng phần việc đó.
+- Mỗi thí nghiệm tốn GPU: viết và commit `research/experiments/<id>/protocol.md` **trước** khi chạy (xem README trong đó).
