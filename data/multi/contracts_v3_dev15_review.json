@@ -1,0 +1,248 @@
+{
+ "version": 1,
+ "reviewer": "dwctien",
+ "exported_at": "2026-11-17T15:54:55.487Z",
+ "prompts": {
+  "C001": {
+   "status": "verified",
+   "note": "Sửa câu kiểm tra e1 bỏ 'on the ground' và câu e2 bỏ 'characters' (prompt chỉ nói ngồi chiếu / viết bằng bút lông, không giới hạn loại chữ). c001_r_mat bỏ 'on the ground' (thêm ý). odo_long_tunic hạ mức 3→2: trang Ông đồ không tả trang phục, nguồn là hình ảnh phổ biến, thiếu áo dài thì vẫn có thể là ông đồ.",
+   "changes_vi": [
+    "Sửa câu tồn tại e1: \"There is an elderly man sitting.\"",
+    "Sửa câu tồn tại e2: \"Someone is writing with a brush.\"",
+    "Đổi mức odo_long_tunic: 3 → 2",
+    "Sửa câu c001_r_mat: \"The elderly man sits on a mat.\""
+   ],
+   "presence": {
+    "e1": "There is an elderly man sitting.",
+    "e2": "Someone is writing with a brush."
+   },
+   "edits": {
+    "odo_long_tunic": {
+     "importance": 2
+    },
+    "c001_r_mat": {
+     "statement": "The elderly man sits on a mat."
+    }
+   },
+   "added": []
+  },
+  "C005": {
+   "status": "verified",
+   "note": "Giữ nguyên. Lưu ý chưa kiểm chứng được nguồn: trống bản (không có trang Wikipedia) và nn_mixed_instruments (cảnh chỉ nói đàn nguyệt và trống bản, có thể không thấy nhạc cụ hơi). | Cập nhật 2026-11-17: nn_mixed_instruments → conditional vì cue v2 viết cho S033 (dàn nhạc không định rõ); C005 chỉ nêu đàn nguyệt và trống bản, ảnh đúng có thể không có nhạc cụ hơi.",
+   "changes_vi": [
+    "Đổi loại nn_mixed_instruments: required → conditional"
+   ],
+   "presence": {},
+   "edits": {
+    "nn_mixed_instruments": {
+     "scoring": "conditional"
+    }
+   },
+   "added": []
+  },
+  "C008": {
+   "status": "verified",
+   "note": "hl_festive required→conditional: prompt không nhắc cờ/đám đông, ảnh đúng có thể thiếu. c008_r_women_quai_thao bỏ 'or hold' (prompt: đội). c008_r_boat_lake bỏ 'or pond' (thêm ý).",
+   "changes_vi": [
+    "Đổi loại hl_festive: required → conditional",
+    "Sửa câu c008_r_women_quai_thao: \"The female singers wear broad flat hats.\"",
+    "Sửa câu c008_r_boat_lake: \"The dragon boat floats on a small lake.\""
+   ],
+   "presence": {},
+   "edits": {
+    "hl_festive": {
+     "scoring": "conditional"
+    },
+    "c008_r_women_quai_thao": {
+     "statement": "The female singers wear broad flat hats."
+    },
+    "c008_r_boat_lake": {
+     "statement": "The dragon boat floats on a small lake."
+    }
+   },
+   "added": []
+  },
+  "C010": {
+   "status": "verified",
+   "note": "adc_white_long_robe required→conditional, mức 2: chỉ đúng với nam/chức sắc, prompt không nói giới. Còn adc_loose_cut (required) chưa chắc đúng với áo dài nữ Chăm, cần người am hiểu văn hóa Chăm xem lại; hiện thực thể không còn cue required nào chắc chắn. Chưa kiểm chứng được nguồn khăn matra. | Cập nhật 2026-11-17 (Claude đề xuất, dwctien đồng ý): trang Người Chăm ghi lễ phục 'cả nam và nữ thiên về màu trắng', nữ mặc áo dài trắng với khăn vắt vai; nên adc_white_long_robe viết lại trung tính giới và giữ required mức 3. adc_loose_cut không có nguồn → conditional. Khăn: trang tả khăn trắng có hoa văn viền và tua hai đầu; chỉ tên 'matra' là chưa kiểm chứng.",
+   "changes_vi": [
+    "Sửa câu adc_white_long_robe: \"People in the procession wear long garments that are mostly white.\" (giữ required, mức 3)",
+    "Đổi loại adc_loose_cut: required → conditional"
+   ],
+   "presence": {},
+   "edits": {
+    "adc_white_long_robe": {
+     "statement": "People in the procession wear long garments that are mostly white.",
+     "importance": 3,
+     "scoring": "required"
+    },
+    "adc_loose_cut": {
+     "scoring": "conditional"
+    }
+   },
+   "added": []
+  },
+  "C012": {
+   "status": "verified",
+   "note": "c012_r_herb_basket bỏ 'woven' (prompt chỉ nói rổ). c012_s_sauce_bowl bỏ 'light amber' (thêm chi tiết màu prompt không nói).",
+   "changes_vi": [
+    "Sửa câu c012_r_herb_basket: \"The fresh herbs are in a basket.\"",
+    "Sửa câu c012_s_sauce_bowl: \"A small bowl of dipping sauce is present.\""
+   ],
+   "presence": {},
+   "edits": {
+    "c012_r_herb_basket": {
+     "statement": "The fresh herbs are in a basket."
+    },
+    "c012_s_sauce_bowl": {
+     "statement": "A small bowl of dipping sauce is present."
+    }
+   },
+   "added": []
+  },
+  "C013": {
+   "status": "verified",
+   "note": "vk_inked required→conditional: khi dập ván úp mặt khắc xuống giấy nên mặt khắc/mực không thấy được.",
+   "changes_vi": [
+    "Đổi loại vk_inked: required → conditional"
+   ],
+   "presence": {},
+   "edits": {
+    "vk_inked": {
+     "scoring": "conditional"
+    }
+   },
+   "added": []
+  },
+  "C019": {
+   "status": "verified",
+   "note": "ct_seated_mat required→conditional: prompt nói quan viên ngồi đối diện, cue lại nói hai người nam ngồi hai bên và đào nương ngồi chiếu giữa (thêm ý, mâu thuẫn). kv_ring_wrap bỏ 'dark' (prompt không nói màu khăn). c019_r_patron_opposite bỏ 'or beside' (prompt: đối diện). Đàn đáy hình thang và trống chầu chưa kiểm chứng được nguồn, giữ nguyên.",
+   "changes_vi": [
+    "Đổi loại ct_seated_mat: required → conditional",
+    "Sửa câu kv_ring_wrap: \"The woman wears a cloth band wrapped around her head like a ring.\"",
+    "Sửa câu c019_r_patron_opposite: \"The man with the drum sits opposite the singer.\""
+   ],
+   "presence": {},
+   "edits": {
+    "ct_seated_mat": {
+     "scoring": "conditional"
+    },
+    "kv_ring_wrap": {
+     "statement": "The woman wears a cloth band wrapped around her head like a ring."
+    },
+    "c019_r_patron_opposite": {
+     "statement": "The man with the drum sits opposite the singer."
+    }
+   },
+   "added": []
+  },
+  "C021": {
+   "status": "verified",
+   "note": "an_simple_long_sleeve bỏ 'long-sleeved', 'loose', 'peasant' (prompt chỉ nói áo nâu, tay áo không chắc đúng mọi trường hợp). Cue áo nâu vẫn là hiểu biết chung, cần xem lại nếu có nguồn.",
+   "changes_vi": [
+    "Sửa câu an_simple_long_sleeve: \"The tunic is a simple top without embroidery or patterns.\""
+   ],
+   "presence": {},
+   "edits": {
+    "an_simple_long_sleeve": {
+     "statement": "The tunic is a simple top without embroidery or patterns."
+    }
+   },
+   "added": []
+  },
+  "C025": {
+   "status": "verified",
+   "note": "ntl_pointed_arches bỏ 'round rose window between the towers' vì chưa xác minh được nguồn chi tiết này.",
+   "changes_vi": [
+    "Sửa câu ntl_pointed_arches: \"The facade has pointed Gothic arches.\""
+   ],
+   "presence": {},
+   "edits": {
+    "ntl_pointed_arches": {
+     "statement": "The facade has pointed Gothic arches."
+    }
+   },
+   "added": []
+  },
+  "C033": {
+   "status": "verified",
+   "note": "Giữ nguyên toàn bộ.",
+   "changes_vi": [],
+   "presence": {},
+   "edits": {},
+   "added": []
+  },
+  "C038": {
+   "status": "verified",
+   "note": "Giữ nguyên toàn bộ (cue v2).",
+   "changes_vi": [],
+   "presence": {},
+   "edits": {},
+   "added": []
+  },
+  "C039": {
+   "status": "verified",
+   "note": "Giữ nguyên toàn bộ.",
+   "changes_vi": [],
+   "presence": {},
+   "edits": {},
+   "added": []
+  },
+  "C042": {
+   "status": "verified",
+   "note": "tr_on_islet bỏ 'tree-covered' và hk_calm_lake bỏ 'surrounded by trees' (prompt không nói cây, tùy góc chụp có thể không thấy).",
+   "changes_vi": [
+    "Sửa câu tr_on_islet: \"The tower stands on a small islet.\"",
+    "Sửa câu hk_calm_lake: \"The tower sits in a calm lake.\""
+   ],
+   "presence": {},
+   "edits": {
+    "tr_on_islet": {
+     "statement": "The tower stands on a small islet."
+    },
+    "hk_calm_lake": {
+     "statement": "The tower sits in a calm lake."
+    }
+   },
+   "added": []
+  },
+  "C043": {
+   "status": "verified",
+   "note": "tbcd_brown_sails required→conditional: buồm không phải lúc nào cũng nâu/đỏ nâu. Cue cánh dơi vẫn là hiểu biết chung, chưa có nguồn.",
+   "changes_vi": [
+    "Đổi loại tbcd_brown_sails: required → conditional"
+   ],
+   "presence": {},
+   "edits": {
+    "tbcd_brown_sails": {
+     "scoring": "conditional"
+    }
+   },
+   "added": []
+  },
+  "C044": {
+   "status": "verified",
+   "note": "qm_spathe_material hạ mức 3→2 và qm_paddle_shape nâng 2→3: chất liệu mo cau khó thấy bằng mắt (trang Múa lân tả quạt giấy), hình mái chèo dẹt dễ thấy hơn. sd_brick_yard required→conditional, mức 2: sân đình có thể là sân đất/đá, không đúng mọi vùng.",
+   "changes_vi": [
+    "Đổi mức qm_spathe_material: 3 → 2",
+    "Đổi mức qm_paddle_shape: 2 → 3",
+    "Đổi mức sd_brick_yard: 3 → 2",
+    "Đổi loại sd_brick_yard: required → conditional"
+   ],
+   "presence": {},
+   "edits": {
+    "qm_spathe_material": {
+     "importance": 2
+    },
+    "qm_paddle_shape": {
+     "importance": 3
+    },
+    "sd_brick_yard": {
+     "scoring": "conditional",
+     "importance": 2
+    }
+   },
+   "added": []
+  }
+ }
+}

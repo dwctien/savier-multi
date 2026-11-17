@@ -34,7 +34,8 @@ sys.path.insert(0, str(ROOT))
 from savier_m import contracts as C  # noqa: E402
 from savier_m import metrics as M  # noqa: E402
 
-METRICS = ("E-VCFS", "ESR", "AllEnt", "BIND", "REL", "LEAK", "CCR", "SCENE", "E-ctx", "E-cond")
+METRICS = ("E-VCFS", "ESR", "AllEnt", "BIND", "REL", "LEAK", "CCR", "SCENE", "E-ctx", "E-cond",
+           "E-VCFS-sv", "ESR-sv", "AllEnt-sv")
 LOWER_BETTER = {"LEAK", "CCR"}
 
 
@@ -48,7 +49,18 @@ def cmd_validate(a) -> int:
             print("ERR", e)
     nq = sum(len(C.questions(c)) for c in cs.values())
     ne = sum(len(c["entities"]) for c in cs.values())
+    draft = sorted(pid for pid, c in cs.items() if c["verification"]["status"] != "verified")
+    unv = [(pid, r["id"]) for pid, c in cs.items() for e in c["entities"] for r in e["required"]
+           if r.get("source_unverified") and r["scoring"] == "required"]
+    no_sv = [f"{pid}/{e['name_vi']}" for pid, c in cs.items() for e in c["entities"] if e["evaluable"] == "direct"
+             and not any(r["scoring"] == "required" and not r.get("source_unverified") for r in e["required"])]
     print(f"{len(cs)} contracts · {ne} entities · {nq} questions for one image per prompt · {bad} errors")
+    print(f"verified {len(cs) - len(draft)}/{len(cs)}" + (f" · still draft: {' '.join(draft)}" if draft else ""))
+    print(f"{len(unv)} scored cues flagged source_unverified · {len(no_sv)} direct entities left out of the *-sv metrics"
+          + (f": {', '.join(no_sv)}" if no_sv else ""))
+    if a.require_verified and draft:
+        print("NOT READY TO FREEZE: every contract must be verified")
+        return 1
     return 1 if bad else 0
 
 
@@ -163,6 +175,7 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
     v = sub.add_parser("validate"); v.add_argument("--contracts", default="data/multi/contracts_v3_dev15.json")
+    v.add_argument("--require-verified", action="store_true", help="fail unless every contract is verified (use before freezing)")
     s = sub.add_parser("score")
     s.add_argument("--contracts", default="data/multi/contracts_v3_dev15.json")
     s.add_argument("--images", required=True, help="JSON list of {run, pid, arm, seed, image}")

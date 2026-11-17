@@ -28,6 +28,7 @@ def test_dev15_contracts_valid(cs):
     assert sorted(cs) == sorted(dev)
     for c in cs.values():
         assert C.validate(c) == [], C.validate(c)
+        assert c["verification"]["status"] == "verified" and c["verification"]["reviewed_by"]
 
 
 def test_entities_match_prompts(cs):
@@ -121,3 +122,61 @@ def test_score_cli_with_mock_judge(tmp_path, cs):
     for q in json.loads((out / "raw_judge.json").read_text(encoding="utf-8")):
         name = Path(q["img"]).name
         assert "I0" not in name and "I1" not in name and "C0" not in name
+
+
+@pytest.fixture(scope="module")
+def draft():
+    return C.load(ROOT / "data/multi/contracts_v3_dev15_draft.json")
+
+
+def test_apply_review(draft):
+    cs = draft
+    from savier_m.review import apply_review
+    review = {"reviewer": "tester", "prompts": {"C005": {
+        "status": "verified", "changes_vi": ["x"], "note": "n",
+        "presence": {"e3": "There is a small drum."},
+        "edits": {"tb_struck_with_stick": {"importance": 1, "scoring": "conditional"},
+                  "tb_taiko": {"deleted": True},
+                  "dn_round_body": {"statement": "A round flat soundbox."}},
+        "added": [{"type": "cue", "eid": "e3", "id": "c005_rv_cue_1", "statement": "Two drum heads.", "importance": 2, "scoring": "required"},
+                  {"type": "relation", "id": "c005_rv_rel_1", "statement": "Seated musicians.", "group": "spatial", "depends_on": ["e1"], "importance": 1}]}}}
+    out = apply_review(cs, review)
+    c = out["C005"]
+    assert C.validate(c) == []
+    e3 = next(e for e in c["entities"] if e["eid"] == "e3")
+    cue = {r["id"]: r for r in e3["required"]}
+    assert e3["presence"] == "There is a small drum."
+    assert cue["tb_struck_with_stick"]["scoring"] == "conditional" and cue["tb_struck_with_stick"]["importance"] == 1
+    assert "tb_taiko" not in {x["id"] for x in e3["confusables"]}
+    assert cue["c005_rv_cue_1"]["source"] == "reviewer:tester" and cue["c005_rv_cue_1"]["added_by_reviewer"]
+    assert c["verification"]["status"] == "verified" and c["verification"]["reviewed_by"] == "tester"
+    assert cs["C005"]["verification"]["status"] == "llm_draft"     # draft untouched
+    with pytest.raises(ValueError):
+        apply_review(cs, {"prompts": {"C005": {"edits": {"no_such_id": {"deleted": True}}}}})
+    with pytest.raises(ValueError):
+        apply_review(cs, {"prompts": {"C005": {"edits": {"tb_taiko": {"importance": 2}}}}})   # not editable for confusable
+
+
+def test_source_verified_variant(cs):
+    c = cs["C044"]
+    y = all_yes(c)
+    s = M.score_image(c, y)
+    # quạt mo has only unverified required cues -> left out of *-sv, kept in the main metric
+    e3 = s["entities"]["e3"]
+    assert e3["E"] == 1 and e3["E_sv"] is None and e3["pass_sv"] is None
+    assert s["n_ent"] == 4 and s["n_ent_sv"] == 3
+    y["qm_paddle_shape"] = y["qm_spathe_material"] = 0.0     # failing unverified cues hurt only the main metric
+    s2 = M.score_image(c, y)
+    assert s2["ESR"] == 75 and s2["ESR-sv"] == 100 and s2["AllEnt"] == 0 and s2["AllEnt-sv"] == 100
+
+
+def test_review_can_flag_and_reviewer_cue_defaults_unverified(draft):
+    cs = draft
+    from savier_m.review import apply_review
+    out = apply_review(cs, {"reviewer": "t", "prompts": {"C033": {
+        "edits": {"pb_clear_broth": {"source_unverified": True}},
+        "added": [{"type": "cue", "eid": "e2", "id": "c033_rv_cue_1", "statement": "Lime wedges.", "importance": 1, "scoring": "required"}]}}})
+    cues = {r["id"]: r for e in out["C033"]["entities"] for r in e["required"]}
+    assert cues["pb_clear_broth"]["source_unverified"] is True
+    assert cues["c033_rv_cue_1"]["source_unverified"] is True
+    assert C.validate(out["C033"]) == []

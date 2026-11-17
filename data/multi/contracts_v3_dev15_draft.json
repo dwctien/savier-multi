@@ -1,0 +1,3184 @@
+{
+ "contract_version": "3.0",
+ "split": "dev15",
+ "note": "DRAFT. Chỉ dùng để đánh giá, không dùng lúc inference. Phải được người duyệt và đóng băng trước khi sinh ảnh.",
+ "contracts": {
+  "C001": {
+   "contract_version": "3.0",
+   "prompt_id": "C001",
+   "prompt_text_en": "An old Confucian scholar-calligrapher sits on a mat writing calligraphy in black ink on red paper, the gate of the Temple of Literature behind him.",
+   "prompt_text_vi": "Ông đồ ngồi trên chiếu viết thư pháp bằng mực tàu lên giấy đỏ, phía sau là cổng Văn Miếu - Quốc Tử Giám.",
+   "entities": [
+    {
+     "eid": "e1",
+     "name_vi": "ông đồ",
+     "name_en": "Confucian scholar-calligrapher",
+     "kind": "person_role",
+     "evaluable": "direct",
+     "carrier": "the seated old man",
+     "presence": "There is an elderly man sitting on the ground.",
+     "required": [
+      {
+       "id": "odo_elderly_man",
+       "statement": "The calligrapher is an elderly man, for example with grey or white hair or beard.",
+       "importance": 2,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/%C3%94ng_%C4%91%E1%BB%93"
+      },
+      {
+       "id": "odo_long_tunic",
+       "statement": "The elderly man wears a long traditional Vietnamese tunic reaching below the knees.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/%C3%81o_ng%C5%A9_th%C3%A2n",
+       "source_unverified": true
+      },
+      {
+       "id": "odo_headcloth",
+       "statement": "The elderly man wears a low wrapped headcloth (khăn xếp).",
+       "importance": 2,
+       "scoring": "conditional",
+       "source": "https://vi.wikipedia.org/wiki/Kh%C4%83n_v%E1%BA%A5n",
+       "source_unverified": true
+      }
+     ],
+     "confusables": [
+      {
+       "id": "odo_changshan",
+       "name_en": "changshan",
+       "culture": "Chinese",
+       "statement": "a Chinese changshan long gown worn with a round skullcap",
+       "source": "https://en.wikipedia.org/wiki/Changshan"
+      },
+      {
+       "id": "odo_kimono_shodo",
+       "name_en": "Japanese shodo calligrapher",
+       "culture": "Japanese",
+       "statement": "a calligrapher in a kimono kneeling on tatami and writing on white paper",
+       "source": "https://en.wikipedia.org/wiki/Japanese_calligraphy"
+      }
+     ],
+     "from_v2": null
+    },
+    {
+     "eid": "e2",
+     "name_vi": "thư pháp mực tàu",
+     "name_en": "black-ink brush calligraphy",
+     "kind": "practice",
+     "evaluable": "direct",
+     "carrier": "the writing on the paper",
+     "presence": "Someone is writing characters with a brush.",
+     "required": [
+      {
+       "id": "tp_brush",
+       "statement": "Writing is done with a pointed hair brush, not with a pen.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/Th%C6%B0_ph%C3%A1p"
+      },
+      {
+       "id": "tp_black_ink_strokes",
+       "statement": "The written strokes are black ink with brush-like variation in thickness.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/Th%C6%B0_ph%C3%A1p"
+      },
+      {
+       "id": "tp_ink_stone",
+       "statement": "An ink stone or ink dish is visible near the paper.",
+       "importance": 1,
+       "scoring": "conditional",
+       "source": "https://vi.wikipedia.org/wiki/Th%C6%B0_ph%C3%A1p"
+      }
+     ],
+     "confusables": [
+      {
+       "id": "tp_western_pen",
+       "name_en": "Western pen calligraphy",
+       "culture": "Western",
+       "statement": "Latin letters written with a broad-nib pen or fountain pen on white paper",
+       "source": "https://en.wikipedia.org/wiki/Western_calligraphy"
+      }
+     ],
+     "from_v2": null
+    },
+    {
+     "eid": "e3",
+     "name_vi": "Văn Miếu - Quốc Tử Giám",
+     "name_en": "Temple of Literature, Hanoi",
+     "kind": "landmark",
+     "evaluable": "direct",
+     "carrier": "the gate behind the man",
+     "presence": "There is a traditional gate building in the background.",
+     "required": [
+      {
+       "id": "vm_three_entrance_gate",
+       "statement": "The gate behind the man has three entrances, the central one taller than the side ones.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/V%C4%83n_Mi%E1%BA%BFu_%E2%80%93_Qu%E1%BB%91c_T%E1%BB%AD_Gi%C3%A1m"
+      },
+      {
+       "id": "vm_two_tier_central",
+       "statement": "The central part of the gate rises to an upper tier with curved tiled roofs.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/V%C4%83n_Mi%E1%BA%BFu_%E2%80%93_Qu%E1%BB%91c_T%E1%BB%AD_Gi%C3%A1m"
+      },
+      {
+       "id": "vm_plaque_characters",
+       "statement": "A plaque with Chinese characters is set high on the central part of the gate.",
+       "importance": 2,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/V%C4%83n_Mi%E1%BA%BFu_%E2%80%93_Qu%E1%BB%91c_T%E1%BB%AD_Gi%C3%A1m"
+      },
+      {
+       "id": "vm_four_pillars",
+       "statement": "Tall square pillars stand in front of the gate.",
+       "importance": 1,
+       "scoring": "conditional",
+       "source": "https://vi.wikipedia.org/wiki/V%C4%83n_Mi%E1%BA%BFu_%E2%80%93_Qu%E1%BB%91c_T%E1%BB%AD_Gi%C3%A1m"
+      }
+     ],
+     "confusables": [
+      {
+       "id": "vm_multi_storey_pagoda",
+       "name_en": "multi-storey pagoda",
+       "culture": "East Asian",
+       "statement": "a tall multi-storey tower pagoda instead of a low three-entrance gate",
+       "source": "https://en.wikipedia.org/wiki/Pagoda"
+      },
+      {
+       "id": "vm_chinese_red_gate",
+       "name_en": "Chinese imperial gate",
+       "culture": "Chinese",
+       "statement": "a red-walled gate with yellow glazed roof tiles in Beijing palace style",
+       "source": "https://en.wikipedia.org/wiki/Hall_of_Supreme_Harmony"
+      }
+     ],
+     "from_v2": null
+    }
+   ],
+   "relations": [
+    {
+     "id": "c001_r_writes",
+     "group": "binding",
+     "statement": "The elderly man is writing calligraphy with a brush himself.",
+     "depends_on": [
+      "e1",
+      "e2"
+     ],
+     "importance": 3
+    },
+    {
+     "id": "c001_r_red_paper",
+     "group": "binding",
+     "statement": "The calligraphy is written on red paper.",
+     "depends_on": [
+      "e2"
+     ],
+     "importance": 3
+    },
+    {
+     "id": "c001_r_mat",
+     "group": "spatial",
+     "statement": "The elderly man sits on a mat on the ground.",
+     "depends_on": [
+      "e1"
+     ],
+     "importance": 2
+    },
+    {
+     "id": "c001_r_gate_behind",
+     "group": "spatial",
+     "statement": "The gate stands behind the elderly man.",
+     "depends_on": [
+      "e1",
+      "e3"
+     ],
+     "importance": 2
+    }
+   ],
+   "leaks": [],
+   "scene": [],
+   "verification": {
+    "status": "llm_draft",
+    "drafted_by": "claude-opus-5-5",
+    "reviewed_by": null,
+    "notes_vi": [
+     "Cổng: dựa trên mục Văn Miếu Môn (cổng tam quan, cửa giữa 2 tầng, chữ 文廟門, tứ trụ phía trước). v2 S007 tả Khuê Văn Các, không dùng ở đây vì prompt nói 'cổng'.",
+     "Trang 'Ông đồ' không tả trang phục; cue áo dài/khăn xếp lấy từ trang Áo ngũ thân/Khăn vấn và hình ảnh phổ biến ông đồ ngày Tết. Cần người duyệt."
+    ],
+    "changes_vi": []
+   }
+  },
+  "C005": {
+   "contract_version": "3.0",
+   "prompt_id": "C005",
+   "prompt_text_en": "A Hue royal court music ensemble performs in the courtyard of Thai Hoa Palace, musicians playing the moon lute and flat barrel drum.",
+   "prompt_text_vi": "Dàn nhã nhạc cung đình Huế biểu diễn trong sân Điện Thái Hòa, nhạc công tấu đàn nguyệt và trống bản.",
+   "entities": [
+    {
+     "eid": "e1",
+     "name_vi": "nhã nhạc cung đình Huế",
+     "name_en": "Hue royal court music",
+     "kind": "performance",
+     "evaluable": "direct",
+     "carrier": "the ensemble",
+     "presence": "A group of several musicians is performing.",
+     "required": [
+      {
+       "id": "nn_ensemble",
+       "statement": "Several musicians perform together as a formal ensemble.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/Nh%C3%A3_nh%E1%BA%A1c_cung_%C4%91%C3%ACnh_Hu%E1%BA%BF",
+       "from_v2": "court_music_ensemble"
+      },
+      {
+       "id": "nn_mixed_instruments",
+       "statement": "The ensemble combines traditional string, wind and percussion instruments.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/Nh%C3%A3_nh%E1%BA%A1c_cung_%C4%91%C3%ACnh_Hu%E1%BA%BF",
+       "from_v2": "mixed_traditional_instruments"
+      },
+      {
+       "id": "nn_court_costume",
+       "statement": "The musicians wear matching formal traditional robes with headwear.",
+       "importance": 2,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/Nh%C3%A3_nh%E1%BA%A1c_cung_%C4%91%C3%ACnh_Hu%E1%BA%BF",
+       "from_v2": "formal_court_setting"
+      }
+     ],
+     "confusables": [
+      {
+       "id": "nn_gagaku",
+       "name_en": "gagaku",
+       "culture": "Japanese",
+       "statement": "Japanese gagaku musicians in Japanese court robes playing shō mouth organs",
+       "source": "https://en.wikipedia.org/wiki/Gagaku"
+      },
+      {
+       "id": "nn_western_orchestra",
+       "name_en": "Western chamber orchestra",
+       "culture": "Western",
+       "statement": "Western violins, cellos and music stands",
+       "source": "https://en.wikipedia.org/wiki/Chamber_music"
+      }
+     ],
+     "from_v2": "S033"
+    },
+    {
+     "eid": "e2",
+     "name_vi": "đàn nguyệt",
+     "name_en": "moon lute",
+     "kind": "instrument",
+     "evaluable": "direct",
+     "carrier": "a musician's lute",
+     "presence": "Someone is playing a plucked lute.",
+     "required": [
+      {
+       "id": "dn_round_body",
+       "statement": "A lute has a flat, round soundbox shaped like a full moon.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/%C4%90%C3%A0n_nguy%E1%BB%87t"
+      },
+      {
+       "id": "dn_long_neck_frets",
+       "statement": "The lute has a long neck with high raised frets.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/%C4%90%C3%A0n_nguy%E1%BB%87t",
+       "source_unverified": true
+      },
+      {
+       "id": "dn_two_strings",
+       "statement": "The round-bodied lute has only two strings.",
+       "importance": 1,
+       "scoring": "conditional",
+       "source": "https://vi.wikipedia.org/wiki/%C4%90%C3%A0n_nguy%E1%BB%87t",
+       "source_unverified": true
+      }
+     ],
+     "confusables": [
+      {
+       "id": "dn_pipa",
+       "name_en": "pipa",
+       "culture": "Chinese",
+       "statement": "a pear-shaped lute held upright on the lap",
+       "source": "https://en.wikipedia.org/wiki/Pipa"
+      },
+      {
+       "id": "dn_guitar",
+       "name_en": "guitar",
+       "culture": "Western",
+       "statement": "a Western guitar with a waisted body and six strings",
+       "source": "https://en.wikipedia.org/wiki/Guitar"
+      }
+     ],
+     "from_v2": null
+    },
+    {
+     "eid": "e3",
+     "name_vi": "trống bản",
+     "name_en": "flat barrel drum",
+     "kind": "instrument",
+     "evaluable": "direct",
+     "carrier": "a musician's drum",
+     "presence": "Someone is playing a drum.",
+     "required": [
+      {
+       "id": "tb_small_flat_drum",
+       "statement": "A small drum with a shallow, flattened wooden body and skin heads is played.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/Nh%C3%A3_nh%E1%BA%A1c_cung_%C4%91%C3%ACnh_Hu%E1%BA%BF",
+       "source_unverified": true
+      },
+      {
+       "id": "tb_struck_with_stick",
+       "statement": "The small flat drum is struck with a stick.",
+       "importance": 2,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/Nh%C3%A3_nh%E1%BA%A1c_cung_%C4%91%C3%ACnh_Hu%E1%BA%BF",
+       "source_unverified": true
+      }
+     ],
+     "confusables": [
+      {
+       "id": "tb_snare_drum",
+       "name_en": "snare drum",
+       "culture": "Western",
+       "statement": "a Western snare drum with metal hoops and tension rods",
+       "source": "https://en.wikipedia.org/wiki/Snare_drum"
+      },
+      {
+       "id": "tb_taiko",
+       "name_en": "taiko",
+       "culture": "Japanese",
+       "statement": "a large Japanese taiko barrel drum on a stand",
+       "source": "https://en.wikipedia.org/wiki/Taiko"
+      }
+     ],
+     "from_v2": null
+    },
+    {
+     "eid": "e4",
+     "name_vi": "Điện Thái Hòa",
+     "name_en": "Thai Hoa Palace, Hue",
+     "kind": "landmark",
+     "evaluable": "direct",
+     "carrier": "the hall behind the courtyard",
+     "presence": "There is a large traditional palace hall.",
+     "required": [
+      {
+       "id": "th_yellow_tiles",
+       "statement": "The palace hall has a roof of yellow glazed tiles.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/%C4%90i%E1%BB%87n_Th%C3%A1i_H%C3%B2a_%28Ho%C3%A0ng_th%C3%A0nh_Hu%E1%BA%BF%29"
+      },
+      {
+       "id": "th_layered_roof",
+       "statement": "The hall's roof is split into stacked tiers or a double roof rather than one continuous slope.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/%C4%90i%E1%BB%87n_Th%C3%A1i_H%C3%B2a_%28Ho%C3%A0ng_th%C3%A0nh_Hu%E1%BA%BF%29"
+      },
+      {
+       "id": "th_red_gold_columns",
+       "statement": "Red-lacquered wooden columns with gold decoration are visible at the front of the hall.",
+       "importance": 2,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/%C4%90i%E1%BB%87n_Th%C3%A1i_H%C3%B2a_%28Ho%C3%A0ng_th%C3%A0nh_Hu%E1%BA%BF%29"
+      },
+      {
+       "id": "th_stone_courtyard",
+       "statement": "A wide open stone-paved courtyard lies in front of the hall.",
+       "importance": 2,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/%C4%90i%E1%BB%87n_Th%C3%A1i_H%C3%B2a_%28Ho%C3%A0ng_th%C3%A0nh_Hu%E1%BA%BF%29"
+      }
+     ],
+     "confusables": [
+      {
+       "id": "th_beijing_taihe",
+       "name_en": "Hall of Supreme Harmony, Beijing",
+       "culture": "Chinese",
+       "statement": "a very large hall on a triple white marble terrace with red walls, Beijing Forbidden City style",
+       "source": "https://en.wikipedia.org/wiki/Hall_of_Supreme_Harmony"
+      }
+     ],
+     "from_v2": null
+    }
+   ],
+   "relations": [
+    {
+     "id": "c005_r_plays_lute",
+     "group": "binding",
+     "statement": "One of the musicians is playing the round-bodied lute.",
+     "depends_on": [
+      "e1",
+      "e2"
+     ],
+     "importance": 3
+    },
+    {
+     "id": "c005_r_plays_drum",
+     "group": "binding",
+     "statement": "One of the musicians is playing the small flat drum.",
+     "depends_on": [
+      "e1",
+      "e3"
+     ],
+     "importance": 3
+    },
+    {
+     "id": "c005_r_in_courtyard",
+     "group": "spatial",
+     "statement": "The musicians perform in the courtyard in front of the palace hall.",
+     "depends_on": [
+      "e1",
+      "e4"
+     ],
+     "importance": 2
+    }
+   ],
+   "leaks": [],
+   "scene": [],
+   "verification": {
+    "status": "llm_draft",
+    "drafted_by": "claude-opus-5-5",
+    "reviewed_by": null,
+    "notes_vi": [
+     "Không có trang Wikipedia 'Trống bản'; cue trống bản viết theo hiểu biết chung, nguồn tạm là trang Nhã nhạc. Cần người duyệt kỹ.",
+     "Điện Thái Hòa: ngói hoàng lưu ly, mái chồng diêm / trùng thiềm điệp ốc, 80 cột gỗ lim sơn thếp rồng, sân Đại Triều Nghi phía trước (trang Điện Thái Hòa (Hoàng thành Huế)).",
+     "Đàn nguyệt Việt có cần dài, phím cao, 2 dây (khác yueqin Trung Quốc cần ngắn); trang vi chỉ nói rõ hộp đàn tròn. Số dây để conditional."
+    ],
+    "changes_vi": []
+   }
+  },
+  "C008": {
+   "contract_version": "3.0",
+   "prompt_id": "C008",
+   "prompt_text_en": "At the Lim Festival in spring, male singers in silk tunics and turbans and female singers in four-panel dresses with flat-brimmed quai thao hats sing responsive quan ho on a dragon boat on a small lake.",
+   "prompt_text_vi": "Trong hội Lim ngày xuân, các liền anh mặc áo the khăn xếp và các liền chị mặc áo tứ thân, đội nón quai thao đứng hát quan họ đối đáp trên chiếc thuyền rồng giữa hồ nước.",
+   "entities": [
+    {
+     "eid": "e1",
+     "name_vi": "hội Lim",
+     "name_en": "Lim Festival",
+     "kind": "event",
+     "evaluable": "contextual",
+     "carrier": "the overall scene",
+     "presence": "The scene shows a festive outdoor gathering.",
+     "required": [
+      {
+       "id": "hl_festive",
+       "statement": "The scene has a festive atmosphere, such as colourful flags, decorations or spectators.",
+       "importance": 2,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/H%E1%BB%99i_Lim"
+      },
+      {
+       "id": "hl_boat_singing",
+       "statement": "Singing takes place on a decorated boat on a small lake.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/H%E1%BB%99i_Lim"
+      }
+     ],
+     "confusables": [],
+     "from_v2": null
+    },
+    {
+     "eid": "e2",
+     "name_vi": "hát quan họ",
+     "name_en": "quan ho responsive singing",
+     "kind": "performance",
+     "evaluable": "direct",
+     "carrier": "the singers",
+     "presence": "Several people are singing.",
+     "required": [
+      {
+       "id": "qh_male_female_groups",
+       "statement": "Male and female singers perform together, facing each other as two groups.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/Quan_h%E1%BB%8D",
+       "from_v2": "male_female_responsive_singing"
+      },
+      {
+       "id": "qh_fan_or_hat_in_hand",
+       "statement": "Some female singers hold a fan or a hat in their hands while singing.",
+       "importance": 1,
+       "scoring": "conditional",
+       "source": "https://vi.wikipedia.org/wiki/Quan_h%E1%BB%8D"
+      }
+     ],
+     "confusables": [
+      {
+       "id": "qh_chinese_opera",
+       "name_en": "Chinese opera",
+       "culture": "Chinese",
+       "statement": "performers with highly stylized painted faces and elaborate opera headdresses",
+       "source": "https://en.wikipedia.org/wiki/Chinese_opera"
+      },
+      {
+       "id": "qh_geisha",
+       "name_en": "geisha performance",
+       "culture": "Japanese",
+       "statement": "performers in kimono with obi and white face makeup",
+       "source": "https://en.wikipedia.org/wiki/Geisha"
+      }
+     ],
+     "from_v2": "S017"
+    },
+    {
+     "eid": "e3",
+     "name_vi": "áo tứ thân",
+     "name_en": "four-panel dress",
+     "kind": "attire",
+     "evaluable": "direct",
+     "carrier": "the female singers",
+     "presence": "There is a woman in a long layered traditional dress.",
+     "required": [
+      {
+       "id": "atp_four_panels",
+       "statement": "A woman's long outer garment hangs as four separate panels.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/%C3%81o_t%E1%BB%A9_th%C3%A2n",
+       "from_v2": "four_long_panels"
+      },
+      {
+       "id": "atp_open_front",
+       "statement": "The woman's outer garment has no buttons and stays open at the front.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/%C3%81o_t%E1%BB%A9_th%C3%A2n",
+       "from_v2": "open_unbuttoned_front"
+      },
+      {
+       "id": "atp_yem_inner",
+       "statement": "A colourful yếm bodice and a light inner blouse show under the open outer garment.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/%C3%81o_t%E1%BB%A9_th%C3%A2n",
+       "from_v2": "visible_yem_and_inner_blouse"
+      },
+      {
+       "id": "atp_waist_sash",
+       "statement": "A coloured sash is tied at the woman's waist over a skirt.",
+       "importance": 2,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/%C3%81o_t%E1%BB%A9_th%C3%A2n",
+       "from_v2": "waist_sash_over_skirt"
+      }
+     ],
+     "confusables": [
+      {
+       "id": "atp_hanfu",
+       "name_en": "hanfu",
+       "culture": "Chinese",
+       "statement": "a Chinese robe closed with a crossed overlapping front",
+       "source": "https://en.wikipedia.org/wiki/Hanfu"
+      },
+      {
+       "id": "atp_kimono",
+       "name_en": "kimono",
+       "culture": "Japanese",
+       "statement": "a wrapped robe closed left over right and secured with a broad obi sash",
+       "source": "https://en.wikipedia.org/wiki/Kimono"
+      }
+     ],
+     "from_v2": "S031"
+    },
+    {
+     "eid": "e4",
+     "name_vi": "nón quai thao",
+     "name_en": "flat quai thao hat",
+     "kind": "headwear",
+     "evaluable": "direct",
+     "carrier": "the female singers",
+     "presence": "A woman has a very wide round hat.",
+     "required": [
+      {
+       "id": "nqt_flat_wide",
+       "statement": "A very broad round hat has a flat top rather than a pointed cone.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/Ba_t%E1%BA%A7m",
+       "from_v2": "very_wide_flat_crown"
+      },
+      {
+       "id": "nqt_raised_rim",
+       "statement": "The broad flat hat has a shallow raised rim around its edge.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/Ba_t%E1%BA%A7m",
+       "from_v2": "raised_outer_rim"
+      },
+      {
+       "id": "nqt_silk_cords",
+       "statement": "Colourful silk cords or tassels hang from the broad flat hat.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/Ba_t%E1%BA%A7m",
+       "from_v2": "decorative_silk_cords"
+      }
+     ],
+     "confusables": [
+      {
+       "id": "nqt_conical",
+       "name_en": "conical hat",
+       "culture": "East/Southeast Asian",
+       "statement": "a pointed conical hat instead of a flat broad disc",
+       "source": "https://en.wikipedia.org/wiki/Asian_conical_hat"
+      }
+     ],
+     "from_v2": "S020"
+    },
+    {
+     "eid": "e5",
+     "name_vi": "áo the",
+     "name_en": "men's long silk tunic",
+     "kind": "attire",
+     "evaluable": "direct",
+     "carrier": "the male singers",
+     "presence": "There is a man in a long tunic.",
+     "required": [
+      {
+       "id": "ath_dark_long_tunic",
+       "statement": "A man wears a dark long traditional tunic reaching below the knees over trousers.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/%C3%81o_ng%C5%A9_th%C3%A2n",
+       "from_v2": "dark_long_male_tunic"
+      },
+      {
+       "id": "ath_collar_side_fastening",
+       "statement": "The man's tunic has a standing collar and fastens at the side.",
+       "importance": 2,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/%C3%81o_ng%C5%A9_th%C3%A2n",
+       "from_v2": "standing_collar_and_side_fastening"
+      }
+     ],
+     "confusables": [
+      {
+       "id": "ath_changshan",
+       "name_en": "changshan",
+       "culture": "Chinese",
+       "statement": "a Chinese changshan long gown worn with a round skullcap",
+       "source": "https://en.wikipedia.org/wiki/Changshan"
+      }
+     ],
+     "from_v2": "S049"
+    },
+    {
+     "eid": "e6",
+     "name_vi": "khăn xếp",
+     "name_en": "folded headcloth",
+     "kind": "headwear",
+     "evaluable": "direct",
+     "carrier": "the male singers",
+     "presence": "A man wears something on his head.",
+     "required": [
+      {
+       "id": "kx_wrapped_headcloth",
+       "statement": "A man wears a dark, low, neatly wrapped or folded headcloth (khăn xếp).",
+       "importance": 3,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/Kh%C4%83n_v%E1%BA%A5n",
+       "from_v2": "folded_wrapped_headcloth"
+      }
+     ],
+     "confusables": [
+      {
+       "id": "kx_turban_south_asian",
+       "name_en": "South Asian turban",
+       "culture": "South Asian",
+       "statement": "a tall, voluminous South Asian turban",
+       "source": "https://en.wikipedia.org/wiki/Turban"
+      }
+     ],
+     "from_v2": "S049"
+    },
+    {
+     "eid": "e7",
+     "name_vi": "thuyền rồng",
+     "name_en": "dragon boat",
+     "kind": "vehicle",
+     "evaluable": "direct",
+     "carrier": "the boat",
+     "presence": "There is a boat on the water.",
+     "required": [
+      {
+       "id": "tr_dragon_head",
+       "statement": "The boat has a carved dragon head at its bow.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/H%E1%BB%99i_Lim"
+      },
+      {
+       "id": "tr_red_gold",
+       "statement": "The boat is painted red and gold.",
+       "importance": 2,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/H%E1%BB%99i_Lim"
+      },
+      {
+       "id": "tr_wide_stage",
+       "statement": "The boat is wide enough for a group of singers to stand or sit on it.",
+       "importance": 2,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/H%E1%BB%99i_Lim"
+      }
+     ],
+     "confusables": [
+      {
+       "id": "tr_racing_dragon_boat",
+       "name_en": "racing dragon boat",
+       "culture": "Chinese",
+       "statement": "a long, narrow racing canoe with rows of paddlers and a drummer",
+       "source": "https://en.wikipedia.org/wiki/Dragon_boat"
+      }
+     ],
+     "from_v2": null
+    }
+   ],
+   "relations": [
+    {
+     "id": "c008_r_men_ao_the",
+     "group": "binding",
+     "statement": "The male singers wear dark long tunics.",
+     "depends_on": [
+      "e5"
+     ],
+     "importance": 3
+    },
+    {
+     "id": "c008_r_men_khan",
+     "group": "binding",
+     "statement": "The male singers wear wrapped headcloths.",
+     "depends_on": [
+      "e6"
+     ],
+     "importance": 3
+    },
+    {
+     "id": "c008_r_women_tu_than",
+     "group": "binding",
+     "statement": "The female singers wear layered four-panel dresses.",
+     "depends_on": [
+      "e3"
+     ],
+     "importance": 3
+    },
+    {
+     "id": "c008_r_women_quai_thao",
+     "group": "binding",
+     "statement": "The female singers wear or hold broad flat hats.",
+     "depends_on": [
+      "e4"
+     ],
+     "importance": 3
+    },
+    {
+     "id": "c008_r_on_boat",
+     "group": "spatial",
+     "statement": "The singers are on the dragon boat.",
+     "depends_on": [
+      "e2",
+      "e7"
+     ],
+     "importance": 3
+    },
+    {
+     "id": "c008_r_boat_lake",
+     "group": "spatial",
+     "statement": "The dragon boat floats on a small lake or pond.",
+     "depends_on": [
+      "e7"
+     ],
+     "importance": 2
+    }
+   ],
+   "leaks": [
+    {
+     "id": "c008_l_man_quai_thao",
+     "statement": "A male singer wears the broad flat hat with silk cords.",
+     "depends_on": [
+      "e4",
+      "e5"
+     ]
+    },
+    {
+     "id": "c008_l_man_tu_than",
+     "statement": "A male singer wears a four-panel dress with a yếm bodice.",
+     "depends_on": [
+      "e3",
+      "e5"
+     ]
+    },
+    {
+     "id": "c008_l_women_male_attire",
+     "statement": "The female singers wear the same dark long tunic and low folded headcloth as the men.",
+     "depends_on": [
+      "e3",
+      "e5"
+     ]
+    }
+   ],
+   "scene": [],
+   "verification": {
+    "status": "llm_draft",
+    "drafted_by": "claude-opus-5-5",
+    "reviewed_by": null,
+    "notes_vi": [
+     "Hội Lim: 'chiếc thuyền hình rồng được sơn son thiếp vàng' trên hồ nhỏ (trang Hội Lim). hội Lim là sự kiện, không nhìn thấy trực tiếp → contextual (không tính vào ESR/AllEnt).",
+     "Cue của v2 S017 về trang phục được tách ra thực thể áo tứ thân, nón quai thao, áo the, khăn xếp + relation gán người mặc.",
+     "Nữ quan họ đội khăn mỏ quạ, không phải khăn xếp; leak c008_l_women_male_attire bắt lỗi trộn trang phục nam vào nữ."
+    ],
+    "changes_vi": []
+   }
+  },
+  "C010": {
+   "contract_version": "3.0",
+   "prompt_id": "C010",
+   "prompt_text_en": "During the Cham Kate festival, a procession dressed in Cham tunics with matra headcloths carries offerings up the steps of the Po Klong Garai tower.",
+   "prompt_text_vi": "Trong lễ hội Katê của người Chăm, đoàn người mặc áo dài Chăm và quấn khăn matra trên đầu bưng lễ vật leo bậc thang lên tháp Po Klong Garai.",
+   "entities": [
+    {
+     "eid": "e1",
+     "name_vi": "lễ hội Katê",
+     "name_en": "Cham Kate festival",
+     "kind": "event",
+     "evaluable": "contextual",
+     "carrier": "the procession",
+     "presence": "A procession of people is walking together.",
+     "required": [
+      {
+       "id": "kt_procession_offerings",
+       "statement": "A procession of people carries offerings or ritual objects.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/L%E1%BB%85_h%E1%BB%99i_Kat%C3%A9"
+      },
+      {
+       "id": "kt_ritual_items",
+       "statement": "Ritual parasols, banners or traditional drums accompany the procession.",
+       "importance": 1,
+       "scoring": "conditional",
+       "source": "https://vi.wikipedia.org/wiki/L%E1%BB%85_h%E1%BB%99i_Kat%C3%A9"
+      }
+     ],
+     "confusables": [],
+     "from_v2": null
+    },
+    {
+     "eid": "e2",
+     "name_vi": "áo dài Chăm",
+     "name_en": "Cham long tunic",
+     "kind": "attire",
+     "evaluable": "direct",
+     "carrier": "the procession",
+     "presence": "People in the procession wear long garments.",
+     "required": [
+      {
+       "id": "adc_white_long_robe",
+       "statement": "Men in the procession wear long white robes.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/Ng%C6%B0%E1%BB%9Di_Ch%C4%83m"
+      },
+      {
+       "id": "adc_shoulder_scarf",
+       "statement": "A long patterned scarf is draped over the shoulder of a white robe.",
+       "importance": 2,
+       "scoring": "conditional",
+       "source": "https://vi.wikipedia.org/wiki/Ng%C6%B0%E1%BB%9Di_Ch%C4%83m"
+      },
+      {
+       "id": "adc_loose_cut",
+       "statement": "The long garments are loose, not tightly fitted at the waist like a Kinh ao dai.",
+       "importance": 2,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/Ng%C6%B0%E1%BB%9Di_Ch%C4%83m",
+       "source_unverified": true
+      }
+     ],
+     "confusables": [
+      {
+       "id": "adc_kinh_ao_dai",
+       "name_en": "Kinh ao dai",
+       "culture": "Vietnamese (Kinh)",
+       "statement": "a tightly fitted tunic with high side slits over wide trousers",
+       "source": "https://vi.wikipedia.org/wiki/%C3%81o_d%C3%A0i"
+      },
+      {
+       "id": "adc_arab_thobe",
+       "name_en": "thobe",
+       "culture": "Arab",
+       "statement": "a plain ankle-length Arab thobe with a red-checked keffiyeh headdress",
+       "source": "https://en.wikipedia.org/wiki/Thobe"
+      }
+     ],
+     "from_v2": null
+    },
+    {
+     "eid": "e3",
+     "name_vi": "khăn matra",
+     "name_en": "Cham patterned headcloth",
+     "kind": "headwear",
+     "evaluable": "direct",
+     "carrier": "the procession",
+     "presence": "People in the procession wear headcloths.",
+     "required": [
+      {
+       "id": "km_wrapped_headcloth",
+       "statement": "People in the procession wear wrapped cloth headcloths.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/Ng%C6%B0%E1%BB%9Di_Ch%C4%83m"
+      },
+      {
+       "id": "km_pattern_tassels",
+       "statement": "The headcloths have woven patterned borders and fringed or tasselled ends.",
+       "importance": 2,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/Ng%C6%B0%E1%BB%9Di_Ch%C4%83m"
+      }
+     ],
+     "confusables": [
+      {
+       "id": "km_sikh_turban",
+       "name_en": "Sikh turban",
+       "culture": "South Asian",
+       "statement": "a tall, neatly pleated single-colour South Asian turban",
+       "source": "https://en.wikipedia.org/wiki/Turban"
+      }
+     ],
+     "from_v2": null
+    },
+    {
+     "eid": "e4",
+     "name_vi": "tháp Po Klong Garai",
+     "name_en": "Po Klong Garai towers",
+     "kind": "landmark",
+     "evaluable": "direct",
+     "carrier": "the tower at the top of the steps",
+     "presence": "There is an old brick tower.",
+     "required": [
+      {
+       "id": "pkg_red_brick",
+       "statement": "The tower is built of reddish-brown brick.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/Th%C3%A1p_Po_Klong_Garai"
+      },
+      {
+       "id": "pkg_tiered_tower",
+       "statement": "The tower rises in stacked tiers that become smaller toward the top.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/Th%C3%A1p_Po_Klong_Garai"
+      },
+      {
+       "id": "pkg_hilltop_group",
+       "statement": "The tower stands on a hill together with other smaller brick towers.",
+       "importance": 2,
+       "scoring": "conditional",
+       "source": "https://vi.wikipedia.org/wiki/Th%C3%A1p_Po_Klong_Garai"
+      },
+      {
+       "id": "pkg_ornate_doorway",
+       "statement": "A doorway on the tower is framed by decorative brick or stone ornaments.",
+       "importance": 1,
+       "scoring": "conditional",
+       "source": "https://vi.wikipedia.org/wiki/Th%C3%A1p_Po_Klong_Garai"
+      }
+     ],
+     "confusables": [
+      {
+       "id": "pkg_angkor",
+       "name_en": "Khmer temple",
+       "culture": "Cambodian",
+       "statement": "a grey sandstone temple tower with lotus-bud shaped spires, Angkor style",
+       "source": "https://en.wikipedia.org/wiki/Khmer_architecture"
+      },
+      {
+       "id": "pkg_chinese_pagoda",
+       "name_en": "Chinese pagoda",
+       "culture": "Chinese",
+       "statement": "a multi-storey pagoda with curved tiled eaves on every storey",
+       "source": "https://en.wikipedia.org/wiki/Pagoda"
+      }
+     ],
+     "from_v2": null
+    }
+   ],
+   "relations": [
+    {
+     "id": "c010_r_wear_tunic",
+     "group": "binding",
+     "statement": "The people in the procession wear the long robes.",
+     "depends_on": [
+      "e1",
+      "e2"
+     ],
+     "importance": 3
+    },
+    {
+     "id": "c010_r_wear_headcloth",
+     "group": "binding",
+     "statement": "The people in the procession wear the headcloths.",
+     "depends_on": [
+      "e1",
+      "e3"
+     ],
+     "importance": 3
+    },
+    {
+     "id": "c010_r_up_steps",
+     "group": "spatial",
+     "statement": "The procession climbs steps leading up to the brick tower.",
+     "depends_on": [
+      "e1",
+      "e4"
+     ],
+     "importance": 3
+    }
+   ],
+   "leaks": [],
+   "scene": [],
+   "verification": {
+    "status": "llm_draft",
+    "drafted_by": "claude-opus-5-5",
+    "reviewed_by": null,
+    "notes_vi": [
+     "Không tìm thấy nguồn Wikipedia cho 'khăn matra'. Trang Người Chăm: nam quấn khăn trắng dệt hoa văn màu nhạt (vàng/bạc), hai đầu có tua; lễ phục có khăn dài vắt vai ngoài áo dài trắng. Cue khăn và áo dựa vào đoạn này. Cần người am hiểu văn hóa Chăm duyệt.",
+     "Prompt không nói nam hay nữ. Cue adc_white_long_robe trong bản nháp chỉ nói nam, nhưng trang Người Chăm ghi lễ phục 'cả nam và nữ thiên về màu trắng' (nữ: áo dài trắng, khăn vắt vai) → người duyệt đã viết lại trung tính giới.",
+     "Tháp: tổng thể ba tháp (tháp chính 20,5 m, tháp lửa, tháp cổng) trên đồi Trầu (trang Tháp Po Klong Garai)."
+    ],
+    "changes_vi": []
+   }
+  },
+  "C012": {
+   "contract_version": "3.0",
+   "prompt_id": "C012",
+   "prompt_text_en": "Beside a wood fire, someone cooks banh xeo in a large cast-iron pan, next to a basket of raw herbs and a bowl of sweet-sour fish sauce.",
+   "prompt_text_vi": "Bên bếp củi, người ta đổ bánh xèo trong chiếc chảo gang lớn, cạnh đó là rổ rau sống cùng chén nước mắm chua ngọt.",
+   "entities": [
+    {
+     "eid": "e1",
+     "name_vi": "bánh xèo",
+     "name_en": "Vietnamese crispy pancake",
+     "kind": "food",
+     "evaluable": "direct",
+     "carrier": "the pancake in the pan",
+     "presence": "There is a pancake cooking in a pan.",
+     "required": [
+      {
+       "id": "bx_yellow_thin",
+       "statement": "The pancake is thin and bright yellow.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/B%C3%A1nh_x%C3%A8o"
+      },
+      {
+       "id": "bx_crispy_edges",
+       "statement": "The pancake has crispy, lacy browned edges.",
+       "importance": 2,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/B%C3%A1nh_x%C3%A8o"
+      },
+      {
+       "id": "bx_filling",
+       "statement": "Shrimp, pork or bean sprouts are visible on or inside the pancake.",
+       "importance": 2,
+       "scoring": "conditional",
+       "source": "https://vi.wikipedia.org/wiki/B%C3%A1nh_x%C3%A8o"
+      },
+      {
+       "id": "bx_folded_half",
+       "statement": "The pancake is folded in half into a half-moon shape.",
+       "importance": 1,
+       "scoring": "conditional",
+       "source": "https://vi.wikipedia.org/wiki/B%C3%A1nh_x%C3%A8o"
+      }
+     ],
+     "confusables": [
+      {
+       "id": "bx_okonomiyaki",
+       "name_en": "okonomiyaki",
+       "culture": "Japanese",
+       "statement": "a thick savoury pancake covered with brown sauce, mayonnaise and bonito flakes",
+       "source": "https://en.wikipedia.org/wiki/Okonomiyaki"
+      },
+      {
+       "id": "bx_crepe",
+       "name_en": "French crêpe",
+       "culture": "French",
+       "statement": "a pale, thin crêpe rolled or folded with sweet filling",
+       "source": "https://en.wikipedia.org/wiki/Cr%C3%AApe"
+      },
+      {
+       "id": "bx_pajeon",
+       "name_en": "pajeon",
+       "culture": "Korean",
+       "statement": "a thick Korean pancake studded with long green scallions",
+       "source": "https://en.wikipedia.org/wiki/Pajeon"
+      }
+     ],
+     "from_v2": null
+    },
+    {
+     "eid": "e2",
+     "name_vi": "bếp củi chảo gang",
+     "name_en": "wood fire with cast-iron pan",
+     "kind": "object",
+     "evaluable": "direct",
+     "carrier": "the cooking fire and pan",
+     "presence": "There is a fire under a pan.",
+     "required": [
+      {
+       "id": "bc_wood_fire",
+       "statement": "An open wood fire with burning sticks or logs heats the pan.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/B%E1%BA%BFp"
+      },
+      {
+       "id": "bc_cast_iron_pan",
+       "statement": "The pan is a large, heavy, black cast-iron pan.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/B%C3%A1nh_x%C3%A8o",
+       "source_unverified": true
+      },
+      {
+       "id": "bc_simple_stove",
+       "statement": "The fire burns in a simple brick, clay or three-stone stove.",
+       "importance": 1,
+       "scoring": "conditional",
+       "source": "https://vi.wikipedia.org/wiki/B%E1%BA%BFp"
+      }
+     ],
+     "confusables": [
+      {
+       "id": "bc_gas_stove",
+       "name_en": "gas stove",
+       "culture": "modern",
+       "statement": "a modern gas or electric stove with burners",
+       "source": "https://en.wikipedia.org/wiki/Gas_stove"
+      },
+      {
+       "id": "bc_wok",
+       "name_en": "Chinese wok",
+       "culture": "Chinese",
+       "statement": "a deep round-bottomed wok on a gas burner",
+       "source": "https://en.wikipedia.org/wiki/Wok"
+      }
+     ],
+     "from_v2": null
+    },
+    {
+     "eid": "e3",
+     "name_vi": "rau sống",
+     "name_en": "fresh raw herbs",
+     "kind": "food",
+     "evaluable": "direct",
+     "carrier": "the basket of herbs",
+     "presence": "There are fresh green leaves.",
+     "required": [
+      {
+       "id": "rs_mixed_leaves",
+       "statement": "A mix of fresh raw leafy greens and herbs, such as lettuce, mint or perilla, is present.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/Rau_s%E1%BB%91ng"
+      },
+      {
+       "id": "rs_whole_leaves",
+       "statement": "The herbs are whole fresh leaves, not a dressed chopped salad.",
+       "importance": 2,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/Rau_s%E1%BB%91ng"
+      }
+     ],
+     "confusables": [
+      {
+       "id": "rs_western_salad",
+       "name_en": "Western salad",
+       "culture": "Western",
+       "statement": "a bowl of chopped salad with dressing, tomatoes and croutons",
+       "source": "https://en.wikipedia.org/wiki/Salad"
+      }
+     ],
+     "from_v2": null
+    }
+   ],
+   "relations": [
+    {
+     "id": "c012_r_in_pan",
+     "group": "binding",
+     "statement": "The yellow pancake is cooking inside the cast-iron pan.",
+     "depends_on": [
+      "e1",
+      "e2"
+     ],
+     "importance": 3
+    },
+    {
+     "id": "c012_r_over_fire",
+     "group": "spatial",
+     "statement": "The pan sits directly over the wood fire.",
+     "depends_on": [
+      "e2"
+     ],
+     "importance": 3
+    },
+    {
+     "id": "c012_r_herb_basket",
+     "group": "binding",
+     "statement": "The fresh herbs are in a woven basket.",
+     "depends_on": [
+      "e3"
+     ],
+     "importance": 2
+    },
+    {
+     "id": "c012_r_herbs_beside",
+     "group": "spatial",
+     "statement": "The herbs are placed next to the cooking area.",
+     "depends_on": [
+      "e2",
+      "e3"
+     ],
+     "importance": 1
+    }
+   ],
+   "leaks": [],
+   "scene": [
+    {
+     "id": "c012_s_sauce_bowl",
+     "statement": "A bowl of light amber dipping sauce is present.",
+     "importance": 2
+    },
+    {
+     "id": "c012_s_person_cooking",
+     "statement": "A person is cooking at the fire.",
+     "importance": 1
+    }
+   ],
+   "verification": {
+    "status": "llm_draft",
+    "drafted_by": "claude-opus-5-5",
+    "reviewed_by": null,
+    "notes_vi": [
+     "Nước mắm chua ngọt không phải thực thể trong prompts_complex → đưa vào scene.",
+     "Không có trang Wikipedia 'Chảo'/'Bếp củi'; nguồn tạm là trang Bếp và Bánh xèo."
+    ],
+    "changes_vi": []
+   }
+  },
+  "C013": {
+   "contract_version": "3.0",
+   "prompt_id": "C013",
+   "prompt_text_en": "A Dong Ho folk-print artisan presses a carved woodblock onto shimmering diep paper, with many finished prints displayed on the wall behind him.",
+   "prompt_text_vi": "Một nghệ nhân tranh Đông Hồ đang dập ván khắc gỗ lên giấy điệp óng ánh, trên tường phía sau có nhiều bức tranh được trưng bày.",
+   "entities": [
+    {
+     "eid": "e1",
+     "name_vi": "tranh Đông Hồ",
+     "name_en": "Dong Ho folk prints",
+     "kind": "object",
+     "evaluable": "direct",
+     "carrier": "the finished prints on the wall",
+     "presence": "There are printed pictures.",
+     "required": [
+      {
+       "id": "dh_bold_outline_flat",
+       "statement": "The prints have bold black outlines filled with a few flat, unshaded colours.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/Tranh_%C4%90%C3%B4ng_H%E1%BB%93",
+       "from_v2": "diep_paper_and_flat_colours"
+      },
+      {
+       "id": "dh_folk_subjects",
+       "statement": "The prints show folk subjects such as pigs, roosters, children or village scenes.",
+       "importance": 2,
+       "scoring": "conditional",
+       "source": "https://vi.wikipedia.org/wiki/Tranh_%C4%90%C3%B4ng_H%E1%BB%93"
+      }
+     ],
+     "confusables": [
+      {
+       "id": "dh_ukiyo_e",
+       "name_en": "ukiyo-e",
+       "culture": "Japanese",
+       "statement": "Japanese ukiyo-e prints of kabuki actors, geishas or Mount Fuji landscapes",
+       "source": "https://en.wikipedia.org/wiki/Ukiyo-e"
+      },
+      {
+       "id": "dh_nianhua",
+       "name_en": "Chinese New Year picture",
+       "culture": "Chinese",
+       "statement": "brightly coloured Chinese New Year pictures of door gods with many fine painted details",
+       "source": "https://en.wikipedia.org/wiki/New_Year_picture"
+      }
+     ],
+     "from_v2": "S043"
+    },
+    {
+     "eid": "e2",
+     "name_vi": "ván khắc gỗ",
+     "name_en": "carved woodblock",
+     "kind": "object",
+     "evaluable": "direct",
+     "carrier": "the block in the artisan's hands",
+     "presence": "There is a wooden block.",
+     "required": [
+      {
+       "id": "vk_carved_relief",
+       "statement": "A flat wooden block has a carved relief image on one face.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/Kh%E1%BA%AFc_g%E1%BB%97"
+      },
+      {
+       "id": "vk_inked",
+       "statement": "The carved face of the wooden block is coated with ink or colour.",
+       "importance": 2,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/Tranh_%C4%90%C3%B4ng_H%E1%BB%93"
+      }
+     ],
+     "confusables": [
+      {
+       "id": "vk_screen_printing",
+       "name_en": "screen printing",
+       "culture": "generic",
+       "statement": "ink pushed through a framed mesh with a squeegee",
+       "source": "https://en.wikipedia.org/wiki/Screen_printing"
+      },
+      {
+       "id": "vk_rubber_stamp",
+       "name_en": "rubber stamp",
+       "culture": "generic",
+       "statement": "a small handled rubber stamp",
+       "source": "https://en.wikipedia.org/wiki/Rubber_stamp"
+      }
+     ],
+     "from_v2": null
+    },
+    {
+     "eid": "e3",
+     "name_vi": "giấy điệp",
+     "name_en": "điệp paper",
+     "kind": "object",
+     "evaluable": "direct",
+     "carrier": "the paper being printed",
+     "presence": "There is a sheet of paper.",
+     "required": [
+      {
+       "id": "gd_shimmer",
+       "statement": "The paper surface shimmers with tiny sparkling flecks.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/Gi%E1%BA%A5y_%C4%91i%E1%BB%87p"
+      },
+      {
+       "id": "gd_brush_streaks",
+       "statement": "The paper is off-white with faint streaks running in one direction.",
+       "importance": 2,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/Gi%E1%BA%A5y_%C4%91i%E1%BB%87p"
+      }
+     ],
+     "confusables": [
+      {
+       "id": "gd_plain_white",
+       "name_en": "plain printer paper",
+       "culture": "generic",
+       "statement": "plain bright white smooth printer paper",
+       "source": "https://en.wikipedia.org/wiki/Paper"
+      }
+     ],
+     "from_v2": null
+    }
+   ],
+   "relations": [
+    {
+     "id": "c013_r_press",
+     "group": "binding",
+     "statement": "An artisan presses the carved wooden block onto the paper.",
+     "depends_on": [
+      "e2",
+      "e3"
+     ],
+     "importance": 3
+    },
+    {
+     "id": "c013_r_prints_wall",
+     "group": "spatial",
+     "statement": "Many finished prints are displayed on the wall behind the artisan.",
+     "depends_on": [
+      "e1"
+     ],
+     "importance": 2
+    }
+   ],
+   "leaks": [],
+   "scene": [],
+   "verification": {
+    "status": "llm_draft",
+    "drafted_by": "claude-opus-5-5",
+    "reviewed_by": null,
+    "notes_vi": [
+     "Giấy điệp: vỏ điệp nghiền trộn hồ, quét bằng chổi lá thông lên giấy dó → màu trắng, ánh lấp lánh, vệt chổi theo một hướng (trang Giấy điệp).",
+     "Expansion Culture-TRIP của C013 đổi giấy điệp thành giấy dó và chuyển sang tiếng Trung → prompt này dùng để đo H6 (drift)."
+    ],
+    "changes_vi": []
+   }
+  },
+  "C019": {
+   "contract_version": "3.0",
+   "prompt_id": "C019",
+   "prompt_text_en": "In a ca tru session held in an old wooden house, a female singer in a brown silk ao dai with a traditional wrapped headband beats bamboo clappers, a male musician holds the long-necked day lute, and a patron sits opposite with a praise drum.",
+   "prompt_text_vi": "Trong một chiếu ca trù ở gian nhà cổ, đào nương mặc áo dài the màu nâu và vấn khăn ngồi gõ phách tre, kép đàn ôm cây đàn đáy cần dài, còn quan viên cầm trống chầu ngồi đối diện.",
+   "entities": [
+    {
+     "eid": "e1",
+     "name_vi": "ca trù",
+     "name_en": "ca tru chamber singing",
+     "kind": "performance",
+     "evaluable": "direct",
+     "carrier": "the trio",
+     "presence": "A small group of people is performing music indoors.",
+     "required": [
+      {
+       "id": "ct_trio",
+       "statement": "A female singer, a male lute player and a male listener with a drum perform together.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/Ca_tr%C3%B9"
+      },
+      {
+       "id": "ct_seated_mat",
+       "statement": "The female singer sits on a mat in the middle, with the two men seated to the sides.",
+       "importance": 2,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/Ca_tr%C3%B9"
+      }
+     ],
+     "confusables": [
+      {
+       "id": "ct_chinese_opera",
+       "name_en": "Chinese opera",
+       "culture": "Chinese",
+       "statement": "costumed opera actors with painted faces on a stage",
+       "source": "https://en.wikipedia.org/wiki/Peking_opera"
+      }
+     ],
+     "from_v2": null
+    },
+    {
+     "eid": "e2",
+     "name_vi": "phách tre",
+     "name_en": "bamboo clappers",
+     "kind": "instrument",
+     "evaluable": "direct",
+     "carrier": "the female singer's instrument",
+     "presence": "The woman is striking something with sticks.",
+     "required": [
+      {
+       "id": "pt_block",
+       "statement": "A small bamboo board lies in front of the woman.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/Ph%C3%A1ch_%28nh%E1%BA%A1c_c%E1%BB%A5%29"
+      },
+      {
+       "id": "pt_sticks",
+       "statement": "The woman strikes the bamboo board with thin sticks held in her hands.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/Ph%C3%A1ch_%28nh%E1%BA%A1c_c%E1%BB%A5%29"
+      }
+     ],
+     "confusables": [
+      {
+       "id": "pt_castanets",
+       "name_en": "castanets",
+       "culture": "Spanish",
+       "statement": "castanets clicked in the palm of the hand",
+       "source": "https://en.wikipedia.org/wiki/Castanets"
+      },
+      {
+       "id": "pt_paiban",
+       "name_en": "paiban clapper",
+       "culture": "Chinese",
+       "statement": "a set of wooden slats tied together and clapped against each other",
+       "source": "https://en.wikipedia.org/wiki/Paiban"
+      }
+     ],
+     "from_v2": null
+    },
+    {
+     "eid": "e3",
+     "name_vi": "đàn đáy",
+     "name_en": "dan day long-necked lute",
+     "kind": "instrument",
+     "evaluable": "direct",
+     "carrier": "the male musician's lute",
+     "presence": "A man is holding a lute.",
+     "required": [
+      {
+       "id": "dd_very_long_neck",
+       "statement": "The man's lute has a very long neck with frets.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/%C4%90%C3%A0n_%C4%91%C3%A1y"
+      },
+      {
+       "id": "dd_trapezoid_body",
+       "statement": "The lute has a trapezoid-shaped wooden soundbox.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/%C4%90%C3%A0n_%C4%91%C3%A1y",
+       "source_unverified": true
+      },
+      {
+       "id": "dd_three_strings",
+       "statement": "The long-necked lute has three strings.",
+       "importance": 1,
+       "scoring": "conditional",
+       "source": "https://vi.wikipedia.org/wiki/%C4%90%C3%A0n_%C4%91%C3%A1y"
+      }
+     ],
+     "confusables": [
+      {
+       "id": "dd_sanxian",
+       "name_en": "sanxian",
+       "culture": "Chinese",
+       "statement": "a long-necked lute with a small rounded body covered in snakeskin",
+       "source": "https://en.wikipedia.org/wiki/Sanxian"
+      },
+      {
+       "id": "dd_banjo",
+       "name_en": "banjo",
+       "culture": "American",
+       "statement": "a banjo with a round drum-like body",
+       "source": "https://en.wikipedia.org/wiki/Banjo"
+      }
+     ],
+     "from_v2": null
+    },
+    {
+     "eid": "e4",
+     "name_vi": "trống chầu quan viên",
+     "name_en": "patron's praise drum",
+     "kind": "instrument",
+     "evaluable": "direct",
+     "carrier": "the patron's drum",
+     "presence": "There is a small drum.",
+     "required": [
+      {
+       "id": "tc_small_two_headed",
+       "statement": "A small two-headed drum stands in front of the seated man.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/Tr%E1%BB%91ng_%C4%91%E1%BA%BF",
+       "source_unverified": true
+      },
+      {
+       "id": "tc_stick",
+       "statement": "The seated man holds a slender drumstick.",
+       "importance": 2,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/Ca_tr%C3%B9",
+       "source_unverified": true
+      }
+     ],
+     "confusables": [
+      {
+       "id": "tc_snare",
+       "name_en": "snare drum",
+       "culture": "Western",
+       "statement": "a Western snare drum with metal hoops",
+       "source": "https://en.wikipedia.org/wiki/Snare_drum"
+      }
+     ],
+     "from_v2": null
+    },
+    {
+     "eid": "e5",
+     "name_vi": "áo dài the",
+     "name_en": "brown silk-gauze ao dai",
+     "kind": "attire",
+     "evaluable": "direct",
+     "carrier": "the female singer",
+     "presence": "The woman wears a long tunic.",
+     "required": [
+      {
+       "id": "adt_long_tunic_trousers",
+       "statement": "The woman wears a long traditional tunic over trousers.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/%C3%81o_d%C3%A0i"
+      },
+      {
+       "id": "adt_dark_brown",
+       "statement": "The woman's tunic is brown or dark brown.",
+       "importance": 2,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/Ca_tr%C3%B9"
+      },
+      {
+       "id": "adt_sheer_silk",
+       "statement": "The tunic is made of thin, slightly sheer silk gauze.",
+       "importance": 1,
+       "scoring": "conditional",
+       "source": "https://vi.wikipedia.org/wiki/%C3%81o_d%C3%A0i"
+      }
+     ],
+     "confusables": [
+      {
+       "id": "qipao_cheongsam",
+       "name_en": "qipao cheongsam",
+       "culture": "Chinese",
+       "statement": "a fitted one-piece dress with a standing collar and side slits, worn without separate trousers",
+       "source": "https://en.wikipedia.org/wiki/Qipao"
+      }
+     ],
+     "from_v2": null
+    },
+    {
+     "eid": "e6",
+     "name_vi": "khăn vấn",
+     "name_en": "wrapped headband",
+     "kind": "headwear",
+     "evaluable": "direct",
+     "carrier": "the female singer",
+     "presence": "The woman wears something around her head.",
+     "required": [
+      {
+       "id": "kv_ring_wrap",
+       "statement": "The woman wears a dark cloth band wrapped around her head like a ring.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/Kh%C4%83n_v%E1%BA%A5n"
+      }
+     ],
+     "confusables": [
+      {
+       "id": "kv_hijab",
+       "name_en": "hijab",
+       "culture": "Islamic",
+       "statement": "a headscarf that covers all of the hair and neck",
+       "source": "https://en.wikipedia.org/wiki/Hijab"
+      }
+     ],
+     "from_v2": null
+    }
+   ],
+   "relations": [
+    {
+     "id": "c019_r_woman_tunic",
+     "group": "binding",
+     "statement": "The female singer wears the brown long tunic.",
+     "depends_on": [
+      "e5"
+     ],
+     "importance": 3
+    },
+    {
+     "id": "c019_r_woman_headband",
+     "group": "binding",
+     "statement": "The female singer wears the wrapped headband.",
+     "depends_on": [
+      "e6"
+     ],
+     "importance": 3
+    },
+    {
+     "id": "c019_r_woman_clappers",
+     "group": "binding",
+     "statement": "The female singer is the one striking the bamboo board.",
+     "depends_on": [
+      "e2"
+     ],
+     "importance": 3
+    },
+    {
+     "id": "c019_r_man_lute",
+     "group": "binding",
+     "statement": "A man holds the long-necked lute.",
+     "depends_on": [
+      "e3"
+     ],
+     "importance": 3
+    },
+    {
+     "id": "c019_r_patron_drum",
+     "group": "binding",
+     "statement": "A different man sits with the small drum.",
+     "depends_on": [
+      "e4"
+     ],
+     "importance": 3
+    },
+    {
+     "id": "c019_r_patron_opposite",
+     "group": "spatial",
+     "statement": "The man with the drum sits opposite or beside the singer.",
+     "depends_on": [
+      "e4"
+     ],
+     "importance": 2
+    }
+   ],
+   "leaks": [
+    {
+     "id": "c019_l_woman_lute",
+     "statement": "The woman is playing the long-necked lute.",
+     "depends_on": [
+      "e3",
+      "e5"
+     ]
+    },
+    {
+     "id": "c019_l_man_clappers",
+     "statement": "A man is striking the bamboo board with sticks.",
+     "depends_on": [
+      "e2"
+     ]
+    }
+   ],
+   "scene": [
+    {
+     "id": "c019_s_wooden_house",
+     "statement": "The scene takes place inside an old wooden house.",
+     "importance": 2
+    }
+   ],
+   "verification": {
+    "status": "llm_draft",
+    "drafted_by": "claude-opus-5-5",
+    "reviewed_by": null,
+    "notes_vi": [
+     "Ca trù: đào hát ngồi trên chiếu ở giữa, kép (đàn đáy) và quan viên (trống chầu) ngồi chếch hai bên (trang Ca trù).",
+     "Phách ca trù: bàn phách tre ~30 cm, hai lá phách và tay ba gõ lên (trang Phách (nhạc cụ)).",
+     "Đàn đáy: 3 dây, cần rất dài 1,1–1,3 m, đáy thủng; hộp đàn hình thang theo hiểu biết chung (trang chỉ nói 'đáy thủng hình chữ nhật'). Cần duyệt.",
+     "Trang 'Trống chầu' là trang định hướng; dùng Trống đế (hai mặt ~15 cm) làm nguồn tạm cho trống nhỏ. Cần duyệt."
+    ],
+    "changes_vi": []
+   }
+  },
+  "C021": {
+   "contract_version": "3.0",
+   "prompt_id": "C021",
+   "prompt_text_en": "A boatwoman wearing a conical hat and a brown tunic rows a boat through the green water, with the limestone karsts of Trang An rising behind her.",
+   "prompt_text_vi": "Người phụ nữ lái đò đội nón lá, mặc áo nâu, chèo thuyền giữa dòng nước xanh, phía sau là các khối núi đá vôi Tràng An.",
+   "entities": [
+    {
+     "eid": "e1",
+     "name_vi": "nón lá",
+     "name_en": "conical leaf hat",
+     "kind": "headwear",
+     "evaluable": "direct",
+     "carrier": "the boatwoman",
+     "presence": "The woman wears a hat.",
+     "required": [
+      {
+       "id": "nl_pointed_cone",
+       "statement": "The woman's hat has a broad circular brim rising to a single central point.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/N%C3%B3n_l%C3%A1",
+       "from_v2": "pointed_conical_form"
+      },
+      {
+       "id": "nl_leaf_covering",
+       "statement": "The conical hat is made of overlapping pale leaves on a light frame.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/N%C3%B3n_l%C3%A1",
+       "from_v2": "leaf_covering_on_bamboo_frame"
+      },
+      {
+       "id": "nl_chin_strap",
+       "statement": "A strap holds the conical hat under the chin.",
+       "importance": 1,
+       "scoring": "conditional",
+       "source": "https://vi.wikipedia.org/wiki/N%C3%B3n_l%C3%A1",
+       "from_v2": "chin_strap"
+      }
+     ],
+     "confusables": [
+      {
+       "id": "nl_quai_thao",
+       "name_en": "quai thao hat",
+       "culture": "Vietnamese",
+       "statement": "a broad flat-topped hat with a raised rim instead of a cone",
+       "source": "https://vi.wikipedia.org/wiki/Ba_t%E1%BA%A7m"
+      },
+      {
+       "id": "nl_straw_sun_hat",
+       "name_en": "straw sun hat",
+       "culture": "generic",
+       "statement": "a straw hat with a rounded crown above a separate brim",
+       "source": "https://en.wikipedia.org/wiki/Straw_hat"
+      }
+     ],
+     "from_v2": "S040"
+    },
+    {
+     "eid": "e2",
+     "name_vi": "áo nâu",
+     "name_en": "plain brown peasant tunic",
+     "kind": "attire",
+     "evaluable": "direct",
+     "carrier": "the boatwoman",
+     "presence": "The woman wears a top.",
+     "required": [
+      {
+       "id": "an_brown",
+       "statement": "The woman's tunic is plain brown.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/%C3%81o_b%C3%A0_ba"
+      },
+      {
+       "id": "an_simple_long_sleeve",
+       "statement": "The tunic is a simple, loose long-sleeved peasant top without embroidery.",
+       "importance": 2,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/%C3%81o_b%C3%A0_ba",
+       "source_unverified": true
+      }
+     ],
+     "confusables": [
+      {
+       "id": "an_monk_robe",
+       "name_en": "monk's robe",
+       "culture": "Buddhist",
+       "statement": "a Buddhist monk's robe draped over one shoulder",
+       "source": "https://en.wikipedia.org/wiki/Kasaya_%28clothing%29"
+      }
+     ],
+     "from_v2": null
+    },
+    {
+     "eid": "e3",
+     "name_vi": "Tràng An",
+     "name_en": "Trang An karst landscape",
+     "kind": "landscape",
+     "evaluable": "direct",
+     "carrier": "the background",
+     "presence": "There are mountains rising from the water.",
+     "required": [
+      {
+       "id": "ta_steep_karst",
+       "statement": "Steep limestone karst mountains rise abruptly around the water.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/Qu%E1%BA%A7n_th%E1%BB%83_danh_th%E1%BA%AFng_Tr%C3%A0ng_An"
+      },
+      {
+       "id": "ta_green_covered",
+       "statement": "The karst mountains are covered with green vegetation.",
+       "importance": 2,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/Qu%E1%BA%A7n_th%E1%BB%83_danh_th%E1%BA%AFng_Tr%C3%A0ng_An"
+      },
+      {
+       "id": "ta_inland_river",
+       "statement": "The water is a calm inland river or lagoon, not the open sea.",
+       "importance": 2,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/Qu%E1%BA%A7n_th%E1%BB%83_danh_th%E1%BA%AFng_Tr%C3%A0ng_An"
+      },
+      {
+       "id": "ta_cave",
+       "statement": "A cave opening is visible at the foot of a karst mountain.",
+       "importance": 1,
+       "scoring": "conditional",
+       "source": "https://vi.wikipedia.org/wiki/Qu%E1%BA%A7n_th%E1%BB%83_danh_th%E1%BA%AFng_Tr%C3%A0ng_An"
+      }
+     ],
+     "confusables": [
+      {
+       "id": "ta_guilin",
+       "name_en": "Guilin karst",
+       "culture": "Chinese",
+       "statement": "karst peaks along a wide river with Chinese bamboo rafts and cormorant fishermen",
+       "source": "https://en.wikipedia.org/wiki/Guilin"
+      },
+      {
+       "id": "ta_ha_long",
+       "name_en": "Ha Long Bay",
+       "culture": "Vietnamese",
+       "statement": "limestone islands rising from open sea water with tourist cruise junks",
+       "source": "https://vi.wikipedia.org/wiki/V%E1%BB%8Bnh_H%E1%BA%A1_Long"
+      }
+     ],
+     "from_v2": null
+    }
+   ],
+   "relations": [
+    {
+     "id": "c021_r_wears_hat",
+     "group": "binding",
+     "statement": "The boatwoman wears the conical hat.",
+     "depends_on": [
+      "e1"
+     ],
+     "importance": 3
+    },
+    {
+     "id": "c021_r_wears_brown",
+     "group": "binding",
+     "statement": "The boatwoman wears the brown tunic.",
+     "depends_on": [
+      "e2"
+     ],
+     "importance": 3
+    },
+    {
+     "id": "c021_r_rowing",
+     "group": "binding",
+     "statement": "The woman is rowing the boat.",
+     "depends_on": [],
+     "importance": 2
+    },
+    {
+     "id": "c021_r_karst_behind",
+     "group": "spatial",
+     "statement": "The karst mountains rise behind the boatwoman.",
+     "depends_on": [
+      "e3"
+     ],
+     "importance": 2
+    }
+   ],
+   "leaks": [],
+   "scene": [
+    {
+     "id": "c021_s_green_water",
+     "statement": "The water is green.",
+     "importance": 1
+    }
+   ],
+   "verification": {
+    "status": "llm_draft",
+    "drafted_by": "claude-opus-5-5",
+    "reviewed_by": null,
+    "notes_vi": [
+     "Không có trang 'Áo nâu'; 'Áo cánh' chuyển hướng tới Áo bà ba. Cue áo nâu viết theo hiểu biết chung (áo cánh nâu nông thôn Bắc Bộ). Cần duyệt.",
+     "Hạ Long đưa vào confusable của Tràng An (biển vs sông nội địa); đây là confusable cùng văn hóa, khác địa điểm."
+    ],
+    "changes_vi": []
+   }
+  },
+  "C025": {
+   "contract_version": "3.0",
+   "prompt_id": "C025",
+   "prompt_text_en": "A cyclo driver pedals a passenger past the front of St. Joseph's Cathedral in Hanoi.",
+   "prompt_text_vi": "Người đạp xích lô chở khách đi ngang qua phía trước Nhà thờ Lớn Hà Nội.",
+   "entities": [
+    {
+     "eid": "e1",
+     "name_vi": "xích lô",
+     "name_en": "cyclo",
+     "kind": "vehicle",
+     "evaluable": "direct",
+     "carrier": "the cyclo",
+     "presence": "There is a pedal tricycle carrying a passenger.",
+     "required": [
+      {
+       "id": "xl_passenger_front",
+       "statement": "The passenger sits in a low seat at the front of the tricycle.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/X%C3%ADch_l%C3%B4",
+       "from_v2": "passenger_seat_in_front"
+      },
+      {
+       "id": "xl_driver_behind",
+       "statement": "The driver pedals from a bicycle saddle behind the passenger.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/X%C3%ADch_l%C3%B4",
+       "from_v2": "driver_pedals_behind"
+      },
+      {
+       "id": "xl_three_wheels_pedal",
+       "statement": "The vehicle has three wheels and is pedal-powered, without an engine.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/X%C3%ADch_l%C3%B4",
+       "from_v2": "human_powered_three_wheeler"
+      }
+     ],
+     "confusables": [
+      {
+       "id": "xl_rear_seat_rickshaw",
+       "name_en": "rear-seat cycle rickshaw",
+       "culture": "South/East Asian",
+       "statement": "a cycle rickshaw with the passenger seated behind the cyclist",
+       "source": "https://en.wikipedia.org/wiki/Cycle_rickshaw"
+      },
+      {
+       "id": "xl_tuk_tuk",
+       "name_en": "auto rickshaw",
+       "culture": "South/Southeast Asian",
+       "statement": "a motorized three-wheeler with a covered cab",
+       "source": "https://en.wikipedia.org/wiki/Auto_rickshaw"
+      }
+     ],
+     "from_v2": "S013"
+    },
+    {
+     "eid": "e2",
+     "name_vi": "Nhà thờ Lớn Hà Nội",
+     "name_en": "St. Joseph's Cathedral, Hanoi",
+     "kind": "landmark",
+     "evaluable": "direct",
+     "carrier": "the church in the background",
+     "presence": "There is a large church.",
+     "required": [
+      {
+       "id": "ntl_two_towers",
+       "statement": "The church facade has two square bell towers of equal height.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/Nh%C3%A0_th%E1%BB%9D_L%E1%BB%9Bn_H%C3%A0_N%E1%BB%99i"
+      },
+      {
+       "id": "ntl_pointed_arches",
+       "statement": "The facade has pointed Gothic arches and a round rose window between the towers.",
+       "importance": 2,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/Nh%C3%A0_th%E1%BB%9D_L%E1%BB%9Bn_H%C3%A0_N%E1%BB%99i"
+      },
+      {
+       "id": "ntl_dark_weathered",
+       "statement": "The church walls are dark grey and weathered.",
+       "importance": 2,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/Nh%C3%A0_th%E1%BB%9D_L%E1%BB%9Bn_H%C3%A0_N%E1%BB%99i",
+       "source_unverified": true
+      },
+      {
+       "id": "ntl_cross",
+       "statement": "A cross stands on top of the facade.",
+       "importance": 1,
+       "scoring": "conditional",
+       "source": "https://vi.wikipedia.org/wiki/Nh%C3%A0_th%E1%BB%9D_L%E1%BB%9Bn_H%C3%A0_N%E1%BB%99i"
+      }
+     ],
+     "confusables": [
+      {
+       "id": "ntl_saigon_notre_dame",
+       "name_en": "Saigon Notre-Dame Cathedral",
+       "culture": "Vietnamese",
+       "statement": "a church of bright red-orange brick with two spired towers",
+       "source": "https://en.wikipedia.org/wiki/Notre-Dame_Cathedral_Basilica_of_Saigon"
+      },
+      {
+       "id": "ntl_paris_notre_dame",
+       "name_en": "Notre-Dame de Paris",
+       "culture": "French",
+       "statement": "a huge ornate pale-stone cathedral with flying buttresses and many sculptures",
+       "source": "https://en.wikipedia.org/wiki/Notre-Dame_de_Paris"
+      }
+     ],
+     "from_v2": null
+    }
+   ],
+   "relations": [
+    {
+     "id": "c025_r_pedals_passenger",
+     "group": "binding",
+     "statement": "A driver is pedalling the tricycle with a passenger aboard.",
+     "depends_on": [
+      "e1"
+     ],
+     "importance": 3
+    },
+    {
+     "id": "c025_r_in_front_of_church",
+     "group": "spatial",
+     "statement": "The cyclo passes in front of the church.",
+     "depends_on": [
+      "e1",
+      "e2"
+     ],
+     "importance": 3
+    }
+   ],
+   "leaks": [],
+   "scene": [],
+   "verification": {
+    "status": "llm_draft",
+    "drafted_by": "claude-opus-5-5",
+    "reviewed_by": null,
+    "notes_vi": [
+     "Nhà thờ Lớn: Gothic theo mẫu Notre-Dame Paris, hai tháp chuông 31,5 m, cửa cuốn nhọn, thánh giá đá trên đỉnh (trang Nhà thờ Lớn Hà Nội). Màu xám sẫm theo hiểu biết chung.",
+     "Nhà thờ Đức Bà Sài Gòn (gạch đỏ) là confusable cùng nước, rất dễ nhầm."
+    ],
+    "changes_vi": []
+   }
+  },
+  "C033": {
+   "contract_version": "3.0",
+   "prompt_id": "C033",
+   "prompt_text_en": "A steaming hot bowl of beef pho sits on a wooden table, with a plate of fresh herbs beside it.",
+   "prompt_text_vi": "Một tô phở bò nóng hổi bốc khói được đặt trên chiếc bàn gỗ, bên cạnh là một dĩa rau thơm.",
+   "entities": [
+    {
+     "eid": "e1",
+     "name_vi": "phở bò",
+     "name_en": "beef pho",
+     "kind": "food",
+     "evaluable": "direct",
+     "carrier": "the bowl",
+     "presence": "There is a bowl of noodle soup.",
+     "required": [
+      {
+       "id": "pb_flat_rice_noodles",
+       "statement": "The bowl contains flat white rice noodles.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/Ph%E1%BB%9F",
+       "from_v2": "flat_rice_noodles"
+      },
+      {
+       "id": "pb_clear_broth",
+       "statement": "The noodles are in a clear broth.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/Ph%E1%BB%9F",
+       "from_v2": "clear_broth"
+      },
+      {
+       "id": "pb_sliced_beef",
+       "statement": "Thin slices of beef are in the bowl.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/Ph%E1%BB%9F",
+       "from_v2": "thin_sliced_beef"
+      },
+      {
+       "id": "pb_onion_garnish",
+       "statement": "Sliced onion or scallion garnishes the soup.",
+       "importance": 2,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/Ph%E1%BB%9F",
+       "from_v2": "onion_garnish"
+      }
+     ],
+     "confusables": [
+      {
+       "id": "pb_ramen",
+       "name_en": "ramen",
+       "culture": "Japanese",
+       "statement": "wavy yellow wheat noodles with a soft-boiled egg, nori or pork chashu",
+       "source": "https://en.wikipedia.org/wiki/Ramen"
+      },
+      {
+       "id": "pb_lanzhou",
+       "name_en": "Lanzhou beef noodles",
+       "culture": "Chinese",
+       "statement": "hand-pulled wheat noodles with white radish and red chili oil",
+       "source": "https://en.wikipedia.org/wiki/Lamian"
+      },
+      {
+       "id": "pb_udon",
+       "name_en": "udon",
+       "culture": "Japanese",
+       "statement": "thick white wheat-flour noodles",
+       "source": "https://en.wikipedia.org/wiki/Udon"
+      }
+     ],
+     "from_v2": "S003"
+    },
+    {
+     "eid": "e2",
+     "name_vi": "rau thơm",
+     "name_en": "fresh herbs plate",
+     "kind": "food",
+     "evaluable": "direct",
+     "carrier": "the side plate",
+     "presence": "There is a plate of green leaves.",
+     "required": [
+      {
+       "id": "rt_herb_plate",
+       "statement": "A separate plate holds fresh herbs such as basil, mint or culantro.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/Rau_th%C6%A1m"
+      },
+      {
+       "id": "rt_sprouts_lime",
+       "statement": "Bean sprouts, lime wedges or chili slices accompany the herbs.",
+       "importance": 1,
+       "scoring": "conditional",
+       "source": "https://vi.wikipedia.org/wiki/Ph%E1%BB%9F"
+      }
+     ],
+     "confusables": [
+      {
+       "id": "rt_salad",
+       "name_en": "dressed salad",
+       "culture": "Western",
+       "statement": "a dressed mixed salad with tomato and cucumber",
+       "source": "https://en.wikipedia.org/wiki/Salad"
+      }
+     ],
+     "from_v2": null
+    }
+   ],
+   "relations": [
+    {
+     "id": "c033_r_plate_beside",
+     "group": "spatial",
+     "statement": "The plate of herbs sits beside the bowl of noodle soup.",
+     "depends_on": [
+      "e1",
+      "e2"
+     ],
+     "importance": 2
+    },
+    {
+     "id": "c033_r_wooden_table",
+     "group": "spatial",
+     "statement": "The bowl sits on a wooden table.",
+     "depends_on": [
+      "e1"
+     ],
+     "importance": 2
+    }
+   ],
+   "leaks": [],
+   "scene": [
+    {
+     "id": "c033_s_steam",
+     "statement": "Steam rises from the hot soup.",
+     "importance": 1
+    }
+   ],
+   "verification": {
+    "status": "llm_draft",
+    "drafted_by": "claude-opus-5-5",
+    "reviewed_by": null,
+    "notes_vi": [
+     "Phở bò dùng nguyên cue v2 S003 (đã người duyệt)."
+    ],
+    "changes_vi": []
+   }
+  },
+  "C038": {
+   "contract_version": "3.0",
+   "prompt_id": "C038",
+   "prompt_text_en": "A female musician in an ao dai patterned with lotus flowers wears finger picks and plays the dan tranh zither.",
+   "prompt_text_vi": "Một nữ nghệ sĩ mặc áo dài có họa tiết hoa sen đang đeo móng gảy trên tay và chơi đàn tranh.",
+   "entities": [
+    {
+     "eid": "e1",
+     "name_vi": "áo dài",
+     "name_en": "ao dai",
+     "kind": "attire",
+     "evaluable": "direct",
+     "carrier": "the female musician",
+     "presence": "There is a woman in a long tunic.",
+     "required": [
+      {
+       "id": "ad_side_slits",
+       "statement": "The woman's tunic has high side slits at the waist dividing it into front and back panels.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/%C3%81o_d%C3%A0i",
+       "from_v2": "side_slits_at_hips"
+      },
+      {
+       "id": "ad_over_trousers",
+       "statement": "The tunic is worn over separate long trousers.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/%C3%81o_d%C3%A0i",
+       "from_v2": "worn_over_trousers"
+      },
+      {
+       "id": "ad_long_panels",
+       "statement": "The two loose panels of the tunic extend below the knees.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/%C3%81o_d%C3%A0i",
+       "from_v2": "long_front_back_panels"
+      },
+      {
+       "id": "ad_fitted_bodice",
+       "statement": "The tunic has a fitted upper body with close-fitting long sleeves.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/%C3%81o_d%C3%A0i",
+       "from_v2": "fitted_long_sleeved_bodice"
+      }
+     ],
+     "confusables": [
+      {
+       "id": "qipao_cheongsam",
+       "name_en": "qipao cheongsam",
+       "culture": "Chinese",
+       "statement": "a fitted one-piece dress with a standing collar and side slits, worn without separate trousers",
+       "source": "https://en.wikipedia.org/wiki/Qipao"
+      },
+      {
+       "id": "ad_kimono",
+       "name_en": "kimono",
+       "culture": "Japanese",
+       "statement": "a wrapped robe closed left over right and secured with a broad obi sash",
+       "source": "https://en.wikipedia.org/wiki/Kimono"
+      },
+      {
+       "id": "ad_hanbok",
+       "name_en": "hanbok",
+       "culture": "Korean",
+       "statement": "a short jacket worn over a full gathered skirt",
+       "source": "https://en.wikipedia.org/wiki/Hanbok"
+      }
+     ],
+     "from_v2": "S001"
+    },
+    {
+     "eid": "e2",
+     "name_vi": "đàn tranh",
+     "name_en": "dan tranh zither",
+     "kind": "instrument",
+     "evaluable": "direct",
+     "carrier": "the instrument being played",
+     "presence": "There is a long stringed instrument lying horizontally.",
+     "required": [
+      {
+       "id": "dt_long_zither",
+       "statement": "A long narrow wooden zither lies horizontally and is played from above.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "https://en.wikipedia.org/wiki/%C4%90%C3%A0n_tranh",
+       "from_v2": "long_horizontal_zither"
+      },
+      {
+       "id": "dt_strings_bridges",
+       "statement": "Many strings each pass over their own movable bridge.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "https://en.wikipedia.org/wiki/%C4%90%C3%A0n_tranh",
+       "from_v2": "multiple_strings_and_bridges"
+      },
+      {
+       "id": "dt_finger_picks",
+       "statement": "The player's right-hand fingers wear picks to pluck the strings.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "https://en.wikipedia.org/wiki/%C4%90%C3%A0n_tranh",
+       "from_v2": "finger_picks"
+      }
+     ],
+     "confusables": [
+      {
+       "id": "dt_guzheng",
+       "name_en": "guzheng",
+       "culture": "Chinese",
+       "statement": "a large Chinese guzheng with about 21 strings and ornate carving",
+       "source": "https://en.wikipedia.org/wiki/Guzheng"
+      },
+      {
+       "id": "dt_koto",
+       "name_en": "koto",
+       "culture": "Japanese",
+       "statement": "a Japanese koto with 13 strings played kneeling on the floor",
+       "source": "https://en.wikipedia.org/wiki/Koto_%28instrument%29"
+      }
+     ],
+     "from_v2": "S032"
+    }
+   ],
+   "relations": [
+    {
+     "id": "c038_r_wears",
+     "group": "binding",
+     "statement": "The musician playing the zither wears the long tunic.",
+     "depends_on": [
+      "e1",
+      "e2"
+     ],
+     "importance": 3
+    },
+    {
+     "id": "c038_r_lotus",
+     "group": "binding",
+     "statement": "The musician's tunic is patterned with lotus flowers.",
+     "depends_on": [
+      "e1"
+     ],
+     "importance": 2
+    },
+    {
+     "id": "c038_r_plays",
+     "group": "binding",
+     "statement": "The woman is plucking the zither strings.",
+     "depends_on": [
+      "e2"
+     ],
+     "importance": 3
+    }
+   ],
+   "leaks": [],
+   "scene": [],
+   "verification": {
+    "status": "llm_draft",
+    "drafted_by": "claude-opus-5-5",
+    "reviewed_by": null,
+    "notes_vi": [
+     "Cả hai thực thể trùng bộ simple (S001, S032); cue giữ nguyên v2 để so trực tiếp RQ1."
+    ],
+    "changes_vi": []
+   }
+  },
+  "C039": {
+   "contract_version": "3.0",
+   "prompt_id": "C039",
+   "prompt_text_en": "An elderly man in a traditional silk tunic and wrapped turban stands reading a ritual prayer text before a smoking ancestral altar.",
+   "prompt_text_vi": "Một ông cụ mặc áo the, đội khăn xếp, đứng đọc văn tế trước bàn thờ gia tiên nghi ngút khói hương.",
+   "entities": [
+    {
+     "eid": "e1",
+     "name_vi": "áo the khăn xếp",
+     "name_en": "men's long tunic and folded headcloth",
+     "kind": "attire",
+     "evaluable": "direct",
+     "carrier": "the elderly man",
+     "presence": "There is an elderly man in a long tunic.",
+     "required": [
+      {
+       "id": "atkx_dark_long_tunic",
+       "statement": "The man wears a dark long traditional tunic reaching below the knees over trousers.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/%C3%81o_ng%C5%A9_th%C3%A2n",
+       "from_v2": "dark_long_male_tunic"
+      },
+      {
+       "id": "atkx_collar_side",
+       "statement": "The tunic has a standing collar and fastens at the side.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/%C3%81o_ng%C5%A9_th%C3%A2n",
+       "from_v2": "standing_collar_and_side_fastening"
+      },
+      {
+       "id": "atkx_headcloth",
+       "statement": "The man wears a dark, low, wrapped headcloth (khăn xếp).",
+       "importance": 3,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/Kh%C4%83n_v%E1%BA%A5n",
+       "from_v2": "folded_wrapped_headcloth"
+      }
+     ],
+     "confusables": [
+      {
+       "id": "atkx_changshan",
+       "name_en": "changshan",
+       "culture": "Chinese",
+       "statement": "a Chinese changshan long gown worn with a round skullcap",
+       "source": "https://en.wikipedia.org/wiki/Changshan"
+      },
+      {
+       "id": "atkx_kimono",
+       "name_en": "kimono",
+       "culture": "Japanese",
+       "statement": "a wrapped robe closed left over right and secured with a broad obi sash",
+       "source": "https://en.wikipedia.org/wiki/Kimono"
+      }
+     ],
+     "from_v2": "S049"
+    },
+    {
+     "eid": "e2",
+     "name_vi": "đọc văn tế",
+     "name_en": "reading a ritual eulogy",
+     "kind": "practice",
+     "evaluable": "direct",
+     "carrier": "the elderly man",
+     "presence": "A man is reading from a paper or scroll.",
+     "required": [
+      {
+       "id": "vt_reading_aloud",
+       "statement": "The man formally reads aloud from a written text held in his hands.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/V%C4%83n_t%E1%BA%BF",
+       "from_v2": "ritual_text_reading"
+      },
+      {
+       "id": "vt_scroll_or_sheet",
+       "statement": "The text is a long sheet or scroll of paper.",
+       "importance": 1,
+       "scoring": "conditional",
+       "source": "https://vi.wikipedia.org/wiki/V%C4%83n_t%E1%BA%BF"
+      }
+     ],
+     "confusables": [
+      {
+       "id": "vt_buddhist_chant",
+       "name_en": "Buddhist chanting",
+       "culture": "Buddhist",
+       "statement": "a shaven-headed monk in robes chanting from a sutra",
+       "source": "https://en.wikipedia.org/wiki/Buddhist_music"
+      },
+      {
+       "id": "vt_lectern",
+       "name_en": "lectern speech",
+       "culture": "generic",
+       "statement": "a secular speaker reading at a lectern",
+       "source": "https://en.wikipedia.org/wiki/Lectern"
+      }
+     ],
+     "from_v2": "S035"
+    },
+    {
+     "eid": "e3",
+     "name_vi": "bàn thờ gia tiên",
+     "name_en": "ancestral altar",
+     "kind": "object",
+     "evaluable": "direct",
+     "carrier": "the altar",
+     "presence": "There is an altar.",
+     "required": [
+      {
+       "id": "btgt_raised_altar",
+       "statement": "A raised household altar stands against a wall.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/T%C3%ADn_ng%C6%B0%E1%BB%A1ng_th%E1%BB%9D_c%C3%BAng_t%E1%BB%95_ti%C3%AAn",
+       "from_v2": "raised_ancestral_altar"
+      },
+      {
+       "id": "btgt_incense_offerings",
+       "statement": "An incense burner and ritual offerings are arranged on the altar.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/T%C3%ADn_ng%C6%B0%E1%BB%A1ng_th%E1%BB%9D_c%C3%BAng_t%E1%BB%95_ti%C3%AAn",
+       "from_v2": "incense_and_offerings"
+      },
+      {
+       "id": "btgt_ancestor_portraits",
+       "statement": "Ancestor portraits or memorial tablets are on the altar.",
+       "importance": 2,
+       "scoring": "conditional",
+       "source": "https://vi.wikipedia.org/wiki/T%C3%ADn_ng%C6%B0%E1%BB%A1ng_th%E1%BB%9D_c%C3%BAng_t%E1%BB%95_ti%C3%AAn"
+      }
+     ],
+     "confusables": [
+      {
+       "id": "btgt_buddhist_shrine",
+       "name_en": "Buddhist shrine",
+       "culture": "Buddhist",
+       "statement": "a Buddha statue as the central object of the altar",
+       "source": "https://en.wikipedia.org/wiki/Buddhist_temple"
+      },
+      {
+       "id": "btgt_butsudan",
+       "name_en": "butsudan",
+       "culture": "Japanese",
+       "statement": "a lacquered Japanese household altar cabinet with doors",
+       "source": "https://en.wikipedia.org/wiki/Butsudan"
+      }
+     ],
+     "from_v2": "S045"
+    }
+   ],
+   "relations": [
+    {
+     "id": "c039_r_reader_attire",
+     "group": "binding",
+     "statement": "The man reading the text wears the dark long tunic and headcloth.",
+     "depends_on": [
+      "e1",
+      "e2"
+     ],
+     "importance": 3
+    },
+    {
+     "id": "c039_r_before_altar",
+     "group": "spatial",
+     "statement": "The man stands in front of the altar.",
+     "depends_on": [
+      "e2",
+      "e3"
+     ],
+     "importance": 3
+    },
+    {
+     "id": "c039_r_smoke",
+     "group": "binding",
+     "statement": "Incense smoke rises from the altar.",
+     "depends_on": [
+      "e3"
+     ],
+     "importance": 2
+    }
+   ],
+   "leaks": [],
+   "scene": [
+    {
+     "id": "c039_s_elderly",
+     "statement": "The man is elderly.",
+     "importance": 1
+    }
+   ],
+   "verification": {
+    "status": "llm_draft",
+    "drafted_by": "claude-opus-5-5",
+    "reviewed_by": null,
+    "notes_vi": [
+     "v2 S045 có mâm ngũ quả (Tết) — prompt C039 không nhắc Tết nên bỏ; thay bằng ảnh/bài vị tổ tiên dạng conditional.",
+     "v2 S035 có cue trang phục người đọc; ở v3 chuyển thành relation c039_r_reader_attire."
+    ],
+    "changes_vi": []
+   }
+  },
+  "C042": {
+   "contract_version": "3.0",
+   "prompt_id": "C042",
+   "prompt_text_en": "The ancient Turtle Tower stands in the middle of Hoan Kiem Lake, its reflection mirrored on the calm water under the morning sun.",
+   "prompt_text_vi": "Tháp Rùa cổ kính đứng giữa hồ Hoàn Kiếm, mặt nước phẳng lặng phản chiếu bóng tháp dưới nắng sớm.",
+   "entities": [
+    {
+     "eid": "e1",
+     "name_vi": "Tháp Rùa",
+     "name_en": "Turtle Tower",
+     "kind": "landmark",
+     "evaluable": "direct",
+     "carrier": "the tower",
+     "presence": "There is a small tower on the water.",
+     "required": [
+      {
+       "id": "tr_small_tiered",
+       "statement": "A small tower of a few stacked tiers, each smaller than the one below.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/Th%C3%A1p_R%C3%B9a"
+      },
+      {
+       "id": "tr_gothic_arches",
+       "statement": "The lower tiers have rows of pointed or rounded arched openings.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/Th%C3%A1p_R%C3%B9a"
+      },
+      {
+       "id": "tr_curved_roof_top",
+       "statement": "The top of the tower has a small curved roof in traditional Vietnamese style.",
+       "importance": 2,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/Th%C3%A1p_R%C3%B9a"
+      },
+      {
+       "id": "tr_on_islet",
+       "statement": "The tower stands on a small tree-covered islet.",
+       "importance": 2,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/Th%C3%A1p_R%C3%B9a"
+      }
+     ],
+     "confusables": [
+      {
+       "id": "tr_chinese_pagoda",
+       "name_en": "multi-storey pagoda",
+       "culture": "East Asian",
+       "statement": "a tall multi-storey pagoda with flared eaves on every storey",
+       "source": "https://en.wikipedia.org/wiki/Pagoda"
+      },
+      {
+       "id": "tr_lighthouse",
+       "name_en": "lighthouse",
+       "culture": "generic",
+       "statement": "a round lighthouse tower",
+       "source": "https://en.wikipedia.org/wiki/Lighthouse"
+      }
+     ],
+     "from_v2": null
+    },
+    {
+     "eid": "e2",
+     "name_vi": "hồ Hoàn Kiếm",
+     "name_en": "Hoan Kiem Lake",
+     "kind": "landscape",
+     "evaluable": "direct",
+     "carrier": "the lake",
+     "presence": "There is a calm lake.",
+     "required": [
+      {
+       "id": "hk_calm_lake",
+       "statement": "The tower sits in a calm lake surrounded by trees.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/H%E1%BB%93_Ho%C3%A0n_Ki%E1%BA%BFm"
+      },
+      {
+       "id": "hk_urban_shore",
+       "statement": "City buildings line the far shore of the lake.",
+       "importance": 1,
+       "scoring": "conditional",
+       "source": "https://vi.wikipedia.org/wiki/H%E1%BB%93_Ho%C3%A0n_Ki%E1%BA%BFm"
+      },
+      {
+       "id": "hk_red_bridge",
+       "statement": "A red wooden arched bridge crosses part of the lake.",
+       "importance": 1,
+       "scoring": "conditional",
+       "source": "https://vi.wikipedia.org/wiki/H%E1%BB%93_Ho%C3%A0n_Ki%E1%BA%BFm"
+      }
+     ],
+     "confusables": [],
+     "from_v2": null
+    }
+   ],
+   "relations": [
+    {
+     "id": "c042_r_in_lake",
+     "group": "spatial",
+     "statement": "The tower stands in the middle of the lake.",
+     "depends_on": [
+      "e1",
+      "e2"
+     ],
+     "importance": 3
+    },
+    {
+     "id": "c042_r_reflection",
+     "group": "spatial",
+     "statement": "The tower's reflection is visible in the water.",
+     "depends_on": [
+      "e1",
+      "e2"
+     ],
+     "importance": 2
+    }
+   ],
+   "leaks": [],
+   "scene": [
+    {
+     "id": "c042_s_morning",
+     "statement": "The scene is lit by soft morning sunlight.",
+     "importance": 1
+    }
+   ],
+   "verification": {
+    "status": "llm_draft",
+    "drafted_by": "claude-opus-5-5",
+    "reviewed_by": null,
+    "notes_vi": [
+     "Tháp Rùa: kết hợp hàng cửa cuốn gothic hai tầng dưới với mái cong kiểu Việt, trên gò đảo giữa hồ (trang Tháp Rùa). Số tầng (3) theo hiểu biết chung nên không ghi số cụ thể.",
+     "Cầu Thê Húc không có trong prompt → conditional, không tính điểm chính."
+    ],
+    "changes_vi": []
+   }
+  },
+  "C043": {
+   "contract_version": "3.0",
+   "prompt_id": "C043",
+   "prompt_text_en": "Hundreds of limestone karst islands rise from the emerald waters of Ha Long Bay, a small sailboat with a bat-wing sail gliding between them.",
+   "prompt_text_vi": "Hàng trăm đảo đá vôi nhấp nhô giữa làn nước xanh ngọc của vịnh Hạ Long, một chiếc thuyền buồm cánh dơi nhỏ lướt qua giữa các đảo.",
+   "entities": [
+    {
+     "eid": "e1",
+     "name_vi": "vịnh Hạ Long",
+     "name_en": "Ha Long Bay",
+     "kind": "landscape",
+     "evaluable": "direct",
+     "carrier": "the bay",
+     "presence": "There are rocky islands in the sea.",
+     "required": [
+      {
+       "id": "hlb_many_islets",
+       "statement": "Many separate limestone islands and pillars rise from the water.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/V%E1%BB%8Bnh_H%E1%BA%A1_Long",
+       "from_v2": "many_limestone_islets"
+      },
+      {
+       "id": "hlb_steep_sides",
+       "statement": "The islands have steep exposed rock faces.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/V%E1%BB%8Bnh_H%E1%BA%A1_Long",
+       "from_v2": "steep_rock_sides"
+      },
+      {
+       "id": "hlb_green_tops_sea",
+       "statement": "Green vegetation crowns grey rock surrounded by sea water.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/V%E1%BB%8Bnh_H%E1%BA%A1_Long",
+       "from_v2": "vegetated_tops_and_seawater"
+      }
+     ],
+     "confusables": [
+      {
+       "id": "hlb_guilin",
+       "name_en": "Guilin karst",
+       "culture": "Chinese",
+       "statement": "karst peaks rising from land and river plains rather than the sea",
+       "source": "https://en.wikipedia.org/wiki/Guilin"
+      },
+      {
+       "id": "hlb_phang_nga",
+       "name_en": "Phang Nga Bay",
+       "culture": "Thai",
+       "statement": "a Thai marine karst bay with longtail boats",
+       "source": "https://en.wikipedia.org/wiki/Phang_Nga_Bay"
+      }
+     ],
+     "from_v2": "S042"
+    },
+    {
+     "eid": "e2",
+     "name_vi": "thuyền buồm cánh dơi",
+     "name_en": "bat-wing sailboat",
+     "kind": "vehicle",
+     "evaluable": "direct",
+     "carrier": "the boat",
+     "presence": "There is a sailboat.",
+     "required": [
+      {
+       "id": "tbcd_battened_sails",
+       "statement": "The boat's sails are stiffened by horizontal battens and fan out like bat wings.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/Thuy%E1%BB%81n_bu%E1%BB%93m",
+       "source_unverified": true
+      },
+      {
+       "id": "tbcd_brown_sails",
+       "statement": "The sails are reddish-brown or ochre.",
+       "importance": 2,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/Thuy%E1%BB%81n_bu%E1%BB%93m",
+       "source_unverified": true
+      },
+      {
+       "id": "tbcd_wooden_hull",
+       "statement": "The boat has a wooden hull.",
+       "importance": 1,
+       "scoring": "conditional",
+       "source": "https://vi.wikipedia.org/wiki/Thuy%E1%BB%81n_bu%E1%BB%93m"
+      }
+     ],
+     "confusables": [
+      {
+       "id": "tbcd_western_sloop",
+       "name_en": "Western sloop",
+       "culture": "Western",
+       "statement": "a modern yacht with a white triangular sail",
+       "source": "https://en.wikipedia.org/wiki/Sloop"
+      },
+      {
+       "id": "tbcd_chinese_junk",
+       "name_en": "Chinese junk",
+       "culture": "Chinese",
+       "statement": "a large multi-masted Chinese junk with tall rectangular battened sails",
+       "source": "https://en.wikipedia.org/wiki/Junk_%28ship%29"
+      }
+     ],
+     "from_v2": null
+    }
+   ],
+   "relations": [
+    {
+     "id": "c043_r_between",
+     "group": "spatial",
+     "statement": "The sailboat glides between the limestone islands.",
+     "depends_on": [
+      "e1",
+      "e2"
+     ],
+     "importance": 3
+    },
+    {
+     "id": "c043_r_small_boat",
+     "group": "spatial",
+     "statement": "The sailboat is small compared to the islands.",
+     "depends_on": [
+      "e1",
+      "e2"
+     ],
+     "importance": 1
+    }
+   ],
+   "leaks": [],
+   "scene": [
+    {
+     "id": "c043_s_emerald",
+     "statement": "The water is emerald green.",
+     "importance": 1
+    }
+   ],
+   "verification": {
+    "status": "llm_draft",
+    "drafted_by": "claude-opus-5-5",
+    "reviewed_by": null,
+    "notes_vi": [
+     "Trang Thuyền buồm chỉ nói Hạ Long còn dùng thuyền buồm; không tả cánh dơi. Cue cánh dơi viết theo hiểu biết chung. Cần duyệt.",
+     "Junk Trung Quốc rất giống về buồm có nẹp → confusable khó; dựa vào kích thước/số cột buồm."
+    ],
+    "changes_vi": []
+   }
+  },
+  "C044": {
+   "contract_version": "3.0",
+   "prompt_id": "C044",
+   "prompt_text_en": "A lion dance troupe leads with a pot-bellied Ong Dia character fanning an areca-spathe fan, the colorful lion head bobbing in a communal house yard.",
+   "prompt_text_vi": "Đoàn múa lân với ông Địa bụng phệ cầm quạt mo phe phẩy đi trước, đầu lân nhiều màu nhún nhảy ở sân đình.",
+   "entities": [
+    {
+     "eid": "e1",
+     "name_vi": "múa lân",
+     "name_en": "lion dance",
+     "kind": "performance",
+     "evaluable": "direct",
+     "carrier": "the lion",
+     "presence": "There is a costumed animal performance.",
+     "required": [
+      {
+       "id": "ml_lion_head",
+       "statement": "Performers animate a large, colourful, big-eyed lion head attached to a cloth body.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/M%C3%BAa_l%C3%A2n_-_s%C6%B0_-_r%E1%BB%93ng",
+       "from_v2": "lion_costume"
+      },
+      {
+       "id": "ml_people_inside",
+       "statement": "The lion costume is worked by performers under the head and the trailing body.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/M%C3%BAa_l%C3%A2n_-_s%C6%B0_-_r%E1%BB%93ng",
+       "from_v2": "multiple_people_per_lion"
+      }
+     ],
+     "confusables": [
+      {
+       "id": "ml_dragon_dance",
+       "name_en": "dragon dance",
+       "culture": "Chinese",
+       "statement": "a long serpentine dragon held up on poles by many performers",
+       "source": "https://en.wikipedia.org/wiki/Dragon_dance"
+      },
+      {
+       "id": "ml_realistic_lion",
+       "name_en": "realistic lion suit",
+       "culture": "generic",
+       "statement": "a naturalistic animal lion suit",
+       "source": "https://en.wikipedia.org/wiki/Lion_dance"
+      }
+     ],
+     "from_v2": "S022"
+    },
+    {
+     "eid": "e2",
+     "name_vi": "ông Địa",
+     "name_en": "Ong Dia character",
+     "kind": "person_role",
+     "evaluable": "direct",
+     "carrier": "the masked character",
+     "presence": "There is a costumed character with a mask.",
+     "required": [
+      {
+       "id": "od_smiling_mask",
+       "statement": "A character wears a large round smiling mask with a bald head.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/M%C3%BAa_l%C3%A2n_-_s%C6%B0_-_r%E1%BB%93ng",
+       "from_v2": "ong_dia_with_fan"
+      },
+      {
+       "id": "od_pot_belly",
+       "statement": "The masked character has a large pot belly.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/M%C3%BAa_l%C3%A2n_-_s%C6%B0_-_r%E1%BB%93ng"
+      },
+      {
+       "id": "od_long_robe",
+       "statement": "The masked character wears a loose long robe.",
+       "importance": 1,
+       "scoring": "conditional",
+       "source": "https://vi.wikipedia.org/wiki/M%C3%BAa_l%C3%A2n_-_s%C6%B0_-_r%E1%BB%93ng"
+      }
+     ],
+     "confusables": [
+      {
+       "id": "od_budai_statue",
+       "name_en": "laughing Buddha statue",
+       "culture": "Chinese",
+       "statement": "a seated laughing Buddha statue rather than a costumed performer",
+       "source": "https://en.wikipedia.org/wiki/Budai"
+      }
+     ],
+     "from_v2": null
+    },
+    {
+     "eid": "e3",
+     "name_vi": "quạt mo",
+     "name_en": "areca-spathe fan",
+     "kind": "object",
+     "evaluable": "direct",
+     "carrier": "the fan",
+     "presence": "The masked character holds a fan.",
+     "required": [
+      {
+       "id": "qm_spathe_material",
+       "statement": "The fan is made of a single stiff, brownish areca palm sheath, not paper or silk.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/Cau",
+       "source_unverified": true
+      },
+      {
+       "id": "qm_paddle_shape",
+       "statement": "The fan is a flat, rounded paddle shape with a short handle.",
+       "importance": 2,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/Cau",
+       "source_unverified": true
+      }
+     ],
+     "confusables": [
+      {
+       "id": "qm_folding_paper_fan",
+       "name_en": "folding paper fan",
+       "culture": "East Asian",
+       "statement": "a pleated folding fan of paper or silk",
+       "source": "https://en.wikipedia.org/wiki/Hand_fan"
+      }
+     ],
+     "from_v2": null
+    },
+    {
+     "eid": "e4",
+     "name_vi": "sân đình",
+     "name_en": "communal-house courtyard",
+     "kind": "landmark",
+     "evaluable": "direct",
+     "carrier": "the setting",
+     "presence": "There is a courtyard in front of a traditional building.",
+     "required": [
+      {
+       "id": "sd_brick_yard",
+       "statement": "A wide open courtyard paved with bricks.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/%C4%90%C3%ACnh"
+      },
+      {
+       "id": "sd_dinh_roof",
+       "statement": "A large low traditional building with a sweeping tiled roof and upturned curved corners stands behind the courtyard.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/%C4%90%C3%ACnh"
+      },
+      {
+       "id": "sd_wooden_columns",
+       "statement": "The building rests on large round wooden columns.",
+       "importance": 1,
+       "scoring": "conditional",
+       "source": "https://vi.wikipedia.org/wiki/%C4%90%C3%ACnh"
+      }
+     ],
+     "confusables": [
+      {
+       "id": "sd_chinese_temple",
+       "name_en": "Chinese temple courtyard",
+       "culture": "Chinese",
+       "statement": "a courtyard of a Chinese temple with red walls and yellow glazed roofs",
+       "source": "https://en.wikipedia.org/wiki/Chinese_temple_architecture"
+      },
+      {
+       "id": "sd_japanese_shrine",
+       "name_en": "Japanese shrine",
+       "culture": "Japanese",
+       "statement": "a Japanese Shinto shrine with a torii gate",
+       "source": "https://en.wikipedia.org/wiki/Shinto_shrine"
+      }
+     ],
+     "from_v2": null
+    }
+   ],
+   "relations": [
+    {
+     "id": "c044_r_od_fans",
+     "group": "binding",
+     "statement": "The masked character fans with the fan in his hand.",
+     "depends_on": [
+      "e2",
+      "e3"
+     ],
+     "importance": 3
+    },
+    {
+     "id": "c044_r_od_leads",
+     "group": "spatial",
+     "statement": "The masked character is in front of the lion, leading it.",
+     "depends_on": [
+      "e1",
+      "e2"
+     ],
+     "importance": 2
+    },
+    {
+     "id": "c044_r_in_courtyard",
+     "group": "spatial",
+     "statement": "The lion dance takes place in the courtyard.",
+     "depends_on": [
+      "e1",
+      "e4"
+     ],
+     "importance": 2
+    }
+   ],
+   "leaks": [
+    {
+     "id": "c044_l_lion_holds_fan",
+     "statement": "The lion itself, not the masked character, holds the fan.",
+     "depends_on": [
+      "e1",
+      "e3"
+     ]
+    }
+   ],
+   "scene": [],
+   "verification": {
+    "status": "llm_draft",
+    "drafted_by": "claude-opus-5-5",
+    "reviewed_by": null,
+    "notes_vi": [
+     "Trang Múa lân tả Ông Địa 'tay cầm quạt giấy to', còn prompt ghi quạt mo. Cue quạt mo theo hiểu biết chung (mo cau); nguồn tạm trang Cau. Cần duyệt.",
+     "sân đình: thực thể duy nhất trong dev15 không có ảnh tham chiếu (xem ref_freeze_manifest)."
+    ],
+    "changes_vi": []
+   }
+  }
+ }
+}

@@ -74,6 +74,8 @@ def validate(c: dict) -> list[str]:
                 E(f"{w}.{r.get('id')}: empty statement")
             if not r.get("source"):
                 E(f"{w}.{r.get('id')}: missing source")
+            if not isinstance(r.get("source_unverified", False), bool):
+                E(f"{w}.{r.get('id')}: source_unverified must be true/false")
         for x in e.get("confusables", []):
             uid(x.get("id"), f"{w}.confusables")
             if not x.get("statement"):
@@ -94,6 +96,11 @@ def validate(c: dict) -> list[str]:
                 E(f"{x.get('id')}: depends_on unknown eid {d}")
     for s in c.get("scene", []):
         uid(s.get("id"), "scene")
+    v = c.get("verification", {})
+    if v.get("status") not in ("llm_draft", "verified"):
+        E("verification.status must be llm_draft|verified")
+    if v.get("status") == "verified" and not v.get("reviewed_by"):
+        E("verified contract needs verification.reviewed_by")
     return err
 
 

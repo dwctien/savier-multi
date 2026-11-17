@@ -1,7 +1,8 @@
-"""Draft contract v3 for the dev15 complex prompts -> data/multi/contracts_v3_dev15.json.
+"""Draft contract v3 for the dev15 complex prompts.
 
-This file is the editable source of the DRAFT. After human review, edit the JSON directly (or this file and
-re-run) and set verification.status to "verified" per prompt, then freeze before any generation.
+Writes data/multi/contracts_v3_dev15_draft.json (this draft) and data/multi/contracts_v3_dev15.json
+(= draft + data/multi/contracts_v3_dev15_review.json if the reviewer has exported one; savier_m/review.py).
+Review in the page from scripts/review_contracts_html.py; do not edit either JSON by hand.
 
 Cues reused from contracts_v2 (human-verified for the simple prompts) keep their v2 id in `from_v2`.
 New cues were drafted by an LLM (Claude) from the cited Wikipedia pages and general knowledge; every one
@@ -50,8 +51,10 @@ def scene(id, statement, imp=1):
     return {"id": id, "statement": statement, "importance": imp}
 
 
-def V(notes):
-    return {"status": "llm_draft", "drafted_by": "claude-opus-5-5", "reviewed_by": None, "notes_vi": notes}
+def V(s):
+    """Per prompt, the reviewer adds to its S[...] dict: status="verified", reviewed_by="<tên>", changes_vi=[...]."""
+    return {"status": s.get("status", "llm_draft"), "drafted_by": "claude-opus-5-5", "reviewed_by": s.get("reviewed_by"),
+            "notes_vi": s["notes"], "changes_vi": s.get("changes_vi", [])}
 
 
 # shared look-alikes
@@ -246,7 +249,7 @@ S["C010"] = dict(
     leaks=[],
     scene=[],
     notes=["Không tìm thấy nguồn Wikipedia cho 'khăn matra'. Trang Người Chăm: nam quấn khăn trắng dệt hoa văn màu nhạt (vàng/bạc), hai đầu có tua; lễ phục có khăn dài vắt vai ngoài áo dài trắng. Cue khăn và áo dựa vào đoạn này. Cần người am hiểu văn hóa Chăm duyệt.",
-           "Prompt không nói nam hay nữ; cue áo trắng chỉ đúng với nam/chức sắc → nếu người duyệt thấy không hợp, chuyển adc_white_long_robe thành conditional.",
+           "Prompt không nói nam hay nữ. Cue adc_white_long_robe trong bản nháp chỉ nói nam, nhưng trang Người Chăm ghi lễ phục 'cả nam và nữ thiên về màu trắng' (nữ: áo dài trắng, khăn vắt vai) → người duyệt đã viết lại trung tính giới.",
            "Tháp: tổng thể ba tháp (tháp chính 20,5 m, tháp lửa, tháp cổng) trên đồi Trầu (trang Tháp Po Klong Garai)."],
 )
 
@@ -637,6 +640,23 @@ S["C044"] = dict(
 )
 
 
+# Cues whose visual claim is NOT supported by the cited source (written from general knowledge, or the source
+# is only a stand-in page). Flagged `source_unverified: true`; metrics report a "*-sv" variant without them.
+# This lists the cases known from drafting notes and the 2026-11-17 review; it is not a full audit of every cue.
+UNVERIFIED = {
+    "C001": ["odo_long_tunic", "odo_headcloth"],                      # trang Ông đồ không tả trang phục
+    "C005": ["tb_small_flat_drum", "tb_struck_with_stick",            # không có trang Trống bản
+             "dn_long_neck_frets", "dn_two_strings"],                 # trang Đàn nguyệt chỉ nói rõ hộp tròn
+    "C010": ["adc_loose_cut"],                                        # không có nguồn về độ rộng áo
+    "C012": ["bc_cast_iron_pan"],                                     # không có trang Chảo; nguồn tạm Bánh xèo
+    "C019": ["dd_trapezoid_body", "tc_small_two_headed", "tc_stick"], # hộp đàn hình thang; Trống chầu là trang định hướng
+    "C021": ["an_simple_long_sleeve"],                                # không có trang Áo nâu
+    "C025": ["ntl_dark_weathered"],                                   # màu tường theo hiểu biết chung
+    "C043": ["tbcd_battened_sails", "tbcd_brown_sails"],              # trang Thuyền buồm không tả buồm cánh dơi
+    "C044": ["qm_spathe_material", "qm_paddle_shape"],                # trang Múa lân tả quạt giấy, không phải quạt mo
+}
+
+
 def build() -> dict:
     prompts = {p["id"]: p for p in json.loads((ROOT / "data/multi/prompts_complex.json").read_text(encoding="utf-8"))}
     dev = (ROOT / "data/multi/dev15.txt").read_text(encoding="utf-8").split()
@@ -645,16 +665,40 @@ def build() -> dict:
     for pid in dev:
         p, s = prompts[pid], S[pid]
         assert [e["name_vi"] for e in s["entities"]] == p["entities"], (pid, [e["name_vi"] for e in s["entities"]], p["entities"])
+        cues = {r["id"]: r for e in s["entities"] for r in e["required"]}
+        for cid in UNVERIFIED.get(pid, []):
+            assert cid in cues, (pid, cid)
+            cues[cid]["source_unverified"] = True
         out[pid] = {"contract_version": "3.0", "prompt_id": pid, "prompt_text_en": p["text_en"], "prompt_text_vi": p["text_vi"],
                     "entities": s["entities"], "relations": s["relations"], "leaks": s["leaks"], "scene": s["scene"],
-                    "verification": V(s["notes"])}
+                    "verification": V(s)}
     return {"contract_version": "3.0", "split": "dev15",
             "note": "DRAFT. Chỉ dùng để đánh giá, không dùng lúc inference. Phải được người duyệt và đóng băng trước khi sinh ảnh.",
             "contracts": out}
 
 
 if __name__ == "__main__":
+    import sys
+    sys.path.insert(0, str(ROOT))
+    from savier_m.contracts import validate
+    from savier_m.review import apply_review
+
     data = build()
-    p = ROOT / "data/multi/contracts_v3_dev15.json"
-    p.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    print("wrote", p)
+    draft = ROOT / "data/multi/contracts_v3_dev15_draft.json"
+    draft.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    print("wrote", draft)
+    rv = ROOT / "data/multi/contracts_v3_dev15_review.json"
+    if rv.exists():
+        review = json.loads(rv.read_text(encoding="utf-8"))
+        data["contracts"] = apply_review(data["contracts"], review)
+        n_ver = sum(c["verification"]["status"] == "verified" for c in data["contracts"].values())
+        data["note"] = (f"Bản nháp + review của {review.get('reviewer')} ({review.get('exported_at')}); "
+                        f"{n_ver}/{len(data['contracts'])} prompt đã duyệt. Chỉ dùng để đánh giá.")
+        print("applied review", rv.name, f"· verified {n_ver}/{len(data['contracts'])}")
+    errs = [e for c in data["contracts"].values() for e in validate(c)]
+    for e in errs:
+        print("ERR", e)
+    final = ROOT / "data/multi/contracts_v3_dev15.json"
+    final.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    print("wrote", final, f"· {len(errs)} errors")
+    raise SystemExit(1 if errs else 0)

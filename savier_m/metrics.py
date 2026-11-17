@@ -10,6 +10,9 @@ Per image (answers y in {0, 0.5, 1} for every question of its contract):
   CCR        weighted mean of confusable look-alikes over all entities. Lower is better.
   SCENE      weighted mean of non-cultural P0 facts.
   E-cond     weighted mean of scoring=conditional cues (reported, never mixed into E-VCFS).
+  *-sv       E-VCFS / ESR / AllEnt recomputed with only cues whose source supports them (cues flagged
+             source_unverified are dropped; an entity left with no required cue is excluded, not scored 0).
+             A sensitivity check: if a conclusion changes between the two, it rests on unverified cues.
 
 Between two arms of the same (run, prompt, seed):
   REG        share of entities that pass in arm a and fail in arm b (regression).
@@ -35,12 +38,17 @@ def score_image(contract: dict, y: dict[str, float], tau: float = TAU) -> dict:
         eid = e["eid"]
         gate = 0.0 if present[eid] == 0 else 1.0
         req = [(y[r["id"]] * gate, r["importance"]) for r in e["required"] if r["scoring"] == "required"]
+        req_sv = [(y[r["id"]] * gate, r["importance"]) for r in e["required"]
+                  if r["scoring"] == "required" and not r.get("source_unverified")]
         cond = [(y[r["id"]] * gate, r["importance"]) for r in e["required"] if r["scoring"] == "conditional"]
-        s = _wmean(req)
+        s, s_sv = _wmean(req), _wmean(req_sv)
         ent[eid] = {"name_vi": e["name_vi"], "evaluable": e["evaluable"], "presence": present[eid],
-                    "E": s, "E_cond": _wmean(cond), "pass": (s is not None and s >= tau)}
+                    "E": s, "E_cond": _wmean(cond), "pass": (s is not None and s >= tau),
+                    # source-verified variant: None when the entity has no required cue backed by its source
+                    "E_sv": s_sv, "pass_sv": None if s_sv is None else s_sv >= tau}
     direct = [v for v in ent.values() if v["evaluable"] == "direct"]
     ctx = [v for v in ent.values() if v["evaluable"] == "contextual"]
+    direct_sv = [v for v in direct if v["E_sv"] is not None]
 
     def gated(item: dict) -> float:
         return 0.0 if any(present[d] == 0 for d in item.get("depends_on", [])) else y[item["id"]]
@@ -66,6 +74,10 @@ def score_image(contract: dict, y: dict[str, float], tau: float = TAU) -> dict:
         "CCR": pct(_wmean(conf)),
         "SCENE": pct(_wmean(scene)),
         "E-cond": pct(_wmean(cond_all)),
+        "E-VCFS-sv": pct(float(np.mean([v["E_sv"] for v in direct_sv]))) if direct_sv else None,
+        "ESR-sv": pct(float(np.mean([v["pass_sv"] for v in direct_sv]))) if direct_sv else None,
+        "AllEnt-sv": pct(float(all(v["pass_sv"] for v in direct_sv))) if direct_sv else None,
+        "n_ent_sv": len(direct_sv), "n_ent": len(direct),
     }
 
 

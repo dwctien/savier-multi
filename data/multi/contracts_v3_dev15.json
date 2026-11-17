@@ -1,7 +1,7 @@
 {
  "contract_version": "3.0",
  "split": "dev15",
- "note": "DRAFT. Chỉ dùng để đánh giá, không dùng lúc inference. Phải được người duyệt và đóng băng trước khi sinh ảnh.",
+ "note": "Bản nháp + review của dwctien (2026-11-17T15:54:55.487Z); 15/15 prompt đã duyệt. Chỉ dùng để đánh giá.",
  "contracts": {
   "C001": {
    "contract_version": "3.0",
@@ -16,7 +16,7 @@
      "kind": "person_role",
      "evaluable": "direct",
      "carrier": "the seated old man",
-     "presence": "There is an elderly man sitting on the ground.",
+     "presence": "There is an elderly man sitting.",
      "required": [
       {
        "id": "odo_elderly_man",
@@ -28,16 +28,19 @@
       {
        "id": "odo_long_tunic",
        "statement": "The elderly man wears a long traditional Vietnamese tunic reaching below the knees.",
-       "importance": 3,
+       "importance": 2,
        "scoring": "required",
-       "source": "https://vi.wikipedia.org/wiki/%C3%81o_ng%C5%A9_th%C3%A2n"
+       "source": "https://vi.wikipedia.org/wiki/%C3%81o_ng%C5%A9_th%C3%A2n",
+       "source_unverified": true,
+       "reviewed_edit": true
       },
       {
        "id": "odo_headcloth",
        "statement": "The elderly man wears a low wrapped headcloth (khăn xếp).",
        "importance": 2,
        "scoring": "conditional",
-       "source": "https://vi.wikipedia.org/wiki/Kh%C4%83n_v%E1%BA%A5n"
+       "source": "https://vi.wikipedia.org/wiki/Kh%C4%83n_v%E1%BA%A5n",
+       "source_unverified": true
       }
      ],
      "confusables": [
@@ -65,7 +68,7 @@
      "kind": "practice",
      "evaluable": "direct",
      "carrier": "the writing on the paper",
-     "presence": "Someone is writing characters with a brush.",
+     "presence": "Someone is writing with a brush.",
      "required": [
       {
        "id": "tp_brush",
@@ -180,11 +183,12 @@
     {
      "id": "c001_r_mat",
      "group": "spatial",
-     "statement": "The elderly man sits on a mat on the ground.",
+     "statement": "The elderly man sits on a mat.",
      "depends_on": [
       "e1"
      ],
-     "importance": 2
+     "importance": 2,
+     "reviewed_edit": true
     },
     {
      "id": "c001_r_gate_behind",
@@ -200,13 +204,20 @@
    "leaks": [],
    "scene": [],
    "verification": {
-    "status": "llm_draft",
+    "status": "verified",
     "drafted_by": "claude-opus-5-5",
-    "reviewed_by": null,
+    "reviewed_by": "dwctien",
     "notes_vi": [
      "Cổng: dựa trên mục Văn Miếu Môn (cổng tam quan, cửa giữa 2 tầng, chữ 文廟門, tứ trụ phía trước). v2 S007 tả Khuê Văn Các, không dùng ở đây vì prompt nói 'cổng'.",
      "Trang 'Ông đồ' không tả trang phục; cue áo dài/khăn xếp lấy từ trang Áo ngũ thân/Khăn vấn và hình ảnh phổ biến ông đồ ngày Tết. Cần người duyệt."
-    ]
+    ],
+    "changes_vi": [
+     "Sửa câu tồn tại e1: \"There is an elderly man sitting.\"",
+     "Sửa câu tồn tại e2: \"Someone is writing with a brush.\"",
+     "Đổi mức odo_long_tunic: 3 → 2",
+     "Sửa câu c001_r_mat: \"The elderly man sits on a mat.\""
+    ],
+    "review_note": "Sửa câu kiểm tra e1 bỏ 'on the ground' và câu e2 bỏ 'characters' (prompt chỉ nói ngồi chiếu / viết bằng bút lông, không giới hạn loại chữ). c001_r_mat bỏ 'on the ground' (thêm ý). odo_long_tunic hạ mức 3→2: trang Ông đồ không tả trang phục, nguồn là hình ảnh phổ biến, thiếu áo dài thì vẫn có thể là ông đồ."
    }
   },
   "C005": {
@@ -236,9 +247,10 @@
        "id": "nn_mixed_instruments",
        "statement": "The ensemble combines traditional string, wind and percussion instruments.",
        "importance": 3,
-       "scoring": "required",
+       "scoring": "conditional",
        "source": "https://vi.wikipedia.org/wiki/Nh%C3%A3_nh%E1%BA%A1c_cung_%C4%91%C3%ACnh_Hu%E1%BA%BF",
-       "from_v2": "mixed_traditional_instruments"
+       "from_v2": "mixed_traditional_instruments",
+       "reviewed_edit": true
       },
       {
        "id": "nn_court_costume",
@@ -288,14 +300,16 @@
        "statement": "The lute has a long neck with high raised frets.",
        "importance": 3,
        "scoring": "required",
-       "source": "https://vi.wikipedia.org/wiki/%C4%90%C3%A0n_nguy%E1%BB%87t"
+       "source": "https://vi.wikipedia.org/wiki/%C4%90%C3%A0n_nguy%E1%BB%87t",
+       "source_unverified": true
       },
       {
        "id": "dn_two_strings",
        "statement": "The round-bodied lute has only two strings.",
        "importance": 1,
        "scoring": "conditional",
-       "source": "https://vi.wikipedia.org/wiki/%C4%90%C3%A0n_nguy%E1%BB%87t"
+       "source": "https://vi.wikipedia.org/wiki/%C4%90%C3%A0n_nguy%E1%BB%87t",
+       "source_unverified": true
       }
      ],
      "confusables": [
@@ -330,14 +344,16 @@
        "statement": "A small drum with a shallow, flattened wooden body and skin heads is played.",
        "importance": 3,
        "scoring": "required",
-       "source": "https://vi.wikipedia.org/wiki/Nh%C3%A3_nh%E1%BA%A1c_cung_%C4%91%C3%ACnh_Hu%E1%BA%BF"
+       "source": "https://vi.wikipedia.org/wiki/Nh%C3%A3_nh%E1%BA%A1c_cung_%C4%91%C3%ACnh_Hu%E1%BA%BF",
+       "source_unverified": true
       },
       {
        "id": "tb_struck_with_stick",
        "statement": "The small flat drum is struck with a stick.",
        "importance": 2,
        "scoring": "required",
-       "source": "https://vi.wikipedia.org/wiki/Nh%C3%A3_nh%E1%BA%A1c_cung_%C4%91%C3%ACnh_Hu%E1%BA%BF"
+       "source": "https://vi.wikipedia.org/wiki/Nh%C3%A3_nh%E1%BA%A1c_cung_%C4%91%C3%ACnh_Hu%E1%BA%BF",
+       "source_unverified": true
       }
      ],
      "confusables": [
@@ -443,14 +459,18 @@
    "leaks": [],
    "scene": [],
    "verification": {
-    "status": "llm_draft",
+    "status": "verified",
     "drafted_by": "claude-opus-5-5",
-    "reviewed_by": null,
+    "reviewed_by": "dwctien",
     "notes_vi": [
      "Không có trang Wikipedia 'Trống bản'; cue trống bản viết theo hiểu biết chung, nguồn tạm là trang Nhã nhạc. Cần người duyệt kỹ.",
      "Điện Thái Hòa: ngói hoàng lưu ly, mái chồng diêm / trùng thiềm điệp ốc, 80 cột gỗ lim sơn thếp rồng, sân Đại Triều Nghi phía trước (trang Điện Thái Hòa (Hoàng thành Huế)).",
      "Đàn nguyệt Việt có cần dài, phím cao, 2 dây (khác yueqin Trung Quốc cần ngắn); trang vi chỉ nói rõ hộp đàn tròn. Số dây để conditional."
-    ]
+    ],
+    "changes_vi": [
+     "Đổi loại nn_mixed_instruments: required → conditional"
+    ],
+    "review_note": "Giữ nguyên. Lưu ý chưa kiểm chứng được nguồn: trống bản (không có trang Wikipedia) và nn_mixed_instruments (cảnh chỉ nói đàn nguyệt và trống bản, có thể không thấy nhạc cụ hơi). | Cập nhật 2026-11-17: nn_mixed_instruments → conditional vì cue v2 viết cho S033 (dàn nhạc không định rõ); C005 chỉ nêu đàn nguyệt và trống bản, ảnh đúng có thể không có nhạc cụ hơi."
    }
   },
   "C008": {
@@ -472,8 +492,9 @@
        "id": "hl_festive",
        "statement": "The scene has a festive atmosphere, such as colourful flags, decorations or spectators.",
        "importance": 2,
-       "scoring": "required",
-       "source": "https://vi.wikipedia.org/wiki/H%E1%BB%99i_Lim"
+       "scoring": "conditional",
+       "source": "https://vi.wikipedia.org/wiki/H%E1%BB%99i_Lim",
+       "reviewed_edit": true
       },
       {
        "id": "hl_boat_singing",
@@ -774,11 +795,12 @@
     {
      "id": "c008_r_women_quai_thao",
      "group": "binding",
-     "statement": "The female singers wear or hold broad flat hats.",
+     "statement": "The female singers wear broad flat hats.",
      "depends_on": [
       "e4"
      ],
-     "importance": 3
+     "importance": 3,
+     "reviewed_edit": true
     },
     {
      "id": "c008_r_on_boat",
@@ -793,11 +815,12 @@
     {
      "id": "c008_r_boat_lake",
      "group": "spatial",
-     "statement": "The dragon boat floats on a small lake or pond.",
+     "statement": "The dragon boat floats on a small lake.",
      "depends_on": [
       "e7"
      ],
-     "importance": 2
+     "importance": 2,
+     "reviewed_edit": true
     }
    ],
    "leaks": [
@@ -828,14 +851,20 @@
    ],
    "scene": [],
    "verification": {
-    "status": "llm_draft",
+    "status": "verified",
     "drafted_by": "claude-opus-5-5",
-    "reviewed_by": null,
+    "reviewed_by": "dwctien",
     "notes_vi": [
      "Hội Lim: 'chiếc thuyền hình rồng được sơn son thiếp vàng' trên hồ nhỏ (trang Hội Lim). hội Lim là sự kiện, không nhìn thấy trực tiếp → contextual (không tính vào ESR/AllEnt).",
      "Cue của v2 S017 về trang phục được tách ra thực thể áo tứ thân, nón quai thao, áo the, khăn xếp + relation gán người mặc.",
      "Nữ quan họ đội khăn mỏ quạ, không phải khăn xếp; leak c008_l_women_male_attire bắt lỗi trộn trang phục nam vào nữ."
-    ]
+    ],
+    "changes_vi": [
+     "Đổi loại hl_festive: required → conditional",
+     "Sửa câu c008_r_women_quai_thao: \"The female singers wear broad flat hats.\"",
+     "Sửa câu c008_r_boat_lake: \"The dragon boat floats on a small lake.\""
+    ],
+    "review_note": "hl_festive required→conditional: prompt không nhắc cờ/đám đông, ảnh đúng có thể thiếu. c008_r_women_quai_thao bỏ 'or hold' (prompt: đội). c008_r_boat_lake bỏ 'or pond' (thêm ý)."
    }
   },
   "C010": {
@@ -882,10 +911,11 @@
      "required": [
       {
        "id": "adc_white_long_robe",
-       "statement": "Men in the procession wear long white robes.",
+       "statement": "People in the procession wear long garments that are mostly white.",
        "importance": 3,
        "scoring": "required",
-       "source": "https://vi.wikipedia.org/wiki/Ng%C6%B0%E1%BB%9Di_Ch%C4%83m"
+       "source": "https://vi.wikipedia.org/wiki/Ng%C6%B0%E1%BB%9Di_Ch%C4%83m",
+       "reviewed_edit": true
       },
       {
        "id": "adc_shoulder_scarf",
@@ -898,8 +928,10 @@
        "id": "adc_loose_cut",
        "statement": "The long garments are loose, not tightly fitted at the waist like a Kinh ao dai.",
        "importance": 2,
-       "scoring": "required",
-       "source": "https://vi.wikipedia.org/wiki/Ng%C6%B0%E1%BB%9Di_Ch%C4%83m"
+       "scoring": "conditional",
+       "source": "https://vi.wikipedia.org/wiki/Ng%C6%B0%E1%BB%9Di_Ch%C4%83m",
+       "source_unverified": true,
+       "reviewed_edit": true
       }
      ],
      "confusables": [
@@ -1047,14 +1079,19 @@
    "leaks": [],
    "scene": [],
    "verification": {
-    "status": "llm_draft",
+    "status": "verified",
     "drafted_by": "claude-opus-5-5",
-    "reviewed_by": null,
+    "reviewed_by": "dwctien",
     "notes_vi": [
      "Không tìm thấy nguồn Wikipedia cho 'khăn matra'. Trang Người Chăm: nam quấn khăn trắng dệt hoa văn màu nhạt (vàng/bạc), hai đầu có tua; lễ phục có khăn dài vắt vai ngoài áo dài trắng. Cue khăn và áo dựa vào đoạn này. Cần người am hiểu văn hóa Chăm duyệt.",
-     "Prompt không nói nam hay nữ; cue áo trắng chỉ đúng với nam/chức sắc → nếu người duyệt thấy không hợp, chuyển adc_white_long_robe thành conditional.",
+     "Prompt không nói nam hay nữ. Cue adc_white_long_robe trong bản nháp chỉ nói nam, nhưng trang Người Chăm ghi lễ phục 'cả nam và nữ thiên về màu trắng' (nữ: áo dài trắng, khăn vắt vai) → người duyệt đã viết lại trung tính giới.",
      "Tháp: tổng thể ba tháp (tháp chính 20,5 m, tháp lửa, tháp cổng) trên đồi Trầu (trang Tháp Po Klong Garai)."
-    ]
+    ],
+    "changes_vi": [
+     "Sửa câu adc_white_long_robe: \"People in the procession wear long garments that are mostly white.\" (giữ required, mức 3)",
+     "Đổi loại adc_loose_cut: required → conditional"
+    ],
+    "review_note": "adc_white_long_robe required→conditional, mức 2: chỉ đúng với nam/chức sắc, prompt không nói giới. Còn adc_loose_cut (required) chưa chắc đúng với áo dài nữ Chăm, cần người am hiểu văn hóa Chăm xem lại; hiện thực thể không còn cue required nào chắc chắn. Chưa kiểm chứng được nguồn khăn matra. | Cập nhật 2026-11-17 (Claude đề xuất, dwctien đồng ý): trang Người Chăm ghi lễ phục 'cả nam và nữ thiên về màu trắng', nữ mặc áo dài trắng với khăn vắt vai; nên adc_white_long_robe viết lại trung tính giới và giữ required mức 3. adc_loose_cut không có nguồn → conditional. Khăn: trang tả khăn trắng có hoa văn viền và tua hai đầu; chỉ tên 'matra' là chưa kiểm chứng."
    }
   },
   "C012": {
@@ -1147,7 +1184,8 @@
        "statement": "The pan is a large, heavy, black cast-iron pan.",
        "importance": 3,
        "scoring": "required",
-       "source": "https://vi.wikipedia.org/wiki/B%C3%A1nh_x%C3%A8o"
+       "source": "https://vi.wikipedia.org/wiki/B%C3%A1nh_x%C3%A8o",
+       "source_unverified": true
       },
       {
        "id": "bc_simple_stove",
@@ -1234,11 +1272,12 @@
     {
      "id": "c012_r_herb_basket",
      "group": "binding",
-     "statement": "The fresh herbs are in a woven basket.",
+     "statement": "The fresh herbs are in a basket.",
      "depends_on": [
       "e3"
      ],
-     "importance": 2
+     "importance": 2,
+     "reviewed_edit": true
     },
     {
      "id": "c012_r_herbs_beside",
@@ -1255,8 +1294,9 @@
    "scene": [
     {
      "id": "c012_s_sauce_bowl",
-     "statement": "A bowl of light amber dipping sauce is present.",
-     "importance": 2
+     "statement": "A small bowl of dipping sauce is present.",
+     "importance": 2,
+     "reviewed_edit": true
     },
     {
      "id": "c012_s_person_cooking",
@@ -1265,13 +1305,18 @@
     }
    ],
    "verification": {
-    "status": "llm_draft",
+    "status": "verified",
     "drafted_by": "claude-opus-5-5",
-    "reviewed_by": null,
+    "reviewed_by": "dwctien",
     "notes_vi": [
      "Nước mắm chua ngọt không phải thực thể trong prompts_complex → đưa vào scene.",
      "Không có trang Wikipedia 'Chảo'/'Bếp củi'; nguồn tạm là trang Bếp và Bánh xèo."
-    ]
+    ],
+    "changes_vi": [
+     "Sửa câu c012_r_herb_basket: \"The fresh herbs are in a basket.\"",
+     "Sửa câu c012_s_sauce_bowl: \"A small bowl of dipping sauce is present.\""
+    ],
+    "review_note": "c012_r_herb_basket bỏ 'woven' (prompt chỉ nói rổ). c012_s_sauce_bowl bỏ 'light amber' (thêm chi tiết màu prompt không nói)."
    }
   },
   "C013": {
@@ -1343,8 +1388,9 @@
        "id": "vk_inked",
        "statement": "The carved face of the wooden block is coated with ink or colour.",
        "importance": 2,
-       "scoring": "required",
-       "source": "https://vi.wikipedia.org/wiki/Tranh_%C4%90%C3%B4ng_H%E1%BB%93"
+       "scoring": "conditional",
+       "source": "https://vi.wikipedia.org/wiki/Tranh_%C4%90%C3%B4ng_H%E1%BB%93",
+       "reviewed_edit": true
       }
      ],
      "confusables": [
@@ -1425,13 +1471,17 @@
    "leaks": [],
    "scene": [],
    "verification": {
-    "status": "llm_draft",
+    "status": "verified",
     "drafted_by": "claude-opus-5-5",
-    "reviewed_by": null,
+    "reviewed_by": "dwctien",
     "notes_vi": [
      "Giấy điệp: vỏ điệp nghiền trộn hồ, quét bằng chổi lá thông lên giấy dó → màu trắng, ánh lấp lánh, vệt chổi theo một hướng (trang Giấy điệp).",
      "Expansion Culture-TRIP của C013 đổi giấy điệp thành giấy dó và chuyển sang tiếng Trung → prompt này dùng để đo H6 (drift)."
-    ]
+    ],
+    "changes_vi": [
+     "Đổi loại vk_inked: required → conditional"
+    ],
+    "review_note": "vk_inked required→conditional: khi dập ván úp mặt khắc xuống giấy nên mặt khắc/mực không thấy được."
    }
   },
   "C019": {
@@ -1460,8 +1510,9 @@
        "id": "ct_seated_mat",
        "statement": "The female singer sits on a mat in the middle, with the two men seated to the sides.",
        "importance": 2,
-       "scoring": "required",
-       "source": "https://vi.wikipedia.org/wiki/Ca_tr%C3%B9"
+       "scoring": "conditional",
+       "source": "https://vi.wikipedia.org/wiki/Ca_tr%C3%B9",
+       "reviewed_edit": true
       }
      ],
      "confusables": [
@@ -1538,7 +1589,8 @@
        "statement": "The lute has a trapezoid-shaped wooden soundbox.",
        "importance": 3,
        "scoring": "required",
-       "source": "https://vi.wikipedia.org/wiki/%C4%90%C3%A0n_%C4%91%C3%A1y"
+       "source": "https://vi.wikipedia.org/wiki/%C4%90%C3%A0n_%C4%91%C3%A1y",
+       "source_unverified": true
       },
       {
        "id": "dd_three_strings",
@@ -1580,14 +1632,16 @@
        "statement": "A small two-headed drum stands in front of the seated man.",
        "importance": 3,
        "scoring": "required",
-       "source": "https://vi.wikipedia.org/wiki/Tr%E1%BB%91ng_%C4%91%E1%BA%BF"
+       "source": "https://vi.wikipedia.org/wiki/Tr%E1%BB%91ng_%C4%91%E1%BA%BF",
+       "source_unverified": true
       },
       {
        "id": "tc_stick",
        "statement": "The seated man holds a slender drumstick.",
        "importance": 2,
        "scoring": "required",
-       "source": "https://vi.wikipedia.org/wiki/Ca_tr%C3%B9"
+       "source": "https://vi.wikipedia.org/wiki/Ca_tr%C3%B9",
+       "source_unverified": true
       }
      ],
      "confusables": [
@@ -1654,10 +1708,11 @@
      "required": [
       {
        "id": "kv_ring_wrap",
-       "statement": "The woman wears a dark cloth band wrapped around her head like a ring.",
+       "statement": "The woman wears a cloth band wrapped around her head like a ring.",
        "importance": 3,
        "scoring": "required",
-       "source": "https://vi.wikipedia.org/wiki/Kh%C4%83n_v%E1%BA%A5n"
+       "source": "https://vi.wikipedia.org/wiki/Kh%C4%83n_v%E1%BA%A5n",
+       "reviewed_edit": true
       }
      ],
      "confusables": [
@@ -1721,11 +1776,12 @@
     {
      "id": "c019_r_patron_opposite",
      "group": "spatial",
-     "statement": "The man with the drum sits opposite or beside the singer.",
+     "statement": "The man with the drum sits opposite the singer.",
      "depends_on": [
       "e4"
      ],
-     "importance": 2
+     "importance": 2,
+     "reviewed_edit": true
     }
    ],
    "leaks": [
@@ -1753,15 +1809,21 @@
     }
    ],
    "verification": {
-    "status": "llm_draft",
+    "status": "verified",
     "drafted_by": "claude-opus-5-5",
-    "reviewed_by": null,
+    "reviewed_by": "dwctien",
     "notes_vi": [
      "Ca trù: đào hát ngồi trên chiếu ở giữa, kép (đàn đáy) và quan viên (trống chầu) ngồi chếch hai bên (trang Ca trù).",
      "Phách ca trù: bàn phách tre ~30 cm, hai lá phách và tay ba gõ lên (trang Phách (nhạc cụ)).",
      "Đàn đáy: 3 dây, cần rất dài 1,1–1,3 m, đáy thủng; hộp đàn hình thang theo hiểu biết chung (trang chỉ nói 'đáy thủng hình chữ nhật'). Cần duyệt.",
      "Trang 'Trống chầu' là trang định hướng; dùng Trống đế (hai mặt ~15 cm) làm nguồn tạm cho trống nhỏ. Cần duyệt."
-    ]
+    ],
+    "changes_vi": [
+     "Đổi loại ct_seated_mat: required → conditional",
+     "Sửa câu kv_ring_wrap: \"The woman wears a cloth band wrapped around her head like a ring.\"",
+     "Sửa câu c019_r_patron_opposite: \"The man with the drum sits opposite the singer.\""
+    ],
+    "review_note": "ct_seated_mat required→conditional: prompt nói quan viên ngồi đối diện, cue lại nói hai người nam ngồi hai bên và đào nương ngồi chiếu giữa (thêm ý, mâu thuẫn). kv_ring_wrap bỏ 'dark' (prompt không nói màu khăn). c019_r_patron_opposite bỏ 'or beside' (prompt: đối diện). Đàn đáy hình thang và trống chầu chưa kiểm chứng được nguồn, giữ nguyên."
    }
   },
   "C021": {
@@ -1840,10 +1902,12 @@
       },
       {
        "id": "an_simple_long_sleeve",
-       "statement": "The tunic is a simple, loose long-sleeved peasant top without embroidery.",
+       "statement": "The tunic is a simple top without embroidery or patterns.",
        "importance": 2,
        "scoring": "required",
-       "source": "https://vi.wikipedia.org/wiki/%C3%81o_b%C3%A0_ba"
+       "source": "https://vi.wikipedia.org/wiki/%C3%81o_b%C3%A0_ba",
+       "source_unverified": true,
+       "reviewed_edit": true
       }
      ],
      "confusables": [
@@ -1959,13 +2023,17 @@
     }
    ],
    "verification": {
-    "status": "llm_draft",
+    "status": "verified",
     "drafted_by": "claude-opus-5-5",
-    "reviewed_by": null,
+    "reviewed_by": "dwctien",
     "notes_vi": [
      "Không có trang 'Áo nâu'; 'Áo cánh' chuyển hướng tới Áo bà ba. Cue áo nâu viết theo hiểu biết chung (áo cánh nâu nông thôn Bắc Bộ). Cần duyệt.",
      "Hạ Long đưa vào confusable của Tràng An (biển vs sông nội địa); đây là confusable cùng văn hóa, khác địa điểm."
-    ]
+    ],
+    "changes_vi": [
+     "Sửa câu an_simple_long_sleeve: \"The tunic is a simple top without embroidery or patterns.\""
+    ],
+    "review_note": "an_simple_long_sleeve bỏ 'long-sleeved', 'loose', 'peasant' (prompt chỉ nói áo nâu, tay áo không chắc đúng mọi trường hợp). Cue áo nâu vẫn là hiểu biết chung, cần xem lại nếu có nguồn."
    }
   },
   "C025": {
@@ -2044,17 +2112,19 @@
       },
       {
        "id": "ntl_pointed_arches",
-       "statement": "The facade has pointed Gothic arches and a round rose window between the towers.",
+       "statement": "The facade has pointed Gothic arches.",
        "importance": 2,
        "scoring": "required",
-       "source": "https://vi.wikipedia.org/wiki/Nh%C3%A0_th%E1%BB%9D_L%E1%BB%9Bn_H%C3%A0_N%E1%BB%99i"
+       "source": "https://vi.wikipedia.org/wiki/Nh%C3%A0_th%E1%BB%9D_L%E1%BB%9Bn_H%C3%A0_N%E1%BB%99i",
+       "reviewed_edit": true
       },
       {
        "id": "ntl_dark_weathered",
        "statement": "The church walls are dark grey and weathered.",
        "importance": 2,
        "scoring": "required",
-       "source": "https://vi.wikipedia.org/wiki/Nh%C3%A0_th%E1%BB%9D_L%E1%BB%9Bn_H%C3%A0_N%E1%BB%99i"
+       "source": "https://vi.wikipedia.org/wiki/Nh%C3%A0_th%E1%BB%9D_L%E1%BB%9Bn_H%C3%A0_N%E1%BB%99i",
+       "source_unverified": true
       },
       {
        "id": "ntl_cross",
@@ -2107,13 +2177,17 @@
    "leaks": [],
    "scene": [],
    "verification": {
-    "status": "llm_draft",
+    "status": "verified",
     "drafted_by": "claude-opus-5-5",
-    "reviewed_by": null,
+    "reviewed_by": "dwctien",
     "notes_vi": [
      "Nhà thờ Lớn: Gothic theo mẫu Notre-Dame Paris, hai tháp chuông 31,5 m, cửa cuốn nhọn, thánh giá đá trên đỉnh (trang Nhà thờ Lớn Hà Nội). Màu xám sẫm theo hiểu biết chung.",
      "Nhà thờ Đức Bà Sài Gòn (gạch đỏ) là confusable cùng nước, rất dễ nhầm."
-    ]
+    ],
+    "changes_vi": [
+     "Sửa câu ntl_pointed_arches: \"The facade has pointed Gothic arches.\""
+    ],
+    "review_note": "ntl_pointed_arches bỏ 'round rose window between the towers' vì chưa xác minh được nguồn chi tiết này."
    }
   },
   "C033": {
@@ -2255,12 +2329,14 @@
     }
    ],
    "verification": {
-    "status": "llm_draft",
+    "status": "verified",
     "drafted_by": "claude-opus-5-5",
-    "reviewed_by": null,
+    "reviewed_by": "dwctien",
     "notes_vi": [
      "Phở bò dùng nguyên cue v2 S003 (đã người duyệt)."
-    ]
+    ],
+    "changes_vi": [],
+    "review_note": "Giữ nguyên toàn bộ."
    }
   },
   "C038": {
@@ -2422,12 +2498,14 @@
    "leaks": [],
    "scene": [],
    "verification": {
-    "status": "llm_draft",
+    "status": "verified",
     "drafted_by": "claude-opus-5-5",
-    "reviewed_by": null,
+    "reviewed_by": "dwctien",
     "notes_vi": [
      "Cả hai thực thể trùng bộ simple (S001, S032); cue giữ nguyên v2 để so trực tiếp RQ1."
-    ]
+    ],
+    "changes_vi": [],
+    "review_note": "Giữ nguyên toàn bộ (cue v2)."
    }
   },
   "C039": {
@@ -2623,13 +2701,15 @@
     }
    ],
    "verification": {
-    "status": "llm_draft",
+    "status": "verified",
     "drafted_by": "claude-opus-5-5",
-    "reviewed_by": null,
+    "reviewed_by": "dwctien",
     "notes_vi": [
      "v2 S045 có mâm ngũ quả (Tết) — prompt C039 không nhắc Tết nên bỏ; thay bằng ảnh/bài vị tổ tiên dạng conditional.",
      "v2 S035 có cue trang phục người đọc; ở v3 chuyển thành relation c039_r_reader_attire."
-    ]
+    ],
+    "changes_vi": [],
+    "review_note": "Giữ nguyên toàn bộ."
    }
   },
   "C042": {
@@ -2670,10 +2750,11 @@
       },
       {
        "id": "tr_on_islet",
-       "statement": "The tower stands on a small tree-covered islet.",
+       "statement": "The tower stands on a small islet.",
        "importance": 2,
        "scoring": "required",
-       "source": "https://vi.wikipedia.org/wiki/Th%C3%A1p_R%C3%B9a"
+       "source": "https://vi.wikipedia.org/wiki/Th%C3%A1p_R%C3%B9a",
+       "reviewed_edit": true
       }
      ],
      "confusables": [
@@ -2705,10 +2786,11 @@
      "required": [
       {
        "id": "hk_calm_lake",
-       "statement": "The tower sits in a calm lake surrounded by trees.",
+       "statement": "The tower sits in a calm lake.",
        "importance": 3,
        "scoring": "required",
-       "source": "https://vi.wikipedia.org/wiki/H%E1%BB%93_Ho%C3%A0n_Ki%E1%BA%BFm"
+       "source": "https://vi.wikipedia.org/wiki/H%E1%BB%93_Ho%C3%A0n_Ki%E1%BA%BFm",
+       "reviewed_edit": true
       },
       {
        "id": "hk_urban_shore",
@@ -2760,13 +2842,18 @@
     }
    ],
    "verification": {
-    "status": "llm_draft",
+    "status": "verified",
     "drafted_by": "claude-opus-5-5",
-    "reviewed_by": null,
+    "reviewed_by": "dwctien",
     "notes_vi": [
      "Tháp Rùa: kết hợp hàng cửa cuốn gothic hai tầng dưới với mái cong kiểu Việt, trên gò đảo giữa hồ (trang Tháp Rùa). Số tầng (3) theo hiểu biết chung nên không ghi số cụ thể.",
      "Cầu Thê Húc không có trong prompt → conditional, không tính điểm chính."
-    ]
+    ],
+    "changes_vi": [
+     "Sửa câu tr_on_islet: \"The tower stands on a small islet.\"",
+     "Sửa câu hk_calm_lake: \"The tower sits in a calm lake.\""
+    ],
+    "review_note": "tr_on_islet bỏ 'tree-covered' và hk_calm_lake bỏ 'surrounded by trees' (prompt không nói cây, tùy góc chụp có thể không thấy)."
    }
   },
   "C043": {
@@ -2841,14 +2928,17 @@
        "statement": "The boat's sails are stiffened by horizontal battens and fan out like bat wings.",
        "importance": 3,
        "scoring": "required",
-       "source": "https://vi.wikipedia.org/wiki/Thuy%E1%BB%81n_bu%E1%BB%93m"
+       "source": "https://vi.wikipedia.org/wiki/Thuy%E1%BB%81n_bu%E1%BB%93m",
+       "source_unverified": true
       },
       {
        "id": "tbcd_brown_sails",
        "statement": "The sails are reddish-brown or ochre.",
        "importance": 2,
-       "scoring": "required",
-       "source": "https://vi.wikipedia.org/wiki/Thuy%E1%BB%81n_bu%E1%BB%93m"
+       "scoring": "conditional",
+       "source": "https://vi.wikipedia.org/wiki/Thuy%E1%BB%81n_bu%E1%BB%93m",
+       "source_unverified": true,
+       "reviewed_edit": true
       },
       {
        "id": "tbcd_wooden_hull",
@@ -2908,13 +2998,17 @@
     }
    ],
    "verification": {
-    "status": "llm_draft",
+    "status": "verified",
     "drafted_by": "claude-opus-5-5",
-    "reviewed_by": null,
+    "reviewed_by": "dwctien",
     "notes_vi": [
      "Trang Thuyền buồm chỉ nói Hạ Long còn dùng thuyền buồm; không tả cánh dơi. Cue cánh dơi viết theo hiểu biết chung. Cần duyệt.",
      "Junk Trung Quốc rất giống về buồm có nẹp → confusable khó; dựa vào kích thước/số cột buồm."
-    ]
+    ],
+    "changes_vi": [
+     "Đổi loại tbcd_brown_sails: required → conditional"
+    ],
+    "review_note": "tbcd_brown_sails required→conditional: buồm không phải lúc nào cũng nâu/đỏ nâu. Cue cánh dơi vẫn là hiểu biết chung, chưa có nguồn."
    }
   },
   "C044": {
@@ -3022,16 +3116,20 @@
       {
        "id": "qm_spathe_material",
        "statement": "The fan is made of a single stiff, brownish areca palm sheath, not paper or silk.",
-       "importance": 3,
+       "importance": 2,
        "scoring": "required",
-       "source": "https://vi.wikipedia.org/wiki/Cau"
+       "source": "https://vi.wikipedia.org/wiki/Cau",
+       "source_unverified": true,
+       "reviewed_edit": true
       },
       {
        "id": "qm_paddle_shape",
        "statement": "The fan is a flat, rounded paddle shape with a short handle.",
-       "importance": 2,
+       "importance": 3,
        "scoring": "required",
-       "source": "https://vi.wikipedia.org/wiki/Cau"
+       "source": "https://vi.wikipedia.org/wiki/Cau",
+       "source_unverified": true,
+       "reviewed_edit": true
       }
      ],
      "confusables": [
@@ -3057,9 +3155,10 @@
       {
        "id": "sd_brick_yard",
        "statement": "A wide open courtyard paved with bricks.",
-       "importance": 3,
-       "scoring": "required",
-       "source": "https://vi.wikipedia.org/wiki/%C4%90%C3%ACnh"
+       "importance": 2,
+       "scoring": "conditional",
+       "source": "https://vi.wikipedia.org/wiki/%C4%90%C3%ACnh",
+       "reviewed_edit": true
       },
       {
        "id": "sd_dinh_roof",
@@ -3139,13 +3238,20 @@
    ],
    "scene": [],
    "verification": {
-    "status": "llm_draft",
+    "status": "verified",
     "drafted_by": "claude-opus-5-5",
-    "reviewed_by": null,
+    "reviewed_by": "dwctien",
     "notes_vi": [
      "Trang Múa lân tả Ông Địa 'tay cầm quạt giấy to', còn prompt ghi quạt mo. Cue quạt mo theo hiểu biết chung (mo cau); nguồn tạm trang Cau. Cần duyệt.",
      "sân đình: thực thể duy nhất trong dev15 không có ảnh tham chiếu (xem ref_freeze_manifest)."
-    ]
+    ],
+    "changes_vi": [
+     "Đổi mức qm_spathe_material: 3 → 2",
+     "Đổi mức qm_paddle_shape: 2 → 3",
+     "Đổi mức sd_brick_yard: 3 → 2",
+     "Đổi loại sd_brick_yard: required → conditional"
+    ],
+    "review_note": "qm_spathe_material hạ mức 3→2 và qm_paddle_shape nâng 2→3: chất liệu mo cau khó thấy bằng mắt (trang Múa lân tả quạt giấy), hình mái chèo dẹt dễ thấy hơn. sd_brick_yard required→conditional, mức 2: sân đình có thể là sân đất/đá, không đúng mọi vùng."
    }
   }
  }
