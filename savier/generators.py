@@ -16,14 +16,17 @@ from pathlib import Path
 class SDXLGen:
     REPO, VAE = "stabilityai/stable-diffusion-xl-base-1.0", "madebyollin/sdxl-vae-fp16-fix"
 
-    def __init__(self, device="cuda:0", steps=30, guidance=5.0, width=1024, height=1024, ip_scale=0.5, log=print):
+    def __init__(self, device="cuda:0", steps=30, guidance=5.0, width=1024, height=1024, ip_scale=0.5, log=print, variant=None):
+        """variant=None (paper): load the fp32 weights and cast to fp16. variant="fp16": load the repo's fp16 files
+        instead (half the disk; HPC). Sampled tensors were bit-identical to the cast (scripts/check_sdxl_fp16.py)."""
         import torch
         from diffusers import AutoencoderKL, DPMSolverMultistepScheduler, StableDiffusionXLPipeline
         self.torch, self.log, self.device = torch, log, device
         self.steps, self.guidance, self.width, self.height, self.ip_scale = steps, guidance, width, height, ip_scale
         t0 = time.time()
         vae = AutoencoderKL.from_pretrained(self.VAE, torch_dtype=torch.float16)
-        self.pipe = StableDiffusionXLPipeline.from_pretrained(self.REPO, vae=vae, torch_dtype=torch.float16, use_safetensors=True).to(device)
+        extra = {"variant": variant} if variant else {}          # no extra kwarg at all on the paper path
+        self.pipe = StableDiffusionXLPipeline.from_pretrained(self.REPO, vae=vae, torch_dtype=torch.float16, use_safetensors=True, **extra).to(device)
         self.pipe.scheduler = DPMSolverMultistepScheduler.from_config(self.pipe.scheduler.config, use_karras_sigmas=True, algorithm_type="dpmsolver++")
         self.pipe.set_progress_bar_config(disable=True)
         self._compel, self._ipa = None, False

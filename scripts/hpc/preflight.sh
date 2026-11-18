@@ -18,6 +18,6 @@ x = torch.randn(256, 256, device="cuda", dtype=torch.bfloat16); (x @ x).sum().it
 print("torch", torch.__version__, "cuda", torch.version.cuda, "gpus", torch.cuda.device_count(), "bf16 ok")
 PY
 free_gb=$(df -BG --output=avail "$SAVIER_ROOT" | tail -1 | tr -dc 0-9)
-[ "$free_gb" -ge 20 ] || { echo "PREFLIGHT FAIL: only ${free_gb} GB free under $SAVIER_ROOT"; exit 2; }
+[ "$free_gb" -ge "${MIN_FREE_GB:-20}" ] || { echo "PREFLIGHT FAIL: only ${free_gb} GB free under $SAVIER_ROOT (need ${MIN_FREE_GB:-20})"; exit 2; }
 if [ "${NEEDS_REFS:-0}" = 1 ]; then python scripts/verify_ref_freeze.py; fi
 echo "== preflight ok"

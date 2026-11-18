@@ -11,6 +11,7 @@
 #SBATCH --mem=64G
 #SBATCH --time=02:00:00
 #SBATCH --output=/media02/%u/savier-multi/slurm_logs/%x-%j.out
+export MIN_FREE_GB="${MIN_FREE_GB:-3}"         # a gen job writes < 1 GB of images; the HPC disk is tight (~25 GB)
 source "${SAVIER_REPO:-/media02/$USER/savier-multi/repo}/scripts/hpc/preflight.sh"
 nvidia-smi --query-gpu=timestamp,utilization.gpu,memory.used --format=csv -l 60 > "$LOGS/gpu-${SLURM_JOB_ID}.csv" &
 python -u scripts/run_staged.py "$@"

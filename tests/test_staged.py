@@ -140,7 +140,7 @@ def test_cli_end_to_end_with_fakes(tmp_path, monkeypatch):
     sys.path.insert(0, str(ROOT / "scripts"))
     import run_staged
     import savier.llm
-    monkeypatch.setattr(run_staged, "make_gen", lambda backend, device: FakeGen())
+    monkeypatch.setattr(run_staged, "make_gen", lambda backend, device, sdxl_variant=None: FakeGen())
     monkeypatch.setattr(savier.llm, "MistralVL", lambda model, device: FakeLLM())
     out = tmp_path / "sdxl_s5000"
     common = ["--backend", "sdxl", "--seed", "5000", "--ids", "C001,C044", "--prompts", str(ROOT / "data/multi/prompts_complex.json"),
@@ -158,3 +158,53 @@ def test_cli_end_to_end_with_fakes(tmp_path, monkeypatch):
     items = json.loads((tmp_path / "images.json").read_text(encoding="utf-8"))
     assert {(i["pid"], i["arm"]) for i in items} >= {("C001", "A"), ("C001", "I0"), ("C001", "I1"), ("C044", "I0")}
     assert all(Path(i["image"]).exists() for i in items)
+
+
+def test_sdxl_variant_is_pinned_in_run_json(tmp_path, monkeypatch):
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import run_staged
+    import savier.llm
+    calls = []
+    monkeypatch.setattr(run_staged, "make_gen", lambda backend, device, sdxl_variant=None: calls.append(sdxl_variant) or FakeGen())
+    monkeypatch.setattr(savier.llm, "MistralVL", lambda model, device: FakeLLM())
+    common = ["--backend", "sdxl", "--ids", "C001", "--prompts", str(ROOT / "data/multi/prompts_complex.json"),
+              "--wiki", str(ROOT / "data/wiki_curated/complex_dev15.json"), "--contracts", "none"]
+    old, new = tmp_path / "paper", tmp_path / "fp16"
+    run_staged.main(["gen0", "--out", str(old)] + common)
+    assert "sdxl_variant" not in json.loads((old / "run.json").read_text(encoding="utf-8"))   # old run.json format unchanged
+    run_staged.main(["gen0", "--out", str(new), "--sdxl-variant", "fp16"] + common)
+    assert json.loads((new / "run.json").read_text(encoding="utf-8"))["sdxl_variant"] == "fp16"
+    with pytest.raises(SystemExit, match="different config"):            # cannot resume an fp16 run with fp32 weights
+        run_staged.main(["gen0", "--out", str(new)] + common)
+    with pytest.raises(SystemExit, match="different config"):            # nor the reverse
+        run_staged.main(["gen0", "--out", str(old), "--sdxl-variant", "fp16"] + common)
+    run_staged.main(["llm", "--out", str(new), "--out", str(old)])
+    run_staged.main(["gen1", "--out", str(new)])                         # gen1 reads the variant from run.json
+    run_staged.main(["gen1", "--out", str(old)])
+    assert calls == [None, "fp16", "fp16", None]
+
+
+def test_sdxlgen_paper_path_passes_no_variant(monkeypatch):
+    """Without variant the from_pretrained call is exactly the paper's; with it, only variant= is added."""
+    import types
+    seen = []
+
+    class Pipe:
+        scheduler = types.SimpleNamespace(config={})
+        @classmethod
+        def from_pretrained(cls, repo, **kw):
+            seen.append((repo, kw)); return cls()
+        def to(self, device): return self
+        def set_progress_bar_config(self, **kw): pass
+
+    fake_diffusers = types.SimpleNamespace(AutoencoderKL=types.SimpleNamespace(from_pretrained=lambda *a, **k: "vae"),
+                                           DPMSolverMultistepScheduler=types.SimpleNamespace(from_config=lambda *a, **k: "sched"),
+                                           StableDiffusionXLPipeline=Pipe)
+    monkeypatch.setitem(sys.modules, "diffusers", fake_diffusers)
+    monkeypatch.setitem(sys.modules, "torch", types.SimpleNamespace(float16="fp16dtype"))
+    from savier.generators import SDXLGen
+    SDXLGen(device="cpu", log=lambda *a: None)
+    SDXLGen(device="cpu", log=lambda *a: None, variant="fp16")
+    base = {"vae": "vae", "torch_dtype": "fp16dtype", "use_safetensors": True}
+    assert seen == [("stabilityai/stable-diffusion-xl-base-1.0", base),
+                    ("stabilityai/stable-diffusion-xl-base-1.0", {**base, "variant": "fp16"})]

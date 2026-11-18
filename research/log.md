@@ -113,3 +113,25 @@ Trước repo này: SAVIER (SOICT 2026) trên 50 prompt đơn, commit `a22409f`�
 **Mở**
 - Trên cụm: setup_env → fetch_models (cần chấp nhận license Mistral, FLUX.1-dev) → rsync ảnh + runs/parity → submit_parity.
 - Sau parity: khóa protocol P1-pilot rồi `submit_pilot.sh`.
+
+**Quyết định** (tối 18/11)
+- **Đổi sang hybrid HPC + vast.ai.** HPC chỉ còn ~25 GB đĩa, không có thêm quota (chỉ có thể trống thêm khi cụm dọn đĩa
+  chung, không biết lúc nào). Vừa: venv (~6 GB) + SDXL bản fp16 (~10,5 GB). Không vừa: Mistral 48 GB, FLUX 36 GB, Qwen 17 GB
+  (kích thước lấy từ API HF). HPC chạy gen0/gen1 SDXL; vast.ai (1 GPU 80 GB) chạy llm cho cả 6 run dir, FLUX, eval.
+  Lý do: tận dụng HPC miễn phí cho phần vừa đĩa; Mistral trên 1 GPU 80 GB giống paper hơn 2 × 40 GB.
+- **SDXL nạp file fp16** thay vì fp32 rồi ép xuống (paper). Lý do: một nửa dung lượng; mẫu 36 tensor (12 mỗi file unet,
+  text_encoder, text_encoder_2) trùng từng bit với fp32 ép xuống fp16. Chưa kiểm toàn bộ.
+
+**Đã làm**
+- `SDXLGen(variant=...)`: mặc định không truyền thêm tham số nào cho `from_pretrained` (test kiểm). `run_staged.py gen0
+  --sdxl-variant fp16` ghi vào `run.json`; gen1 đọc lại; chạy tiếp thư mục cũ với bộ trọng số khác bị từ chối. 18/18 test qua.
+- `fetch_models.sh <nhóm>`: `sdxl-fp16`, `sdxl`, `mistral`, `flux`, `qwen`; kiểm đĩa trước mỗi nhóm; chỉ hỏi token cho nhóm
+  gated. Bỏ `pytorch_model.bin` trùng của image encoder IP-Adapter (−2,5 GB).
+- `scripts/check_sdxl_fp16.py`: so toàn bộ tensor qua HTTP range, không ghi đĩa.
+- `submit_parity.sh` chỉ còn phần generator; `submit_pilot.sh gen0|gen1` chỉ còn SDXL; preflight nhận `MIN_FREE_GB`
+  (job gen: 3 GB). Runbook, protocol P1-pilot cập nhật theo hybrid.
+
+**Mở**
+- HPC: setup_env → `fetch_models.sh sdxl-fp16` → `check_sdxl_fp16.py` (toàn bộ) → submit_parity.
+- Chưa xác minh: diffusers nạp được SDXL khi chỉ có file fp16 trong cache ở chế độ offline (lần chạy parity đầu là lần kiểm).
+- Thuê vast.ai: chưa; hỏi người dùng (giá, số giờ) trước.

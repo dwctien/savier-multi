@@ -1,6 +1,7 @@
 """Staged SAVIER for GPUs with 40 GB (see savier_m/staged.py). Each stage is a separate Slurm job.
 
     # 1 GPU: A, I0 (+ refs-only arm); writes <out>/run.json with the whole run config
+    # (add --sdxl-variant fp16 on the HPC, where only the fp16 SDXL files are downloaded)
     python -X utf8 scripts/run_staged.py gen0 --out runs/p1/sdxl_s5000 --backend sdxl --seed 5000 \
         --ids-file data/multi/dev15.txt --prompts data/multi/prompts_complex.json \
         --wiki data/wiki_curated/complex_dev15.json --contracts none --refs-dir data/reference_images_complex --refs-only-arm
@@ -65,12 +66,14 @@ def load_contracts(spec: str, ids: list[str]):
     return c
 
 
-def make_gen(backend: str, device: str):
+def make_gen(backend: str, device: str, sdxl_variant: str | None = None):
     if backend == "flux":
+        if sdxl_variant:
+            sys.exit("--sdxl-variant applies to the sdxl backend only")
         from savier.generators import FluxGen
         return FluxGen(device=device, offload=True)          # as in run_savier.py
     from savier.generators import SDXLGen
-    return SDXLGen(device=device)
+    return SDXLGen(device=device, variant=sdxl_variant) if sdxl_variant else SDXLGen(device=device)
 
 
 def record(out: Path, stage: str, extra: dict | None = None) -> None:
@@ -86,16 +89,18 @@ def cmd_gen0(a) -> None:
     cfg = {"backend": a.backend, "seed": a.seed, "ids": ids, "prompts": a.prompts, "culture_trip": a.culture_trip,
            "wiki": a.wiki, "contracts": a.contracts, "refs_dir": a.refs_dir, "refs_only_arm": a.refs_only_arm,
            "llm": a.llm, "text_only_arm": a.text_only_arm}
+    if a.sdxl_variant:                                       # key absent = paper weights (keeps old run.json valid)
+        cfg["sdxl_variant"] = a.sdxl_variant
     cf = out / "run.json"
     if cf.exists():
         old = json.loads(cf.read_text(encoding="utf-8"))
-        diff = {k: (old.get(k), v) for k, v in cfg.items() if old.get(k) != v}
+        diff = {k: (old.get(k), cfg.get(k)) for k in set(cfg) | ({"sdxl_variant"} & set(old)) if old.get(k) != cfg.get(k)}
         if diff:
             sys.exit(f"{cf} exists with a different config: {diff}")
     else:
         cf.write_text(json.dumps(cfg, ensure_ascii=False, indent=1), encoding="utf-8")
     prompts = load_prompts(a.prompts)
-    gen = make_gen(a.backend, a.device)
+    gen = make_gen(a.backend, a.device, a.sdxl_variant)
     staged.stage_gen0(gen, prompts, ids, a.culture_trip, out, seed=a.seed, refs_dir=a.refs_dir, refs_only_arm=a.refs_only_arm)
     record(out, "gen0")
     print("GEN0_DONE")
@@ -120,7 +125,7 @@ def cmd_llm(a) -> None:
 def cmd_gen1(a) -> None:
     out = Path(a.out[0])
     c = json.loads((out / "run.json").read_text(encoding="utf-8"))
-    gen = make_gen(c["backend"], a.device)
+    gen = make_gen(c["backend"], a.device, c.get("sdxl_variant"))   # gen1 always uses the weights gen0 used
     staged.stage_gen1(gen, c["ids"], out, refs_dir=c["refs_dir"], text_only_arm=c["text_only_arm"])
     record(out, "gen1")
     print("GEN1_DONE")
@@ -155,6 +160,8 @@ def main(argv=None) -> None:
     g0.add_argument("--text-only-arm", action="store_true")
     g0.add_argument("--llm", default="mistralai/Mistral-Small-3.1-24B-Instruct-2503")
     g0.add_argument("--device", default="cuda:0")
+    g0.add_argument("--sdxl-variant", choices=["fp16"], default=None,
+                    help="load SDXL's fp16 weight files instead of casting the fp32 ones (HPC disk); stored in run.json")
     l = sub.add_parser("llm"); l.add_argument("--out", action="append", required=True); l.add_argument("--llm-device", default="auto")
     g1 = sub.add_parser("gen1"); g1.add_argument("--out", action="append", required=True); g1.add_argument("--device", default="cuda:0")
     m = sub.add_parser("manifest"); m.add_argument("--out", action="append", required=True); m.add_argument("-o", required=True)
