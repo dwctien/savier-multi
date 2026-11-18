@@ -1,0 +1,17 @@
+# Sourced by every HPC script. All paths live under /media02 (never /home), one folder per project.
+# Override SAVIER_ROOT before sourcing if your storage area differs.
+export SAVIER_ROOT="${SAVIER_ROOT:-/media02/$USER/savier-multi}"
+export REPO="$SAVIER_ROOT/repo"                 # git clone of this repository
+export VENV="$SAVIER_ROOT/venv-cu126"            # torch 2.11.0+cu126: needs driver >= 525 (measured OK on a 555 node)
+export DRIVER_MIN=525
+export HF_HOME="$SAVIER_ROOT/hf"
+export HF_HUB_CACHE="$HF_HOME/hub"
+export UV_CACHE_DIR="$SAVIER_ROOT/cache/uv"
+export PIP_CACHE_DIR="$SAVIER_ROOT/cache/pip"
+export XDG_CACHE_HOME="$SAVIER_ROOT/cache/xdg"
+export TORCH_HOME="$SAVIER_ROOT/cache/torch"
+export TMPDIR="$SAVIER_ROOT/tmp"
+export LOGS="$SAVIER_ROOT/slurm_logs"            # must exist before sbatch (Slurm does not create it)
+export UV_LINK_MODE=copy
+export PYTHONUTF8=1
+mkdir -p "$HF_HUB_CACHE" "$UV_CACHE_DIR" "$PIP_CACHE_DIR" "$XDG_CACHE_HOME" "$TORCH_HOME" "$TMPDIR" "$LOGS"

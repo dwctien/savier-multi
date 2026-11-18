@@ -28,7 +28,8 @@ def main():
     ap.add_argument("--prompts", default=str(ROOT / "data/prompts_simple.json"))
     ap.add_argument("--culture-trip", default=str(ROOT / "data/culture_trip"))
     ap.add_argument("--wiki", default=str(ROOT / "data/wiki_curated/S001_S010.json"))
-    ap.add_argument("--contracts", default=str(ROOT / "data/contracts_v2.json"), help="only used as keyword anchors for cutting Wikipedia passages")
+    ap.add_argument("--contracts", default=str(ROOT / "data/contracts_v2.json"),
+                    help="simple set only: keyword anchors for cutting Wikipedia passages; use 'none' for complex prompts")
     ap.add_argument("--refs-dir", default=None)
     ap.add_argument("--out", required=True)
     ap.add_argument("--seed", type=int, default=5000)
@@ -40,7 +41,18 @@ def main():
     prompts = load_prompts(a.prompts)
     ids = [x.strip() for x in a.ids.split(",") if x.strip() in prompts]
     wiki = json.loads(Path(a.wiki).read_text(encoding="utf-8"))
-    contracts = json.loads(Path(a.contracts).read_text(encoding="utf-8")) if Path(a.contracts).exists() else None
+    # contracts_v2 are used ONLY as keyword anchors for cutting Wikipedia passages, as in the paper (simple set).
+    # Complex prompts must run without any contract: v3 contracts are evaluation-only. Behaviour on the simple
+    # set is unchanged.
+    if a.contracts.lower() == "none":
+        contracts = None
+    else:
+        contracts = json.loads(Path(a.contracts).read_text(encoding="utf-8")) if Path(a.contracts).is_file() else None
+    if contracts is not None:
+        if "contracts" in contracts or any(str(c.get("contract_version", "")).startswith("3") for c in contracts.values() if isinstance(c, dict)):
+            sys.exit("refusing contract v3 at inference: v3 contracts are evaluation-only")
+        if any(i.startswith("C") for i in ids):
+            sys.exit("complex prompts (C*) must run with --contracts none")
     if a.backend == "flux":
         from savier.generators import FluxGen
         gen = FluxGen(device=a.device, offload=True)

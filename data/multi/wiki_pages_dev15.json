@@ -1,0 +1,192 @@
+{
+ "note": "Trang Wikipedia cho Curator, chọn theo TÊN thực thể (không đọc contract). Lấy ngày 2026-11-18. Nội dung CC BY-SA 4.0.",
+ "pages": {
+  "C001": {
+   "ông đồ": {
+    "url": "https://vi.wikipedia.org/wiki/%C3%94ng_%C4%91%E1%BB%93"
+   },
+   "thư pháp mực tàu": {
+    "url": "https://vi.wikipedia.org/wiki/Th%C6%B0_ph%C3%A1p"
+   },
+   "Văn Miếu - Quốc Tử Giám": {
+    "url": "https://vi.wikipedia.org/wiki/V%C4%83n_Mi%E1%BA%BFu_%E2%80%93_Qu%E1%BB%91c_T%E1%BB%AD_Gi%C3%A1m"
+   }
+  },
+  "C005": {
+   "nhã nhạc cung đình Huế": {
+    "url": "https://vi.wikipedia.org/wiki/Nh%C3%A3_nh%E1%BA%A1c_cung_%C4%91%C3%ACnh_Hu%E1%BA%BF"
+   },
+   "đàn nguyệt": {
+    "url": "https://vi.wikipedia.org/wiki/%C4%90%C3%A0n_nguy%E1%BB%87t"
+   },
+   "trống bản": {
+    "url": null,
+    "reason": "không có bài Wikipedia riêng"
+   },
+   "Điện Thái Hòa": {
+    "url": "https://vi.wikipedia.org/wiki/%C4%90i%E1%BB%87n_Th%C3%A1i_H%C3%B2a_%28Ho%C3%A0ng_th%C3%A0nh_Hu%E1%BA%BF%29"
+   }
+  },
+  "C008": {
+   "hội Lim": {
+    "url": "https://vi.wikipedia.org/wiki/H%E1%BB%99i_Lim"
+   },
+   "hát quan họ": {
+    "url": "https://vi.wikipedia.org/wiki/Quan_h%E1%BB%8D"
+   },
+   "áo tứ thân": {
+    "url": "https://vi.wikipedia.org/wiki/%C3%81o_t%E1%BB%A9_th%C3%A2n"
+   },
+   "nón quai thao": {
+    "url": "https://vi.wikipedia.org/wiki/N%C3%B3n_quai_thao"
+   },
+   "áo the": {
+    "url": "https://vi.wikipedia.org/wiki/%C3%81o_ng%C5%A9_th%C3%A2n"
+   },
+   "khăn xếp": {
+    "url": "https://vi.wikipedia.org/wiki/Kh%C4%83n_v%E1%BA%A5n"
+   },
+   "thuyền rồng": {
+    "url": null,
+    "reason": "không có bài riêng về thuyền rồng Việt Nam ('Long thuyền' là bài khác)"
+   }
+  },
+  "C010": {
+   "lễ hội Katê": {
+    "url": "https://vi.wikipedia.org/wiki/L%E1%BB%85_h%E1%BB%99i_Kat%C3%A9"
+   },
+   "áo dài Chăm": {
+    "url": "https://vi.wikipedia.org/wiki/Ng%C6%B0%E1%BB%9Di_Ch%C4%83m"
+   },
+   "khăn matra": {
+    "url": null,
+    "reason": "không có bài riêng; trang phục Chăm nằm trong bài Người Chăm (đã lấy)"
+   },
+   "tháp Po Klong Garai": {
+    "url": "https://vi.wikipedia.org/wiki/Th%C3%A1p_Po_Klong_Garai"
+   }
+  },
+  "C012": {
+   "bánh xèo": {
+    "url": "https://vi.wikipedia.org/wiki/B%C3%A1nh_x%C3%A8o"
+   },
+   "bếp củi chảo gang": {
+    "url": "https://vi.wikipedia.org/wiki/B%E1%BA%BFp"
+   },
+   "rau sống": {
+    "url": "https://vi.wikipedia.org/wiki/Rau_s%E1%BB%91ng"
+   }
+  },
+  "C013": {
+   "tranh Đông Hồ": {
+    "url": "https://vi.wikipedia.org/wiki/Tranh_%C4%90%C3%B4ng_H%E1%BB%93"
+   },
+   "ván khắc gỗ": {
+    "url": "https://vi.wikipedia.org/wiki/Kh%E1%BA%AFc_g%E1%BB%97"
+   },
+   "giấy điệp": {
+    "url": "https://vi.wikipedia.org/wiki/Gi%E1%BA%A5y_%C4%91i%E1%BB%87p"
+   }
+  },
+  "C019": {
+   "ca trù": {
+    "url": "https://vi.wikipedia.org/wiki/Ca_tr%C3%B9"
+   },
+   "phách tre": {
+    "url": "https://vi.wikipedia.org/wiki/Ph%C3%A1ch_%28nh%E1%BA%A1c_c%E1%BB%A5%29"
+   },
+   "đàn đáy": {
+    "url": "https://vi.wikipedia.org/wiki/%C4%90%C3%A0n_%C4%91%C3%A1y"
+   },
+   "trống chầu quan viên": {
+    "url": null,
+    "reason": "'Trống chầu' là trang định hướng; không có bài riêng"
+   },
+   "áo dài the": {
+    "url": "https://vi.wikipedia.org/wiki/%C3%81o_d%C3%A0i"
+   },
+   "khăn vấn": {
+    "url": "https://vi.wikipedia.org/wiki/Kh%C4%83n_v%E1%BA%A5n"
+   }
+  },
+  "C021": {
+   "nón lá": {
+    "url": "https://vi.wikipedia.org/wiki/N%C3%B3n_l%C3%A1"
+   },
+   "áo nâu": {
+    "url": null,
+    "reason": "không có bài riêng"
+   },
+   "Tràng An": {
+    "url": "https://vi.wikipedia.org/wiki/Qu%E1%BA%A7n_th%E1%BB%83_danh_th%E1%BA%AFng_Tr%C3%A0ng_An"
+   }
+  },
+  "C025": {
+   "xích lô": {
+    "url": "https://vi.wikipedia.org/wiki/X%C3%ADch_l%C3%B4"
+   },
+   "Nhà thờ Lớn Hà Nội": {
+    "url": "https://vi.wikipedia.org/wiki/Nh%C3%A0_th%E1%BB%9D_L%E1%BB%9Bn_H%C3%A0_N%E1%BB%99i"
+   }
+  },
+  "C033": {
+   "phở bò": {
+    "url": "https://vi.wikipedia.org/wiki/Ph%E1%BB%9F"
+   },
+   "rau thơm": {
+    "url": "https://vi.wikipedia.org/wiki/Rau_th%C6%A1m"
+   }
+  },
+  "C038": {
+   "áo dài": {
+    "url": "https://vi.wikipedia.org/wiki/%C3%81o_d%C3%A0i"
+   },
+   "đàn tranh": {
+    "url": "https://vi.wikipedia.org/wiki/%C4%90%C3%A0n_tranh"
+   }
+  },
+  "C039": {
+   "áo the khăn xếp": {
+    "url": "https://vi.wikipedia.org/wiki/%C3%81o_ng%C5%A9_th%C3%A2n"
+   },
+   "đọc văn tế": {
+    "url": "https://vi.wikipedia.org/wiki/V%C4%83n_t%E1%BA%BF"
+   },
+   "bàn thờ gia tiên": {
+    "url": "https://vi.wikipedia.org/wiki/T%C3%ADn_ng%C6%B0%E1%BB%A1ng_th%E1%BB%9D_c%C3%BAng_t%E1%BB%95_ti%C3%AAn"
+   }
+  },
+  "C042": {
+   "Tháp Rùa": {
+    "url": "https://vi.wikipedia.org/wiki/Th%C3%A1p_R%C3%B9a"
+   },
+   "hồ Hoàn Kiếm": {
+    "url": "https://vi.wikipedia.org/wiki/H%E1%BB%93_Ho%C3%A0n_Ki%E1%BA%BFm"
+   }
+  },
+  "C043": {
+   "vịnh Hạ Long": {
+    "url": "https://vi.wikipedia.org/wiki/V%E1%BB%8Bnh_H%E1%BA%A1_Long"
+   },
+   "thuyền buồm cánh dơi": {
+    "url": "https://vi.wikipedia.org/wiki/Thuy%E1%BB%81n_bu%E1%BB%93m"
+   }
+  },
+  "C044": {
+   "múa lân": {
+    "url": "https://vi.wikipedia.org/wiki/M%C3%BAa_l%C3%A2n_-_s%C6%B0_-_r%E1%BB%93ng"
+   },
+   "ông Địa": {
+    "url": null,
+    "reason": "không có bài riêng; Ông Địa được tả trong bài Múa lân - sư - rồng (đã lấy)"
+   },
+   "quạt mo": {
+    "url": null,
+    "reason": "không có bài riêng"
+   },
+   "sân đình": {
+    "url": "https://vi.wikipedia.org/wiki/%C4%90%C3%ACnh"
+   }
+  }
+ }
+}

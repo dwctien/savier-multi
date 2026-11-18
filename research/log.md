@@ -71,3 +71,45 @@ Trước repo này: SAVIER (SOICT 2026) trên 50 prompt đơn, commit `a22409f`�
 - `docs/gpu/` (thông tin HPC Khoa) là tài liệu riêng → **gitignore**, không commit, vì repo có collaborator. Giải quyết mục
   "Mở" cuối ngày 17/11. File được commit chỉ giữ phần tóm tắt chung (A100 40 GB, giới hạn 4 GPU/12 CPU, quy tắc vùng lưu trữ),
   không chép IP, tên tài khoản hay đường dẫn riêng.
+
+**Đã làm** (chuẩn bị Phase 1)
+- Trang Wikipedia cho Curator bộ complex: một trang/thực thể, chọn theo **tên** thực thể (không đọc contract) →
+  `scripts/fetch_wiki_complex.py`, `data/wiki_curated/complex_dev15.json` (43 trang), `data/multi/wiki_pages_dev15.json`
+  (7 thực thể không có bài riêng, có lý do).
+- `scripts/run_savier.py`: thêm `--contracts none`; từ chối contract v3 và từ chối chạy prompt C* khi còn contract.
+  Hành vi trên bộ simple không đổi (đã thử 4 trường hợp bằng cách dừng trước khi nạp model).
+- Tính tĩnh đầu vào SAVIER-naive trên dev15 (ngân sách chữ của Curator, độ phủ ảnh tham chiếu) → `findings.md`,
+  protocol nháp `experiments/P1-pilot/protocol.md`.
+- Đo thời gian từ transcript paper: median 119 s/lượt (SDXL), 148 s/lượt (FLUX) trên GPU 80 GB.
+
+**Đính chính**
+- Mục 14/11 ghi "dev15 chỉ có C044 'sân đình'" không có ảnh. **Sai**: còn C021 "áo nâu" (manifest đã ghi đúng từ đầu).
+  Đã sửa `docs/plan.md`, `findings.md`. Ghi chú trong contract v3 (C044, "thực thể duy nhất…") cũng sai nhưng contract đã
+  đóng băng nên không sửa; ghi chú đó không ảnh hưởng điểm.
+
+**Mở**
+- Chọn nơi chạy pilot: HPC (cần code tách giai đoạn + kiểm khớp) hay vast.ai 80 GB (~6–7 GPU-giờ + cài đặt, tốn phí).
+- Script nhánh refs-only chưa có trong repo.
+
+**Quyết định** (chiều 18/11)
+- **Chạy Phase 1 trên HPC Khoa, tách giai đoạn**: gen0 (1 GPU) → llm (Mistral bf16 chia 2 × A100 40 GB) → gen1 (1 GPU) → eval.
+  Lý do: miễn phí; giữ Mistral bf16 + greedy như paper (không lượng tử hóa); job 1 GPU dễ xếp lịch.
+
+**Đã làm**
+- `savier_m/staged.py` + `scripts/run_staged.py`: ba giai đoạn gọi đúng các hàm của `run()` theo cùng thứ tự; cấu hình chạy
+  ghi một lần vào `run.json`, mỗi giai đoạn thêm host/GPU/torch/commit; chạy tiếp được khi job hết giờ. Nhánh refs-only ở gen0.
+- `tests/test_staged.py`: với LLM và generator giả (tất định), bản tách giai đoạn trùng `run()` từng trường unit, transcript và
+  từng byte ảnh, trên cả bộ simple (contract v2) và complex (không contract). 16/16 test qua.
+- `scripts/parity_paper.py`: so với lần chạy paper (S001–S010, SDXL, seed 5000) gồm phần LLM (I0 của paper → Mistral 2 GPU)
+  và phần generator (I0 sinh lại). Đã chuẩn bị `runs/parity/llm_on_paper_I0` (30 MB, gitignore).
+- `scripts/verify_ref_freeze.py`: sha256 ảnh `selected/` so với manifest (local: 196 file, 0 lỗi).
+- `scripts/hpc/` (env, setup_env, fetch_models, preflight, gen/llm/eval.sbatch, submit_parity, submit_pilot) + `docs/hpc_runbook.md`;
+  `.gitattributes` giữ LF cho `.sh`/`.sbatch`. Chưa chạy thử trên cụm (chỉ kiểm cú pháp bash).
+
+**Lưu ý**
+- Kết quả paper do phiên bản code trước sinh ra (transcript dùng trường `buoc`, `giay`, `_loi`), nên so với paper chỉ là
+  kiểm tra hợp lý, không phải cổng chặn; tương đương code dựa vào test.
+
+**Mở**
+- Trên cụm: setup_env → fetch_models (cần chấp nhận license Mistral, FLUX.1-dev) → rsync ảnh + runs/parity → submit_parity.
+- Sau parity: khóa protocol P1-pilot rồi `submit_pilot.sh`.

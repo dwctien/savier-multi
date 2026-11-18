@@ -18,7 +18,7 @@ Những gì đã biết, cập nhật khi có kết quả mới. Mỗi mục ghi
 - **Drift rõ ràng**: C013 chuyển sang tiếng Trung giữa chừng và đổi giấy điệp thành giấy dó (1/50 có ký tự CJK);
   C008 giữ được 0.13 cảnh (tự chấm của Culture-TRIP); 14/50 có so sánh với văn hóa nước ngoài.
   Median scene_keep 0.53. Chỉ số "giữ tên thực thể" là heuristic (dò tên tiếng Việt trong văn bản tiếng Anh), không dùng làm kết luận.
-- **Ảnh tham chiếu không phủ hết thực thể**: 9/147 vị trí thực thể không có ảnh `selected/` nào (dev15: C044 "sân đình");
+- **Ảnh tham chiếu không phủ hết thực thể**: 9/147 vị trí thực thể không có ảnh `selected/` nào (dev15: C021 "áo nâu", C044 "sân đình");
   phần lớn ảnh mang 2–3 thực thể, 8 ảnh mang 6–7 thực thể (`ref_entity_map.json`, `ref_freeze_manifest.json`).
 
 ### Contract v3 dev15 (`data/multi/contracts_v3_dev15.json`, `docs/contract_v3.md`)
@@ -26,6 +26,15 @@ Những gì đã biết, cập nhật khi có kết quả mới. Mỗi mục ghi
 - 13 cue tính điểm không có nguồn xác nhận; 4 thực thể chỉ có cue loại này (trống bản, trống chầu, thuyền buồm cánh dơi,
   quạt mo) → bị loại khỏi metric `*-sv`.
 - Cue v2 không tự động đúng khi chuyển sang prompt đa thực thể (ví dụ `nn_mixed_instruments` ở C005).
+
+### Đầu vào của SAVIER-naive trên dev15 (tính tĩnh từ code, chưa chạy model; 2026-11-18)
+- **Ngân sách văn bản của Curator dồn vào thực thể đầu.** Curator chia 4.000 ký tự cho các trang theo thứ tự; trang đầu
+  thường lấy gần hết. Ở **13/15** prompt chỉ 1–2 trang đầu nhận được chữ (C008: 7 thực thể, chỉ trang Hội Lim được đọc).
+  Ngoài ra Curator giới hạn 3 identity cue cho cả prompt, không theo thực thể. Đây là cơ chế cụ thể của H1 (phần văn bản);
+  ảnh hưởng lên ảnh sinh chưa đo. Bảng: `experiments/P1-pilot/protocol.md`.
+- **Ảnh tham chiếu lấy theo tên file, không theo thực thể.** `reference_images()` lấy 2 file đầu (FLUX dùng 1). Phủ
+  42/50 thực thể với SDXL, 40/50 với FLUX, 48/50 nếu dùng hết `selected/`. Ảnh cảnh nhiều thực thể làm phủ cao ở C008, C019.
+- 7/50 thực thể dev15 không có bài Wikipedia riêng (trống bản, thuyền rồng, khăn matra, trống chầu, áo nâu, ông Địa, quạt mo).
 
 ## Chưa có bằng chứng (giả thuyết, từ `docs/review.md`)
 Trạng thái: tất cả **chưa kiểm**. Pilot Phase 1 (dev15 × 2 generator × 3 seed) được thiết kế để kiểm chúng.
