@@ -29,6 +29,8 @@ hướng tới bài journal. Đây là bản clone từ `D:\Projects\SAVIER` (ta
 - Ràng buộc bộ nhớ: README ghi Mistral-Small-3.1-24B (~48 GB bf16) + SDXL cần một GPU 80 GB → trên HPC 40 GB phải chia
   nhiều GPU hoặc tách giai đoạn; lượng tử hóa làm đổi hành vi so với baseline nên phải đặt sau cờ riêng và ghi rõ.
   **Đã chọn (2026-11-18): tách giai đoạn** — `savier_m/staged.py`, `scripts/run_staged.py`, `scripts/hpc/`, `docs/hpc_runbook.md`.
+  **2026-11-25: Phase 1 chạy hết trên vast.ai** (`scripts/vast/`): `/media02` là NFS chung đã đầy (còn 7 GB cho cả cụm).
+- Thao tác trên cụm (`ssh hpc`): Claude chỉ được đọc; **xóa và nộp job do người dùng tự làm**; việc chưa chắc thì hỏi trước.
 
 ## Cấu trúc
 - `savier/` — pipeline gốc: `agents.py` (Curator/Observer/Refiner + machine checks + `build_P1`), `pipeline.py`

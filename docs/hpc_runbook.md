@@ -1,104 +1,77 @@
-# Chạy SAVIER: HPC Khoa + vast.ai (tách giai đoạn, hybrid)
+# Chạy SAVIER: vast.ai (một GPU 80 GB), pipeline tách giai đoạn
 
-Quy định cụm và thông tin đăng nhập: `docs/gpu/` (tài liệu riêng, không có trong git). File này chỉ dùng
-`$USER` và đường dẫn mẫu; **chưa chạy thử trên cụm**: lần chạy đầu tiên là lần kiểm.
+**Chưa chạy thử**: lần chạy đầu tiên là lần kiểm. Thuê máy chỉ sau khi người dùng đồng ý (giá, số giờ).
 
-## Vì sao tách giai đoạn và vì sao hybrid
-- Mọi GPU trên cụm là A100 40 GB; Mistral-Small-3.1-24B bf16 cần ~48 GB. Bản tách giai đoạn (`savier_m/staged.py`,
-  `scripts/run_staged.py`) gọi đúng các hàm của `savier.pipeline.run()` theo cùng thứ tự; `tests/test_staged.py` chứng minh
-  kết quả trùng từng trường và từng byte ảnh với `run()` (LLM và generator giả, tất định).
-- **HPC chỉ còn ~25 GB đĩa** (18/11, không có thêm quota). venv ~6 GB + SDXL bản fp16 ~10,5 GB vừa; Mistral (48 GB),
-  FLUX (36 GB), Qwen (17 GB) thì không. Nên:
+## Vì sao vast.ai, không phải HPC Khoa
+- HPC: mọi GPU là A100 40 GB, Mistral-Small-3.1-24B bf16 cần ~48 GB → phải chia 2 GPU hoặc tách giai đoạn.
+- Quan trọng hơn: `/media02` là NFS **dùng chung** 5 TB đã đầy (18/11 còn ~25 GB, 25/11 còn 7 GB cho cả cụm), không có
+  thêm quota. Không đủ chỗ cho trọng số (~118 GB), kể cả chỉ SDXL bản fp16 (~10,5 GB + dư).
+- Nên Phase 1 chạy hết trên **một máy vast.ai 1 × GPU 80 GB**: giống cấu hình paper (Mistral bf16 trên 1 GPU 80 GB, SDXL
+  nạp fp32 rồi ép fp16), không phải chép `runs/` giữa hai nơi.
+- Các script `scripts/hpc/` vẫn giữ (dùng lại khi cụm có chỗ); `scripts/vast/` dùng lại `env.sh`/`preflight.sh` của chúng.
+  Cờ `--sdxl-variant fp16` vẫn có nhưng **pilot không dùng**.
 
-| Giai đoạn | Nơi | Làm gì | Ra |
-|---|---|---|---|
-| gen0 SDXL | HPC, 1 GPU | A, I0, refs-only (`--sdxl-variant fp16`) | `<pid>/stage0.json` |
-| gen0 FLUX | vast | như trên, FLUX | `<pid>/stage0.json` |
-| llm | vast, 1 GPU 80 GB | Curator → Observer(I0) → Refiner → P1, mọi run dir trong một lần nạp model | `<pid>/stage1.json`, transcript |
-| gen1 SDXL | HPC, 1 GPU | I1 = G(P1, ảnh) nếu có action, không thì I1 = I0 | `<pid>/unit.json`, `savier.json` |
-| gen1 FLUX | vast | như trên, FLUX | như trên |
-| eval | vast | `scripts/eval_multi.py` (Qwen2.5-VL-7B, contract v3) | `metrics_multi.{md,json}` |
+Pipeline tách giai đoạn (`savier_m/staged.py`, `scripts/run_staged.py`) vẫn được dùng trên vast: một lần nạp Mistral
+phục vụ cả 6 run dir, và mỗi giai đoạn chạy tiếp được khi bị ngắt. `tests/test_staged.py` chứng minh kết quả trùng
+từng trường và từng byte ảnh với `savier.pipeline.run()` (LLM và generator giả, tất định).
 
-Mỗi giai đoạn bỏ qua prompt đã xong, nên job hết giờ thì chạy lại đúng lệnh cũ. Cấu hình của một lần chạy nằm trong
-`<out>/run.json` (ghi ở gen0, kể cả `sdxl_variant`; gen1 đọc lại nên luôn dùng cùng bộ trọng số). Mỗi giai đoạn thêm host,
-GPU, torch, commit vào `stages`, nên việc chạy ở hai nơi hiện rõ trong `run.json`.
+| Giai đoạn | Làm gì | Ra |
+|---|---|---|
+| gen0 | A = G(P0), I0 = G(P_ct), refs-only = G(P_ct, ảnh) | `<pid>/stage0.json` |
+| llm | Curator → Observer(I0) → Refiner → P1 (Mistral bf16) | `<pid>/stage1.json`, transcript |
+| gen1 | I1 = G(P1, ảnh) nếu có action, không thì I1 = I0 | `<pid>/unit.json`, `savier.json` |
+| eval | `scripts/eval_multi.py` (Qwen2.5-VL-7B, contract v3) | `metrics_multi.{md,json}` |
 
-**SDXL fp16.** Paper nạp file fp32 rồi ép về fp16. `--sdxl-variant fp16` nạp thẳng file `.fp16.safetensors` của repo.
-Mẫu 36 tensor trùng từng bit; trước job SDXL đầu tiên phải chạy kiểm toàn bộ (bên dưới).
+Cấu hình của một lần chạy nằm trong `<out>/run.json` (ghi ở gen0); mỗi giai đoạn thêm host, GPU, torch, diffusers, commit
+vào `stages`. Log của mỗi lần gọi script: `$SAVIER_ROOT/slurm_logs/<script>-<thời điểm>.log` và `gpu-*.csv`.
 
-## Một lần duy nhất trên HPC (login node)
+## Thuê máy
+- 1 × A100 80 GB hoặc H100 80 GB (script từ chối GPU < 80 GB), driver ≥ 525, đĩa **≥ 200 GB**
+  (trọng số ~118 GB, venv ~6 GB với đỉnh ~12 GB khi cài, ảnh vài GB), RAM ≥ 64 GB (FLUX dùng CPU offload).
+- Template Ubuntu có CUDA bất kỳ (torch tự mang CUDA runtime cu126). Đăng nhập SSH.
+
+## Dựng môi trường (một lần, trên máy vast)
 ```bash
-mkdir -p /media02/$USER/savier-multi && cd /media02/$USER/savier-multi
-git clone <url repo> repo                      # repo private: deploy key chỉ đọc hoặc fine-grained token
-bash repo/scripts/hpc/setup_env.sh             # uv + Python 3.12 + torch 2.11.0+cu126 (~10-15 phút, ~6 GB)
-bash repo/scripts/hpc/fetch_models.sh sdxl-fp16   # ~10,5 GB, không cần token HF; tự dừng nếu thiếu đĩa
-cd repo && source scripts/hpc/env.sh && source $VENV/bin/activate
-python scripts/check_sdxl_fp16.py              # ~20 GB qua mạng, không ghi đĩa, ~30 phút; phải ra "RESULT: IDENTICAL"
+export SAVIER_ROOT=/workspace/savier-multi          # mặc định của scripts/vast; đặt lại trong mỗi shell mới
+mkdir -p $SAVIER_ROOT && cd $SAVIER_ROOT
+git clone https://github.com/<owner>/savier-multi repo   # repo private: fine-grained token chỉ đọc, hạn ngắn
+curl -LsSf https://astral.sh/uv/install.sh | sh && export PATH="$HOME/.local/bin:$PATH"
+tmux new -s savier                                  # mọi thứ dưới đây chạy trong tmux
+bash repo/scripts/hpc/setup_env.sh                  # ~10-15 phút
+bash repo/scripts/hpc/fetch_models.sh sdxl mistral flux qwen   # ~118 GB; token HF chỉ đọc (license Mistral, FLUX.1-dev)
 ```
-Chạy trong `tmux` để SSH rớt không mất việc. Nếu kiểm fp16 **không** ra IDENTICAL: dừng, SDXL chuyển sang vast với bản fp32
-(`fetch_models.sh sdxl`, bỏ `--sdxl-variant`).
 
-Từ máy local, chép những gì không có trong git:
+Từ máy local, chép những gì không có trong git. `vast` là một host trong `~/.ssh/config` của máy local trỏ tới máy thuê
+(HostName, Port, User root, từ trang instance):
 ```bash
-rsync -av data/reference_images_complex/selected/ <login>:/media02/<user>/savier-multi/repo/data/reference_images_complex/selected/
+rsync -av data/reference_images_complex/selected/ vast:/workspace/savier-multi/repo/data/reference_images_complex/selected/
+rsync -av runs/parity/llm_on_paper_I0/ vast:/workspace/savier-multi/repo/runs/parity/llm_on_paper_I0/
 ```
-Trên cụm kiểm ảnh đúng bộ đã đóng băng: `python scripts/verify_ref_freeze.py` (phải ra `0 problems`).
+Trên máy vast: `cd $SAVIER_ROOT/repo && source $SAVIER_ROOT/venv-cu126/bin/activate && python scripts/verify_ref_freeze.py`
+(phải ra `0 problems`).
 
-## Một lần trên vast.ai (chỉ sau khi người dùng đồng ý thuê)
-1 GPU 80 GB (A100/H100), đĩa ≥ 150 GB, driver ≥ 525. Dùng lại các script của HPC với gốc khác:
+## Bước 1 — kiểm khớp với paper (~1-2 giờ GPU)
 ```bash
-export SAVIER_ROOT=/workspace/savier-multi      # env.sh mặc định /media02/$USER/...
-mkdir -p $SAVIER_ROOT && cd $SAVIER_ROOT && git clone <url repo> repo
-bash repo/scripts/hpc/setup_env.sh
-bash repo/scripts/hpc/fetch_models.sh mistral flux qwen   # ~101 GB; cần token HF (license Mistral, FLUX.1-dev)
+bash repo/scripts/vast/parity.sh      # gen0 SDXL S001-S010 seed 5000, rồi llm trên I0 của paper
 ```
-Chép `selected/` và `runs/parity/llm_on_paper_I0` lên như với HPC; chạy `verify_ref_freeze.py`. Trên vast không có Slurm:
-chạy thẳng `python -u scripts/run_staged.py ...` trong `tmux`, sau `export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1`.
-
-Chuyển `runs/` giữa hai nơi đi qua máy local (`rsync -av` từng run dir); chỉ chép thư mục, không ghi đè `run.json` đã có
-`stages` mới hơn.
-
-## Bước 1 — kiểm khớp với paper
+Kéo `runs/parity/` về máy local rồi so (CPU):
 ```bash
-# HPC: phần generator (A, I0 của S001-S010, SDXL fp16, seed 5000)
-bash scripts/hpc/submit_parity.sh
-# vast: phần LLM, đọc I0 của paper
-python -u scripts/run_staged.py llm --llm-device auto --out runs/parity/llm_on_paper_I0
-# gom hai thư mục về local rồi (CPU)
-python scripts/parity_paper.py compare --paper <SAVIER>/results/sdxl --llm-run runs/parity/llm_on_paper_I0 \
+python scripts/parity_paper.py compare --paper D:/Projects/SAVIER/results/sdxl --llm-run runs/parity/llm_on_paper_I0 \
        --gen-run runs/parity/gen_sdxl_s5000 -o runs/parity/report.md
 ```
 Kết quả paper do phiên bản code trước sinh ra, nên **không kỳ vọng trùng tuyệt đối**. Đọc báo cáo để biết mức lệch;
 ghi vào `research/log.md`. Đây không phải cổng chặn, nhưng lệch lớn bất thường (ví dụ P1 rỗng, actions toàn bộ khác,
-ảnh I0 khác hẳn) thì dừng lại tìm nguyên nhân trước khi chạy pilot.
+ảnh I0 khác hẳn) thì dừng lại tìm nguyên nhân trước khi chạy pilot. Trong lúc đọc báo cáo có thể giữ máy (tốn tiền theo
+giờ) hoặc tắt máy nhưng giữ đĩa (vast tính phí lưu trữ riêng, rẻ hơn): xem giá lúc thuê.
 
 ## Bước 2 — pilot (sau khi khóa protocol)
 1. Điền mục "Khóa" và đổi dòng trạng thái thành `**Trạng thái: KHÓA**` trong `research/experiments/P1-pilot/protocol.md`,
-   commit, `git pull` ở cả HPC và vast.
-2. Song song:
-   - HPC: `bash scripts/hpc/submit_pilot.sh gen0` (3 job SDXL, seed 5000–5002).
-   - vast: với mỗi seed s ∈ {5000, 5001, 5002}:
-     ```bash
-     python -u scripts/run_staged.py gen0 --out runs/p1/flux_s$s --backend flux --seed $s --ids-file data/multi/dev15.txt \
-       --prompts data/multi/prompts_complex.json --wiki data/wiki_curated/complex_dev15.json --contracts none \
-       --refs-dir data/reference_images_complex --refs-only-arm
-     ```
-3. Chép `runs/p1/sdxl_s*` từ HPC → local → vast. Trên vast, một lần nạp Mistral cho cả 6 thư mục:
-   `python -u scripts/run_staged.py llm --llm-device auto --out runs/p1/sdxl_s5000 ... --out runs/p1/flux_s5002`
-4. Song song:
-   - Chép `runs/p1/sdxl_s*` (đã có `stage1.json`) về HPC; `bash scripts/hpc/submit_pilot.sh gen1`.
-   - vast: `python -u scripts/run_staged.py gen1 --out runs/p1/flux_s$s` cho từng seed.
-5. Chép `runs/p1/sdxl_s*` (đã có `unit.json`) lên vast, rồi eval trên vast:
-   ```bash
-   python scripts/run_staged.py manifest --out runs/p1/sdxl_s5000 ... --out runs/p1/flux_s5002 -o runs/p1/images.json
-   python scripts/eval_multi.py --images runs/p1/images.json --pair I0:I1 --pair I0:refs_only -o runs/p1/metrics_multi
-   ```
-   Đường dẫn ảnh trong `unit.json` là tương đối với repo, nên chép giữ nguyên cấu trúc `runs/p1/...`.
-6. Kéo `runs/p1/metrics_multi/` về, viết `analysis.md`. Tắt máy vast ngay khi xong (tính tiền theo giờ).
+   commit, push, `git pull` trên máy vast.
+2. `bash repo/scripts/vast/pilot.sh` — chạy tuần tự gen0 (6 run) → llm (một lần nạp, 6 run) → gen1 → eval.
+   Bị ngắt thì chạy lại đúng lệnh; hoặc chỉ một số giai đoạn: `bash repo/scripts/vast/pilot.sh gen1 eval`.
+3. Kéo `runs/p1/` về máy local (`runs/` không vào git), viết `analysis.md`. **Tắt và hủy máy vast** khi đã kéo đủ dữ liệu.
 
-## Lưu ý vận hành (HPC, từ nội quy cụm)
-- Không chạy gì nặng ở login node; đóng SSH khi xong. Tải trọng số và `check_sdxl_fp16.py` chỉ dùng mạng.
-- `--time` trong các script là ước tính + dư; job đầu tiên trên NFS lạnh có thể mất ~20 phút chỉ để nạp model.
-- Job giữ GPU rảnh 60 phút bị giải phóng: không để job chờ tương tác.
-- Preflight ở đầu mỗi job: git sạch, driver ≥ 525, CUDA/bf16, đĩa trống (`MIN_FREE_GB`, job gen mặc định 3 GB, job khác
-  20 GB), và (job có ảnh tham chiếu) sha256 khớp manifest.
+## Lưu ý
+- Script dừng ngay nếu git không sạch, GPU < 80 GB, driver < 525, đĩa trống < 20 GB, hoặc (pilot) ảnh tham chiếu lệch manifest.
+- Trên máy thuê, token HF và token GitHub là của người dùng: dùng token chỉ đọc, hạn ngắn, thu hồi sau khi xong.
+- HPC Khoa: venv cũ `venv-cu126` (6,1 GB) nằm trên đĩa chung đã đầy; người dùng tự quyết có xóa không.

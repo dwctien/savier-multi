@@ -38,7 +38,7 @@ Những gì đã biết, cập nhật khi có kết quả mới. Mỗi mục ghi
 
 ### Hạ tầng (2026-11-18)
 - File `.fp16.safetensors` của SDXL base trùng từng bit với file fp32 ép xuống fp16 (cách paper nạp) trên **mẫu** 36 tensor
-  của unet, text_encoder, text_encoder_2; tên tensor và shape khớp toàn bộ. Kiểm toàn bộ: `scripts/check_sdxl_fp16.py` [chưa chạy].
+  của unet, text_encoder, text_encoder_2; tên tensor và shape khớp toàn bộ. Kiểm toàn bộ: `scripts/check_sdxl_fp16.py` [chưa chạy; không cần cho Phase 1 vì chạy fp32 trên vast].
 
 ## Chưa có bằng chứng (giả thuyết, từ `docs/review.md`)
 Trạng thái: tất cả **chưa kiểm**. Pilot Phase 1 (dev15 × 2 generator × 3 seed) được thiết kế để kiểm chúng.
@@ -54,6 +54,6 @@ Trạng thái: tất cả **chưa kiểm**. Pilot Phase 1 (dev15 × 2 generator 
 
 ## Câu hỏi mở
 - SAVIER-naive trên complex đã đủ tốt chưa? Nếu có → nhánh dự phòng (journal = đánh giá mở rộng + RQ1).
-- ~~Chạy Mistral-24B thế nào trên A100 40 GB mà không đổi hành vi so với baseline?~~ Không chạy trên HPC: chạy trên 1 GPU 80 GB (vast.ai), xem log 18/11.
+- ~~Chạy Mistral-24B thế nào trên A100 40 GB mà không đổi hành vi so với baseline?~~ Không chạy trên HPC: chạy trên 1 GPU 80 GB (vast.ai), xem log 18/11 và 25/11.
 - Judge Qwen2.5-VL-7B có đáng tin ở mức cue × thực thể không? Cần nhãn người trên một tập con và judge thứ hai.
 - Kết luận giữa các nhánh có đổi giữa metric chính và bản `*-sv` không?

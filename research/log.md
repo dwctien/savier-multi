@@ -135,3 +135,22 @@ Trước repo này: SAVIER (SOICT 2026) trên 50 prompt đơn, commit `a22409f`�
 - HPC: setup_env → `fetch_models.sh sdxl-fp16` → `check_sdxl_fp16.py` (toàn bộ) → submit_parity.
 - Chưa xác minh: diffusers nạp được SDXL khi chỉ có file fp16 trong cache ở chế độ offline (lần chạy parity đầu là lần kiểm).
 - Thuê vast.ai: chưa; hỏi người dùng (giá, số giờ) trước.
+
+## 2026-11-25
+
+**Đã làm**
+- Người dùng cho Claude vào login node qua `ssh hpc` (chỉ đọc; xóa và nộp job do người dùng tự làm). Kiểm trạng thái:
+  repo ở `7c4197a`, venv `venv-cu126` đã dựng (torch 2.11.0+cu126, diffusers 0.43.0, transformers 5.23.0), chưa tải model,
+  không có job. **`/media02` chỉ còn 7 GB trống cho cả cụm** (NFS chung 5 TB, 100%).
+- `scripts/vast/`: `common.sh` (dùng lại `env.sh` + `preflight.sh` của HPC với gốc `/workspace/savier-multi`, đòi GPU ≥ 80 GB,
+  ghi log + nhật ký GPU), `parity.sh`, `pilot.sh [gen0 llm gen1 eval]`. Runbook viết lại cho vast; protocol P1-pilot cập nhật.
+
+**Quyết định**
+- **Phase 1 chạy hết trên một máy vast.ai 1 × GPU 80 GB** (thay cho hybrid ngày 18/11). Lý do: 7 GB không đủ cả nhóm SDXL
+  fp16 (~12,5 GB kể cả dư), và tải về sẽ làm đầy đĩa chung; chờ cụm dọn đĩa thì không biết bao lâu. Cùng cấu hình paper
+  (Mistral bf16 trên 1 GPU, SDXL fp32 ép fp16) nên bỏ được hai điểm khác paper của phương án hybrid.
+- SDXL dùng lại trọng số fp32 như paper; cờ `--sdxl-variant fp16` và `scripts/check_sdxl_fp16.py` giữ lại nhưng pilot không dùng.
+
+**Mở**
+- Thuê vast.ai: chờ người dùng đồng ý (giá, số giờ).
+- Venv cũ trên HPC (6,1 GB trên đĩa chung): người dùng tự quyết có xóa không.
