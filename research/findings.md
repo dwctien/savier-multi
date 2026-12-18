@@ -1,7 +1,7 @@
 # Findings — savier-multi
 
 Những gì đã biết, cập nhật khi có kết quả mới. Mỗi mục ghi **bằng chứng ở đâu** và **cỡ mẫu**. Mục nào đổi trạng thái
-(giả thuyết → có bằng chứng, hoặc bị bác) thì sửa tại chỗ và ghi một dòng trong `log.md`.
+(giả thuyết → có bằng chứng, hoặc bị bác) thì sửa tại chỗ và ghi nhật ký làm việc (riêng, không commit).
 
 ## Đã có bằng chứng
 

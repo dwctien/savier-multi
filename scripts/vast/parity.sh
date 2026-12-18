@@ -1,7 +1,7 @@
 #!/bin/bash
 # vast.ai: parity check against the paper (simple set S001-S010, SDXL fp32 weights as in the paper, seed 5000).
 #   generator half: regenerate A and I0;  LLM half: Mistral on the paper's own I0 (runs/parity/llm_on_paper_I0,
-#   made locally by `scripts/parity_paper.py prepare` and copied up). Compare locally afterwards (docs/hpc_runbook.md).
+#   made locally by `scripts/parity_paper.py prepare` and copied up). Compare locally afterwards.
 # Re-running resumes: finished prompts are skipped.
 source "$(dirname "$0")/common.sh"
 [ -f runs/parity/llm_on_paper_I0/run.json ] || { echo "copy runs/parity/llm_on_paper_I0 from the local machine first"; exit 1; }

@@ -15,7 +15,7 @@ SAVIER như trong paper (không sửa gì cho đa thực thể) hoạt động t
 | Seed | 5000, 5001, 5002 |
 | Nhánh | A (P0) · I0 (P0 + expansion Culture-TRIP) · refs-only (I0 prompt + ảnh tham chiếu, không agent) · SAVIER-naive (I1) |
 | LLM | Mistral-Small-3.1-24B-Instruct-2503, bf16, greedy (như paper); 1 GPU 80 GB trên vast.ai (`device_map="auto"`) |
-| Nơi chạy | Một máy vast.ai 1 × GPU 80 GB, pipeline tách giai đoạn (`docs/hpc_runbook.md`, `scripts/vast/pilot.sh`). Lý do: đĩa chung của HPC đã đầy (7 GB trống, 2026-11-25) |
+| Nơi chạy | Một máy vast.ai 1 × GPU 80 GB, pipeline tách giai đoạn (`scripts/vast/pilot.sh`). Lý do: đĩa chung của HPC đã đầy (7 GB trống, 2026-11-25) |
 | Đầu vào Curator | `data/wiki_curated/complex_dev15.json` (một trang/thực thể, chọn theo tên; `data/multi/wiki_pages_dev15.json`) |
 | Từ khóa cắt trích đoạn | tên thực thể + từ > 3 ký tự của prompt tiếng Việt; **`--contracts none`** (contract v3 chỉ để đánh giá) |
 | Ảnh tham chiếu | `data/reference_images_complex/selected/` đã đóng băng; chọn bằng `reference_images()` gốc (2 file đầu theo tên) |

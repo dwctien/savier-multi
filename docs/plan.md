@@ -10,7 +10,7 @@
    **Còn lại: người duyệt contract rồi đóng băng trước Phase 1.**
 
 ## Phase 1 — Pilot baseline (cần GPU, hỏi trước)
-GPU: HPC Khoa, pipeline tách giai đoạn (Mistral bf16 trên 2 × A100 40 GB) — `docs/hpc_runbook.md`. Protocol nháp: `research/experiments/P1-pilot/protocol.md`.
+GPU: HPC Khoa, pipeline tách giai đoạn (Mistral bf16 trên 2 × A100 40 GB) (chi tiết cách chạy: `scripts/hpc/`, `scripts/vast/`). Protocol nháp: `research/experiments/P1-pilot/protocol.md`.
 Chạy A, I0, refs-only, SAVIER-naive trên dev15 × 2 generator × 3 seed. Đo ESR/AllEnt, BIND, LEAK, REG.
 Quyết định: nếu SAVIER-naive đã tốt → nhánh dự phòng; nếu hỏng → xác định H1–H6 nào đóng góp (ablation).
 

@@ -15,4 +15,4 @@ Quy tắc:
 - Kết quả chính dùng ≥3 seed và tập test; dev chỉ để chọn thiết kế.
 - Ghi tên node và thẻ build torch của mỗi lần chạy (kết quả có thể không giống từng bit giữa các node).
 - Kết quả không đưa vào git (`results/`, `runs/` bị ignore); chỉ commit bảng tóm tắt và `analysis.md`.
-- Sau khi viết `analysis.md`: cập nhật `../findings.md` và thêm một mục trong `../log.md`.
+- Sau khi viết `analysis.md`: cập nhật `../findings.md` và ghi nhật ký làm việc (riêng, không commit).

@@ -2,7 +2,7 @@
 # Login node: SDXL half of P1-pilot = dev15 x sdxl x seeds {5000, 5001, 5002} (hybrid setup, HPC disk ~25 GB).
 #   bash scripts/hpc/submit_pilot.sh gen0   # A, I0, refs-only        -> copy runs/p1/sdxl_s* to vast.ai for the llm stage
 #   bash scripts/hpc/submit_pilot.sh gen1   # I1, after stage1.json files came back from vast.ai
-# vast.ai runs: FLUX gen0/gen1, the llm stage for all six run dirs, and eval (docs/hpc_runbook.md).
+# vast.ai runs: FLUX gen0/gen1, the llm stage for all six run dirs, and eval.
 # SDXL loads its fp16 weight files (--sdxl-variant fp16, pinned in run.json). Only run after protocol.md is locked.
 set -euo pipefail
 source "$(dirname "$0")/env.sh"; cd "$REPO"
