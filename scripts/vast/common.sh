@@ -1,4 +1,6 @@
-# Sourced by scripts/vast/*.sh: one rented GPU (>= 80 GB), no Slurm. Reuses the HPC env/preflight with another root.
+# Fallback only (the HPC cluster is the default; renting needs the user's go-ahead). Sourced by scripts/vast/*.sh:
+# one rented GPU (>= 80 GB), no Slurm. Reuses the HPC env/preflight with another root.
+export SAVIER_ALLOW_ANY_GPU="${SAVIER_ALLOW_ANY_GPU:-1}"                 # not an A100 40 GB; the 80 GB check is below
 export SAVIER_ROOT="${SAVIER_ROOT:-/workspace/savier-multi}"
 source "$(dirname "${BASH_SOURCE[0]}")/../hpc/preflight.sh"        # set -euo pipefail, venv, offline HF, git clean, driver, disk
 mem=$(nvidia-smi --query-gpu=memory.total --format=csv,noheader,nounits | head -1)

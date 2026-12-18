@@ -1,5 +1,5 @@
 #!/bin/bash
-# vast.ai: parity check against the paper (simple set S001-S010, SDXL fp32 weights as in the paper, seed 5000).
+# vast.ai fallback (default: scripts/hpc/submit_parity.sh): parity check against the paper (simple set S001-S010, SDXL fp32 weights as in the paper, seed 5000).
 #   generator half: regenerate A and I0;  LLM half: Mistral on the paper's own I0 (runs/parity/llm_on_paper_I0,
 #   made locally by `scripts/parity_paper.py prepare` and copied up). Compare locally afterwards.
 # Re-running resumes: finished prompts are skipped.

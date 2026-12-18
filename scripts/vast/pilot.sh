@@ -1,11 +1,11 @@
 #!/bin/bash
-# vast.ai: P1-pilot = dev15 x {sdxl, flux} x seeds {5000, 5001, 5002}; arms A, I0, refs-only, SAVIER-naive (I1).
+# vast.ai fallback (default: scripts/hpc/submit_pilot.sh): P1-pilot = dev15 x {sdxl, flux} x seeds {5000, 5001, 5002}; arms A, I0, refs-only, SAVIER-naive (I1).
 #   bash scripts/vast/pilot.sh            # all stages in order: gen0 -> llm -> gen1 -> eval
 #   bash scripts/vast/pilot.sh gen1 eval  # only some stages (each skips prompts already done)
 # SDXL loads the fp32 weights as in the paper (no --sdxl-variant). Only runs after protocol.md is locked.
 export NEEDS_REFS=1
 source "$(dirname "$0")/common.sh"
-grep -q "Trạng thái: KHÓA" research/experiments/P1-pilot/protocol.md || { echo "protocol not locked"; exit 1; }
+grep -qE "^\*\*Trạng thái: KHÓA" research/experiments/P1-pilot/protocol.md || { echo "protocol not locked"; exit 1; }
 stages=("$@"); [ ${#stages[@]} -gt 0 ] || stages=(gen0 llm gen1 eval)
 COMMON=(--ids-file data/multi/dev15.txt --prompts data/multi/prompts_complex.json --wiki data/wiki_curated/complex_dev15.json
         --contracts none --refs-dir data/reference_images_complex --refs-only-arm)

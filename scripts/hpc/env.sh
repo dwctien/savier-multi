@@ -4,7 +4,9 @@ export SAVIER_ROOT="${SAVIER_ROOT:-/media02/$USER/savier-multi}"
 export REPO="$SAVIER_ROOT/repo"                 # git clone of this repository
 export VENV="$SAVIER_ROOT/venv-cu126"            # torch 2.11.0+cu126: needs driver >= 525 (measured OK on a 555 node)
 export DRIVER_MIN=525
-export HF_HOME="$SAVIER_ROOT/hf"
+# Model cache of this project. Not taken from a generic HF_HOME: the cluster login profile sets one for every user.
+# Point SAVIER_HF_HOME at another copy only if you decided to share it (read-only use).
+export HF_HOME="${SAVIER_HF_HOME:-$SAVIER_ROOT/hf}"
 export HF_HUB_CACHE="$HF_HOME/hub"
 export UV_CACHE_DIR="$SAVIER_ROOT/cache/uv"
 export PIP_CACHE_DIR="$SAVIER_ROOT/cache/pip"
@@ -14,4 +16,6 @@ export TMPDIR="$SAVIER_ROOT/tmp"
 export LOGS="$SAVIER_ROOT/slurm_logs"            # must exist before sbatch (Slurm does not create it)
 export UV_LINK_MODE=copy
 export PYTHONUTF8=1
-mkdir -p "$HF_HUB_CACHE" "$UV_CACHE_DIR" "$PIP_CACHE_DIR" "$XDG_CACHE_HOME" "$TORCH_HOME" "$TMPDIR" "$LOGS"
+hub_dir() { echo "$HF_HUB_CACHE/models--${1//\//--}"; }   # HF repo id -> its cache folder
+[ -n "${SAVIER_HF_HOME:-}" ] || mkdir -p "$HF_HUB_CACHE"   # never write into a shared copy
+mkdir -p "$UV_CACHE_DIR" "$PIP_CACHE_DIR" "$XDG_CACHE_HOME" "$TORCH_HOME" "$TMPDIR" "$LOGS"
