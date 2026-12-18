@@ -27,12 +27,19 @@ declare -A REPOS=([sdxl-fp16]="stabilityai/stable-diffusion-xl-base-1.0 madebyol
 for g in "$@"; do [ -n "${SIZE[$g]:-}" ] || { echo "unknown group: $g (sdxl mistral qwen flux sdxl-fp16)"; exit 1; }; done
 echo "recommended order: sdxl -> mistral (parity), then qwen, flux after the parity report"
 
-dl() { hf download "$@" --max-workers 4; }
-ipa() { dl h94/IP-Adapter --include "sdxl_models/ip-adapter-plus_sdxl_vit-h.safetensors" "models/image_encoder/*.json" \
-                                     "models/image_encoder/model.safetensors"; }        # not the duplicate pytorch_model.bin
+# snapshot_download with pattern lists. Not `hf download --include A B`: since huggingface-hub 1.x each --include takes
+# ONE pattern and the rest are read as file names (then --include is ignored), which silently skipped files.
+dl() {   # dl <repo> <allow-patterns JSON or null> <ignore-patterns JSON or null>
+  python -c 'import json, sys
+from huggingface_hub import snapshot_download
+repo, allow, ignore = sys.argv[1], json.loads(sys.argv[2]), json.loads(sys.argv[3])
+print("downloaded", repo, "->", snapshot_download(repo, allow_patterns=allow, ignore_patterns=ignore, max_workers=4), flush=True)' "$@"
+}
+ipa() { dl h94/IP-Adapter '["sdxl_models/ip-adapter-plus_sdxl_vit-h.safetensors", "models/image_encoder/*.json",
+                            "models/image_encoder/model.safetensors"]' null; }   # not the duplicate pytorch_model.bin
 have_mib() {   # MiB already in the cache for the given repos (a resumed download needs only the rest)
-  local t=0 r d
-  for r in "$@"; do d=$(hub_dir "$r"); [ -d "$d" ] && t=$((t + $(du -sBM "$d" | cut -f1 | tr -dc 0-9))); done
+  local t=0 r d  # -L: recent huggingface-hub keeps the data in a shared hub/blobs, only symlinks in each repo folder
+  for r in "$@"; do d=$(hub_dir "$r"); [ -d "$d" ] && t=$((t + $(du -sLBM "$d" | cut -f1 | tr -dc 0-9))); done
   echo "$t"
 }
 for g in "$@"; do
@@ -48,17 +55,17 @@ for g in "$@"; do
   fi
   t0=$SECONDS; before=$(have_mib ${REPOS[$g]})
   case "$g" in
-    sdxl-fp16) dl stabilityai/stable-diffusion-xl-base-1.0 --include "*.json" "*.txt" "*/model.fp16.safetensors" \
-                                                                     "unet/diffusion_pytorch_model.fp16.safetensors"
-               dl madebyollin/sdxl-vae-fp16-fix --include "*.json" "diffusion_pytorch_model.safetensors"; ipa ;;
-    sdxl)      dl stabilityai/stable-diffusion-xl-base-1.0 --include "*.json" "*.txt" "*/model.safetensors" \
-                                                                     "unet/diffusion_pytorch_model.safetensors"
-               dl madebyollin/sdxl-vae-fp16-fix --include "*.json" "diffusion_pytorch_model.safetensors"; ipa ;;
-    mistral)   dl mistralai/Mistral-Small-3.1-24B-Instruct-2503 --exclude "consolidated.safetensors" ;;  # HF-format shards only
-    flux)      dl black-forest-labs/FLUX.1-dev --exclude "flux1-dev.safetensors" "ae.safetensors" "*.jpg" "*.png"   # diffusers folders
-               dl XLabs-AI/flux-ip-adapter --include "ip_adapter.safetensors"
-               dl openai/clip-vit-large-patch14 --exclude "*.bin" "*.msgpack" "*.h5" ;;
-    qwen)      dl Qwen/Qwen2.5-VL-7B-Instruct ;;
+    sdxl-fp16) dl stabilityai/stable-diffusion-xl-base-1.0 '["*.json", "*.txt", "*/model.fp16.safetensors",
+                                                             "unet/diffusion_pytorch_model.fp16.safetensors"]' null
+               dl madebyollin/sdxl-vae-fp16-fix '["*.json", "diffusion_pytorch_model.safetensors"]' null; ipa ;;
+    sdxl)      dl stabilityai/stable-diffusion-xl-base-1.0 '["*.json", "*.txt", "*/model.safetensors",
+                                                             "unet/diffusion_pytorch_model.safetensors"]' null
+               dl madebyollin/sdxl-vae-fp16-fix '["*.json", "diffusion_pytorch_model.safetensors"]' null; ipa ;;
+    mistral)   dl mistralai/Mistral-Small-3.1-24B-Instruct-2503 null '["consolidated.safetensors"]' ;;  # HF-format shards only
+    flux)      dl black-forest-labs/FLUX.1-dev null '["flux1-dev.safetensors", "ae.safetensors", "*.jpg", "*.png"]'  # diffusers folders
+               dl XLabs-AI/flux-ip-adapter '["ip_adapter.safetensors"]' null
+               dl openai/clip-vit-large-patch14 null '["*.bin", "*.msgpack", "*.h5"]' ;;
+    qwen)      dl Qwen/Qwen2.5-VL-7B-Instruct null null ;;
   esac
   got=$(( $(have_mib ${REPOS[$g]}) - before )); dt=$((SECONDS - t0))
   echo "== $g done: ${got} MiB in ${dt} s ($( [ "$dt" -gt 0 ] && echo $((got / dt)) || echo -) MiB/s)"

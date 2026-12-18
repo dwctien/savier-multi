@@ -96,3 +96,15 @@ def test_warm_reads_blobs_once_and_guards_speed(tmp_path):
     r = _bash("scripts/hpc/warm.sh", hub.as_posix(), env={"WARM_GRACE_S": "0", "MIN_MBPS": "100000000"})
     assert r.returncode == 3 and "WARM FAIL" in r.stdout
     assert _bash("scripts/hpc/warm.sh", (tmp_path / "missing").as_posix()).returncode == 2
+
+
+def test_fetch_models_patterns_are_lists():
+    """`hf download --include A B` keeps only A as a pattern in huggingface-hub >= 1 (the rest become file names), which
+    silently skipped config files once. Downloads go through snapshot_download with JSON pattern lists instead."""
+    import json
+    s = (ROOT / "scripts/hpc/fetch_models.sh").read_text(encoding="utf-8")
+    code = "\n".join(line.split("#")[0] for line in s.splitlines() if not line.lstrip().startswith("#"))
+    assert "hf download" not in code and "--include" not in code and "--exclude" not in code
+    lists = re.findall(r"'(\[.*?\])'", s, re.S)
+    assert len(lists) >= 8 and all(isinstance(json.loads(x), list) for x in lists)
+    assert "du -sLBM" in s                                  # follow symlinks into the shared hub/blobs
