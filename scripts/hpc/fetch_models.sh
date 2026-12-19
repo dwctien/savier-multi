@@ -3,11 +3,11 @@
 #   bash scripts/hpc/fetch_models.sh sdxl mistral     # batch 1 (parity)
 #   bash scripts/hpc/fetch_models.sh qwen flux        # batch 2 (pilot), only after the parity report was read
 # Groups and sizes (GiB, from the HF API on 2026-11-18):
-#   sdxl      16.1   SDXL base with the fp32 files the paper loaded + fp16-fix VAE + IP-Adapter Plus + ViT-H encoder
+#   sdxl      16.4   SDXL base with the fp32 files the paper loaded + fp16-fix VAE + IP-Adapter Plus + ViT-H encoder
 #   mistral   44.8   Mistral-Small-3.1-24B, HF-format shards (gated: accept the licence on huggingface.co first)
 #   qwen      15.5   Qwen2.5-VL-7B-Instruct (evaluation)
 #   flux      33.9   FLUX.1-dev diffusers folders (gated) + XLabs IP-Adapter + CLIP ViT-L/14 encoder
-#   sdxl-fp16  9.8   SDXL fp16 files instead (run_staged.py --sdxl-variant fp16); not used for parity or the pilot
+#   sdxl-fp16 10.0   SDXL fp16 files instead (run_staged.py --sdxl-variant fp16); not used for parity or the pilot
 # Before each group: the account usage (du -sBG over $QUOTA_DIR, hidden folders included; the quota counts every
 # project of the account) plus what the group still needs must stay <= QUOTA_SOFT_GIB - QUOTA_MARGIN_GIB
 # (160 - 10: room for the venv peak and logs), otherwise it stops. FORCE=1 skips this check: only when you decided so.
@@ -18,7 +18,7 @@ source "$VENV/bin/activate"
 [ $# -ge 1 ] || { sed -n '2,14p' "$0"; exit 1; }
 [ -z "${SAVIER_HF_HOME:-}" ] || { echo "SAVIER_HF_HOME is set (shared copy, read-only): not downloading into it"; exit 1; }
 QUOTA_DIR="${QUOTA_DIR:-/media02/$USER}"; QUOTA_SOFT_GIB="${QUOTA_SOFT_GIB:-160}"; QUOTA_MARGIN_GIB="${QUOTA_MARGIN_GIB:-10}"
-declare -A SIZE=([sdxl-fp16]=9.8 [sdxl]=16.1 [mistral]=44.8 [flux]=33.9 [qwen]=15.5)
+declare -A SIZE=([sdxl-fp16]=10.0 [sdxl]=16.4 [mistral]=44.8 [flux]=33.9 [qwen]=15.5)
 declare -A REPOS=([sdxl-fp16]="stabilityai/stable-diffusion-xl-base-1.0 madebyollin/sdxl-vae-fp16-fix h94/IP-Adapter"
                   [sdxl]="stabilityai/stable-diffusion-xl-base-1.0 madebyollin/sdxl-vae-fp16-fix h94/IP-Adapter"
                   [mistral]="mistralai/Mistral-Small-3.1-24B-Instruct-2503"
@@ -54,12 +54,16 @@ for g in "$@"; do
     read -r -s -p "HF read-only token: " HF_TOKEN; echo; export HF_TOKEN
   fi
   t0=$SECONDS; before=$(have_mib ${REPOS[$g]})
+  # vae_1_0 is never used (the fp16-fix VAE replaces vae/), but offline diffusers (0.43, hub 2.8) builds the expected
+  # file list from the cached repo tree and refuses the snapshot without it; seen on the cluster for sdxl, fp16 by analogy.
   case "$g" in
     sdxl-fp16) dl stabilityai/stable-diffusion-xl-base-1.0 '["*.json", "*.txt", "*/model.fp16.safetensors",
-                                                             "unet/diffusion_pytorch_model.fp16.safetensors"]' null
+                                                             "unet/diffusion_pytorch_model.fp16.safetensors",
+                                                             "vae_1_0/diffusion_pytorch_model.fp16.safetensors"]' null
                dl madebyollin/sdxl-vae-fp16-fix '["*.json", "diffusion_pytorch_model.safetensors"]' null; ipa ;;
     sdxl)      dl stabilityai/stable-diffusion-xl-base-1.0 '["*.json", "*.txt", "*/model.safetensors",
-                                                             "unet/diffusion_pytorch_model.safetensors"]' null
+                                                             "unet/diffusion_pytorch_model.safetensors",
+                                                             "vae_1_0/diffusion_pytorch_model.safetensors"]' null
                dl madebyollin/sdxl-vae-fp16-fix '["*.json", "diffusion_pytorch_model.safetensors"]' null; ipa ;;
     mistral)   dl mistralai/Mistral-Small-3.1-24B-Instruct-2503 null '["consolidated.safetensors"]' ;;  # HF-format shards only
     flux)      dl black-forest-labs/FLUX.1-dev null '["flux1-dev.safetensors", "ae.safetensors", "*.jpg", "*.png"]'  # diffusers folders
