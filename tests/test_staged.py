@@ -141,7 +141,7 @@ def test_cli_end_to_end_with_fakes(tmp_path, monkeypatch):
     import run_staged
     import savier.llm
     monkeypatch.setattr(run_staged, "make_gen", lambda backend, device, sdxl_variant=None: FakeGen())
-    monkeypatch.setattr(savier.llm, "MistralVL", lambda model, device: FakeLLM())
+    monkeypatch.setattr(savier.llm, "MistralVL", lambda model, device, **kw: FakeLLM())
     out = tmp_path / "sdxl_s5000"
     common = ["--backend", "sdxl", "--seed", "5000", "--ids", "C001,C044", "--prompts", str(ROOT / "data/multi/prompts_complex.json"),
               "--wiki", str(ROOT / "data/wiki_curated/complex_dev15.json")]
@@ -166,7 +166,7 @@ def test_sdxl_variant_is_pinned_in_run_json(tmp_path, monkeypatch):
     import savier.llm
     calls = []
     monkeypatch.setattr(run_staged, "make_gen", lambda backend, device, sdxl_variant=None: calls.append(sdxl_variant) or FakeGen())
-    monkeypatch.setattr(savier.llm, "MistralVL", lambda model, device: FakeLLM())
+    monkeypatch.setattr(savier.llm, "MistralVL", lambda model, device, **kw: FakeLLM())
     common = ["--backend", "sdxl", "--ids", "C001", "--prompts", str(ROOT / "data/multi/prompts_complex.json"),
               "--wiki", str(ROOT / "data/wiki_curated/complex_dev15.json"), "--contracts", "none"]
     old, new = tmp_path / "paper", tmp_path / "fp16"

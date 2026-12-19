@@ -112,13 +112,13 @@ def cmd_llm(a) -> None:
     cfgs = [json.loads((o / "run.json").read_text(encoding="utf-8")) for o in outs]
     if len({c["llm"] for c in cfgs}) != 1:
         sys.exit("all run dirs of one llm job must use the same LLM")
-    llm = MistralVL(cfgs[0]["llm"], device=a.llm_device)      # "auto" = split over all visible GPUs
+    llm = MistralVL(cfgs[0]["llm"], device=a.llm_device, cast_pixels=a.llm_cast_pixels)   # "auto" = split over all GPUs
     print("llm device map:", sorted({str(v) for v in getattr(getattr(llm, "model", None), "hf_device_map", {}).values()}), flush=True)
     for o, c in zip(outs, cfgs):
         prompts = load_prompts(c["prompts"])
         wiki = json.loads(Path(c["wiki"]).read_text(encoding="utf-8"))
         staged.stage_llm(llm, prompts, c["ids"], wiki, o, contracts=load_contracts(c["contracts"], c["ids"]))
-        record(o, "llm", {"llm_device": a.llm_device, "llm_calls_total": llm.calls, "llm_seconds_total": round(getattr(llm, "seconds", 0))})
+        record(o, "llm", {"llm_device": a.llm_device, "llm_cast_pixels": a.llm_cast_pixels, "llm_calls_total": llm.calls, "llm_seconds_total": round(getattr(llm, "seconds", 0))})
     print("LLM_DONE")
 
 
@@ -163,6 +163,8 @@ def main(argv=None) -> None:
     g0.add_argument("--sdxl-variant", choices=["fp16"], default=None,
                     help="load SDXL's fp16 weight files instead of casting the fp32 ones (HPC disk); stored in run.json")
     l = sub.add_parser("llm"); l.add_argument("--out", action="append", required=True); l.add_argument("--llm-device", default="auto")
+    l.add_argument("--llm-cast-pixels", action="store_true",
+                   help="cast pixel_values to the model dtype (needed with transformers 4.x; off = paper code path)")
     g1 = sub.add_parser("gen1"); g1.add_argument("--out", action="append", required=True); g1.add_argument("--device", default="cuda:0")
     m = sub.add_parser("manifest"); m.add_argument("--out", action="append", required=True); m.add_argument("-o", required=True)
     a = ap.parse_args(argv)

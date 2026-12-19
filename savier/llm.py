@@ -70,11 +70,14 @@ class MistralVL:
     """Mistral-Small-3.1-24B: text or text+image -> JSON. Greedy decoding by default (temperature 0)."""
 
     def __init__(self, model: str = "mistralai/Mistral-Small-3.1-24B-Instruct-2503", device: str = "cuda:0",
-                 max_new_tokens: int = 900, temperature: float = 0.0, json_retries: int = 2):
+                 max_new_tokens: int = 900, temperature: float = 0.0, json_retries: int = 2, cast_pixels: bool = False):
         import torch
         from transformers import AutoModelForImageTextToText, AutoProcessor
         self.torch, self.device, self.model_id = torch, device, model
         self.max_new_tokens, self.temperature, self.json_retries = max_new_tokens, temperature, json_retries
+        # cast_pixels: cast pixel_values to the model dtype. Off by default (paper code path). transformers 4.57 does not
+        # cast them inside Pixtral, so float32 pixels meet bf16 weights and every image call fails.
+        self.cast_pixels = cast_pixels
         dt = torch.bfloat16 if torch.cuda.is_available() and torch.cuda.is_bf16_supported() else torch.float16
         self.model = AutoModelForImageTextToText.from_pretrained(model, dtype=dt, device_map=device)
         try:
@@ -95,6 +98,8 @@ class MistralVL:
     def chat(self, system: str, user: str, images: list[str] | None = None, max_new_tokens: int | None = None) -> str:
         inputs = self.processor.apply_chat_template(self._messages(system, user, images), add_generation_prompt=True,
                                                     tokenize=True, return_dict=True, return_tensors="pt").to(self.model.device)
+        if self.cast_pixels and "pixel_values" in inputs:
+            inputs["pixel_values"] = inputs["pixel_values"].to(self.model.dtype)
         gen = dict(max_new_tokens=max_new_tokens or self.max_new_tokens)
         gen.update(dict(do_sample=True, temperature=self.temperature, top_p=0.9) if self.temperature > 0
                    else dict(do_sample=False, temperature=None, top_p=None, top_k=None))
