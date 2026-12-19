@@ -4,6 +4,7 @@ source "$(dirname "${BASH_SOURCE[0]}")/env.sh"
 source "$VENV/bin/activate"
 cd "$REPO"
 export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1          # everything was downloaded on the login node
+export USE_HUB_KERNELS=0    # transformers 5.27 + kernels 0.19 fetch hub kernels at generate time; offline that fails
 echo "== $(date -u +%FT%TZ) UTC · job ${SLURM_JOB_ID:-local} on $(hostname) · commit $(git rev-parse --short HEAD)"
 if [ -n "$(git status --porcelain --untracked-files=no)" ] && [ "${ALLOW_DIRTY:-0}" != 1 ]; then
   echo "PREFLIGHT FAIL: uncommitted changes in $REPO (set ALLOW_DIRTY=1 only for debugging)"; exit 2
