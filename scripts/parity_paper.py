@@ -25,6 +25,15 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 IDS = [f"S{i:03d}" for i in range(1, 11)]          # the wiki file shipped in the repo covers S001-S010
 
+# Pass/fail thresholds, registered before the first compare: source _private/decisions.md item (10), 2026-12-20.
+# Do not edit after the first compare; a change is a new decision.
+G_GOOD, G_OK = 0.10, 0.30          # rA, rI: Tốt <= 0.10, Chấp nhận <= 0.30, else Không qua
+G_MIN_S = 10.0                     # prompts with s(p) < 10 leave the ratio statistics and are reported separately
+G_BAD_RATIO, G_BAD_COUNT = 0.60, 3  # Không qua if >= 3 prompts have d/s > 0.60
+L1_MAX_ACTIONS = 3                 # L1: P1 non-empty, actions <= 3, no _error, Observer >= 1 observation, on every prompt
+L2_MIN_NOOP_SAME = 7               # L2: noop equal to the paper on >= 7/10 prompts
+L3_MIN_JACCARD = 0.50              # L3: median identity-cue Jaccard >= 0.50 (prompts with both sets empty left out)
+
 
 def _units(paper: Path) -> dict:
     return {u["prompt_id"]: u for u in json.loads((paper / "savier.json").read_text(encoding="utf-8"))["units"]}
@@ -59,39 +68,159 @@ def _jacc(x: set, y: set) -> float | None:
     return None if not (x or y) else len(x & y) / len(x | y)
 
 
+def _n_obs(report) -> int:
+    """Same count as savier.agents.observer logs: items over all list fields."""
+    return sum(len(v) for v in (report or {}).values() if isinstance(v, list)) if isinstance(report, dict) else 0
+
+
+def _median(xs: list[float]) -> float | None:
+    xs = sorted(xs)
+    if not xs:
+        return None
+    m = len(xs) // 2
+    return xs[m] if len(xs) % 2 else (xs[m - 1] + xs[m]) / 2
+
+
+def _fmt(x, nd=2) -> str:
+    return "–" if x is None else f"{x:.{nd}f}"
+
+
+def llm_part(run: Path, units: dict) -> dict:
+    """Per-prompt LLM rows plus L1/L2/L3 of decision (10)."""
+    rows = []
+    for pid in json.loads((run / "run.json").read_text(encoding="utf-8"))["ids"]:
+        f = run / pid / "stage1.json"
+        if not f.exists():
+            rows.append({"pid": pid, "missing": True, "l1": False}); continue
+        s1, u = json.loads(f.read_text(encoding="utf-8")), units[pid]
+        n_obs, n_act = _n_obs(s1.get("report_I0")), len(s1.get("actions") or [])
+        has_err = "_error" in json.dumps(s1, ensure_ascii=False)
+        p1_ok = bool(str(s1.get("P1") or "").strip())
+        rows.append({"pid": pid, "missing": False, "p1_same": s1["P1"] == u["P1"], "act_same": s1["actions"] == u["actions"],
+                     "noop_paper": u["noop"], "noop_hpc": s1["noop"], "noop_same": u["noop"] == s1["noop"],
+                     "jacc": _jacc(_cues(s1["cards"]), _cues(u["cards"])), "p1_ok": p1_ok, "n_act": n_act,
+                     "has_err": has_err, "n_obs": n_obs,
+                     "l1": p1_ok and n_act <= L1_MAX_ACTIONS and not has_err and n_obs >= 1})
+    done = [r for r in rows if not r["missing"]]
+    jaccs = [r["jacc"] for r in done if r["jacc"] is not None]
+    med_j = _median(jaccs)
+    return {"rows": rows, "n": len(rows), "l1_count": sum(r["l1"] for r in rows), "l1": all(r["l1"] for r in rows) and bool(rows),
+            "noop_same": sum(r["noop_same"] for r in done), "l2": sum(r["noop_same"] for r in done) >= L2_MIN_NOOP_SAME,
+            "jacc_n": len(jaccs), "jacc_median": med_j, "l3": med_j is not None and med_j >= L3_MIN_JACCARD,
+            "p1_same": sum(r["p1_same"] for r in done), "act_same": sum(r["act_same"] for r in done)}
+
+
+def _mad(x: Path, y: Path):
+    """Mean absolute pixel difference (0-255) and share of pixels off by > 8; None if the sizes differ."""
+    import numpy as np
+    from PIL import Image
+    a = np.asarray(Image.open(x).convert("RGB"), dtype=np.int16)
+    b = np.asarray(Image.open(y).convert("RGB"), dtype=np.int16)
+    if a.shape != b.shape:
+        return None, None
+    d = np.abs(a - b)
+    return float(d.mean()), float(100 * (d.max(axis=2) > 8).mean())
+
+
+def _level(r: float | None, n_bad: int, size_diff: bool) -> str:
+    if size_diff or n_bad >= G_BAD_COUNT or r is None or r > G_OK:
+        return "Không qua"
+    return "Tốt" if r <= G_GOOD else "Chấp nhận"
+
+
+def gen_part(run: Path, paper: Path) -> dict:
+    """Per-prompt generator rows plus rA/rI of decision (10)."""
+    rows, size_diff = [], False
+    for pid in json.loads((run / "run.json").read_text(encoding="utf-8"))["ids"]:
+        fa, fi = run / pid / "A.png", run / pid / "I0.png"
+        if not (fa.exists() and fi.exists()):
+            rows.append({"pid": pid, "missing": True}); continue
+        d_i, off8 = _mad(fi, paper / pid / "I0.png")
+        d_a, _ = _mad(fa, paper / pid / "A.png")
+        s_p, _ = _mad(paper / pid / "A.png", paper / pid / "I0.png")
+        sd = d_i is None or d_a is None or s_p is None
+        size_diff |= sd
+        keep = not sd and s_p >= G_MIN_S
+        rows.append({"pid": pid, "missing": False, "dI": d_i, "off8": off8, "dA": d_a, "s": s_p, "size_diff": sd, "kept": keep,
+                     "rA": d_a / s_p if keep else None, "rI": d_i / s_p if keep else None})
+    kept = [r for r in rows if not r["missing"] and r["kept"]]
+    rA, rI = _median([r["rA"] for r in kept]), _median([r["rI"] for r in kept])
+    badA = sum(r["rA"] > G_BAD_RATIO for r in kept); badI = sum(r["rI"] > G_BAD_RATIO for r in kept)
+    missing = any(r["missing"] for r in rows)
+    lvA, lvI = _level(rA, badA, size_diff or missing), _level(rI, badI, size_diff or missing)
+    return {"rows": rows, "rA": rA, "rI": rI, "badA": badA, "badI": badI, "size_diff": size_diff, "missing": missing,
+            "n_kept": len(kept), "low_s": [r["pid"] for r in rows if not r["missing"] and not r["size_diff"] and not r["kept"]],
+            "levelA": lvA, "levelI": lvI, "pass": lvA != "Không qua" and lvI != "Không qua"}
+
+
+def verdict(g: dict | None, l: dict | None) -> list[str]:
+    """Mechanical reading of the action rules in decision (10)."""
+    out = []
+    if l is not None and not l["l1"]:
+        out.append("L1 không đạt → sửa rồi chạy lại llm, không đọc tiếp L2/L3.")
+    if g is not None and not g["pass"]:
+        what = ("cả rA lẫn rI không qua → nghi diffusers/scheduler/seed/GPU" if g["levelA"] == g["levelI"] == "Không qua"
+                else "chỉ rI không qua → nghi đường compel/prompt dài" if g["levelI"] == "Không qua"
+                else "chỉ rA không qua")
+        out.append(f"G không qua ({what}) → KHÔNG chạy pilot cho tới khi tìm ra nguyên nhân.")
+    if g is not None and g["pass"] and l is not None and l["l1"]:
+        worse = "Chấp nhận" if "Chấp nhận" in (g["levelA"], g["levelI"]) else "Tốt"
+        if l["l2"] and l["l3"]:
+            out.append(f"G đạt và L1–L3 đạt → qua, sang pilot; khớp mức {worse}.")
+        else:
+            failed = " và ".join(k for k, ok in (("L2", l["l2"]), ("L3", l["l3"])) if not ok)
+            out.append(f"G đạt (mức {worse}), L1 đạt, {failed} không qua → pilot vẫn được; protocol pilot phải ghi hành vi "
+                       "agent ở môi trường này khác paper, báo như giới hạn. Người dùng quyết.")
+    if g is None or l is None:
+        out.append("Thiếu một phần (LLM hoặc generator) → chưa có kết luận đầy đủ theo (10).")
+    return out
+
+
 def compare(a) -> None:
     paper = Path(a.paper); units = _units(paper)
     md = ["# Kiểm tra khớp với lần chạy paper (SDXL, seed 5000)\n",
-          "Kết quả paper sinh bởi phiên bản code trước; khác biệt không tự nó là lỗi. Tương đương code: `tests/test_staged.py`.\n"]
+          "Kết quả paper sinh bởi phiên bản code trước; khác biệt không tự nó là lỗi. Tương đương code: `tests/test_staged.py`.\n",
+          "Ngưỡng: decisions (10), đăng ký 2026-12-20 trước lần compare đầu.\n"]
+    l = g = None
     if a.llm_run:
-        run = Path(a.llm_run)
-        md += ["\n## Phần LLM (I0 của paper → Mistral 2 GPU)\n\n| prompt | P1 trùng | actions trùng | noop paper → HPC | Jaccard identity cue |\n|---|---|---|---|---:|\n"]
-        same_p1 = same_act = n = 0
-        for pid in json.loads((run / "run.json").read_text(encoding="utf-8"))["ids"]:
-            f = run / pid / "stage1.json"
-            if not f.exists():
-                md.append(f"| {pid} | – | – | – | chưa chạy |\n"); continue
-            s1, u = json.loads(f.read_text(encoding="utf-8")), units[pid]
-            p1, act = s1["P1"] == u["P1"], s1["actions"] == u["actions"]
-            j = _jacc(_cues(s1["cards"]), _cues(u["cards"]))
-            n += 1; same_p1 += p1; same_act += act
-            md.append(f"| {pid} | {'có' if p1 else 'không'} | {'có' if act else 'không'} | {u['noop']} → {s1['noop']} | "
-                      f"{'–' if j is None else f'{j:.2f}'} |\n")
-        md.append(f"\nP1 trùng {same_p1}/{n} · actions trùng {same_act}/{n}\n")
+        l = llm_part(Path(a.llm_run), units)
+        md += ["\n## Bảng 1 · Phần LLM (I0 của paper → Mistral 2 GPU)\n\n"
+               "| prompt | P1 trùng | actions trùng | noop paper → HPC | Jaccard identity cue | P1 không rỗng | số actions | `_error` | "
+               "quan sát Observer | L1 |\n|---|---|---|---|---:|---|---:|---|---:|---|\n"]
+        for r in l["rows"]:
+            if r["missing"]:
+                md.append(f"| {r['pid']} | – | – | – | chưa chạy | – | – | – | – | không |\n"); continue
+            md.append(f"| {r['pid']} | {'có' if r['p1_same'] else 'không'} | {'có' if r['act_same'] else 'không'} | "
+                      f"{r['noop_paper']} → {r['noop_hpc']} | {_fmt(r['jacc'])} | {'có' if r['p1_ok'] else 'không'} | {r['n_act']} | "
+                      f"{'có' if r['has_err'] else 'không'} | {r['n_obs']} | {'đạt' if r['l1'] else 'không'} |\n")
+        md.append(f"\nP1 trùng {l['p1_same']}/{l['n']} · actions trùng {l['act_same']}/{l['n']} (chỉ báo cáo)\n")
     if a.gen_run:
-        import numpy as np
-        from PIL import Image
-        run = Path(a.gen_run)
-        md += ["\n## Phần generator (I0 sinh lại trên HPC so với I0 của paper)\n\n| prompt | sai khác pixel trung bình (0–255) | pixel lệch > 8 |\n|---|---:|---:|\n"]
-        for pid in json.loads((run / "run.json").read_text(encoding="utf-8"))["ids"]:
-            f = run / pid / "I0.png"
-            if not f.exists():
-                md.append(f"| {pid} | chưa chạy | |\n"); continue
-            x = np.asarray(Image.open(f).convert("RGB"), dtype=np.int16)
-            y = np.asarray(Image.open(paper / pid / "I0.png").convert("RGB"), dtype=np.int16)
-            dlt = np.abs(x - y) if x.shape == y.shape else None
-            md.append(f"| {pid} | {'kích thước khác' if dlt is None else f'{dlt.mean():.2f}'} | "
-                      f"{'' if dlt is None else f'{100 * (dlt.max(axis=2) > 8).mean():.1f}%'} |\n")
+        g = gen_part(Path(a.gen_run), paper)
+        md += ["\n## Bảng 2 · Phần generator (ảnh sinh lại trên HPC so với ảnh paper)\n\n"
+               "| prompt | sai khác pixel trung bình (0–255) | pixel lệch > 8 | dA (A_HPC vs A_paper) | s (A vs I0 paper) | dA/s | dI/s | "
+               "trong thống kê |\n|---|---:|---:|---:|---:|---:|---:|---|\n"]
+        for r in g["rows"]:
+            if r["missing"]:
+                md.append(f"| {r['pid']} | chưa chạy | | | | | | không |\n"); continue
+            if r["size_diff"]:
+                md.append(f"| {r['pid']} | kích thước khác | | | | | | không |\n"); continue
+            md.append(f"| {r['pid']} | {r['dI']:.2f} | {r['off8']:.1f}% | {r['dA']:.2f} | {r['s']:.2f} | {_fmt(r['rA'])} | "
+                      f"{_fmt(r['rI'])} | {'có' if r['kept'] else f's < {G_MIN_S:g}'} |\n")
+        if g["low_s"]:
+            md.append(f"\nBỏ khỏi thống kê tỉ số vì s < {G_MIN_S:g}: {', '.join(g['low_s'])}\n")
+    md += ["\n## Bảng 3 · Tổng hợp theo ngưỡng decisions (10)\n\n| tiêu chí | giá trị | ngưỡng | kết quả |\n|---|---|---|---|\n"]
+    if g is not None:
+        md.append(f"| rA = median dA/s | {_fmt(g['rA'], 3)} (n = {g['n_kept']}) | Tốt ≤ {G_GOOD}, Chấp nhận ≤ {G_OK} | {g['levelA']} |\n")
+        md.append(f"| rI = median dI/s | {_fmt(g['rI'], 3)} (n = {g['n_kept']}) | Tốt ≤ {G_GOOD}, Chấp nhận ≤ {G_OK} | {g['levelI']} |\n")
+        md.append(f"| số prompt dA/s > {G_BAD_RATIO} | {g['badA']} | < {G_BAD_COUNT} | {'đạt' if g['badA'] < G_BAD_COUNT else 'không qua'} |\n")
+        md.append(f"| số prompt dI/s > {G_BAD_RATIO} | {g['badI']} | < {G_BAD_COUNT} | {'đạt' if g['badI'] < G_BAD_COUNT else 'không qua'} |\n")
+        md.append(f"| ảnh khác kích thước | {'có' if g['size_diff'] else 'không'} | không | {'không qua' if g['size_diff'] else 'đạt'} |\n")
+    if l is not None:
+        md.append(f"| L1 cấu trúc | {l['l1_count']}/{l['n']} | {l['n']}/{l['n']} | {'đạt' if l['l1'] else 'không đạt'} |\n")
+        md.append(f"| L2 noop trùng | {l['noop_same']}/{l['n']} | ≥ {L2_MIN_NOOP_SAME}/10 | {'đạt' if l['l2'] else 'không qua'} |\n")
+        md.append(f"| L3 median Jaccard identity cue | {_fmt(l['jacc_median'])} (n = {l['jacc_n']}) | ≥ {L3_MIN_JACCARD} | "
+                  f"{'đạt' if l['l3'] else 'không qua'} |\n")
+    md += ["\n## Kết luận cơ học\n\n"] + [f"- {v}\n" for v in verdict(g, l)]
     text = "".join(md)
     if a.o:
         Path(a.o).write_text(text, encoding="utf-8")
