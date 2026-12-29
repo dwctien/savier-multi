@@ -6,7 +6,8 @@ command -v uv >/dev/null || { echo "install uv first: curl -LsSf https://astral.
 export UV_HTTP_TIMEOUT=300 UV_CONCURRENT_DOWNLOADS=4
 [ -d "$VENV" ] || uv venv --python 3.12 "$VENV"
 source "$VENV/bin/activate"
-uv pip install "torch==2.6.0" --index-url https://download.pytorch.org/whl/cu124
+# torchvision: not in requirements.txt, but transformers 5.17 needs it for the Mistral processor (PixtralProcessor)
+uv pip install "torch==2.6.0" "torchvision==0.21.0" --index-url https://download.pytorch.org/whl/cu124
 # Pinned set of SAVIER a29636d (same versions as requirements.txt): the environment of the released images. compel's own
 # padding helper fails for SDXL in these versions, but savier/generators.py pads the embeddings itself (_pad_same).
 # The cu124 torch installed above already satisfies requirements.txt and is kept.
@@ -14,11 +15,11 @@ PINS=("transformers==5.17.0" "diffusers==0.40.0" "compel==2.6.0")
 uv pip install -r "$REPO/requirements.txt" "${PINS[@]}" sentencepiece protobuf safetensors pytest
 python - <<'PY'
 from importlib.metadata import version
-import torch, transformers, diffusers, compel, huggingface_hub
+import torch, torchvision, transformers, diffusers, compel, huggingface_hub
 print("torch", torch.__version__, "cuda", torch.version.cuda, "| transformers", transformers.__version__, "| diffusers",
       diffusers.__version__, "| compel", version("compel"), "| huggingface-hub", huggingface_hub.__version__)
-want = {"torch": "2.6.0+cu124", "transformers": "5.17.0", "diffusers": "0.40.0", "compel": "2.6.0"}
-got = {"torch": torch.__version__, "transformers": transformers.__version__, "diffusers": diffusers.__version__,
+want = {"torch": "2.6.0+cu124", "torchvision": "0.21.0+cu124", "transformers": "5.17.0", "diffusers": "0.40.0", "compel": "2.6.0"}
+got = {"torch": torch.__version__, "torchvision": torchvision.__version__, "transformers": transformers.__version__, "diffusers": diffusers.__version__,
        "compel": version("compel")}
 assert got == want, f"version mismatch: {got} != {want}"
 PY
