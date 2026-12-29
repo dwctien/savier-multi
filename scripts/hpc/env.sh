@@ -2,7 +2,7 @@
 # Override SAVIER_ROOT before sourcing if your storage area differs.
 export SAVIER_ROOT="${SAVIER_ROOT:-/media02/$USER/savier-multi}"
 export REPO="$SAVIER_ROOT/repo"                 # git clone of this repository
-export VENV="$SAVIER_ROOT/venv-cu126"            # torch 2.11.0+cu126: needs driver >= 525 (measured OK on a 555 node)
+export VENV="$SAVIER_ROOT/venv-cu124"            # torch 2.6.0+cu124: needs driver >= 525 (CUDA 12.x minor-version compatibility)
 export DRIVER_MIN=525
 # Model cache of this project. Not taken from a generic HF_HOME: the cluster login profile sets one for every user.
 # Point SAVIER_HF_HOME at another copy only if you decided to share it (read-only use).

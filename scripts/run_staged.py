@@ -27,6 +27,7 @@ import socket
 import subprocess
 import sys
 import time
+from importlib.metadata import PackageNotFoundError, version
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -52,6 +53,10 @@ def env_info() -> dict:
         info.update(diffusers=diffusers.__version__, transformers=transformers.__version__)
     except Exception as exc:  # noqa: BLE001
         info["torch_error"] = repr(exc)
+    try:
+        info["compel"] = version("compel")                   # metadata only, no import
+    except PackageNotFoundError:
+        info["compel"] = None
     return info
 
 
@@ -102,7 +107,7 @@ def cmd_gen0(a) -> None:
     prompts = load_prompts(a.prompts)
     gen = make_gen(a.backend, a.device, a.sdxl_variant)
     staged.stage_gen0(gen, prompts, ids, a.culture_trip, out, seed=a.seed, refs_dir=a.refs_dir, refs_only_arm=a.refs_only_arm)
-    record(out, "gen0")
+    record(out, "gen0", {"guidance": getattr(gen, "guidance", None)})      # the value the generator really used
     print("GEN0_DONE")
 
 
@@ -127,7 +132,7 @@ def cmd_gen1(a) -> None:
     c = json.loads((out / "run.json").read_text(encoding="utf-8"))
     gen = make_gen(c["backend"], a.device, c.get("sdxl_variant"))   # gen1 always uses the weights gen0 used
     staged.stage_gen1(gen, c["ids"], out, refs_dir=c["refs_dir"], text_only_arm=c["text_only_arm"])
-    record(out, "gen1")
+    record(out, "gen1", {"guidance": getattr(gen, "guidance", None)})
     print("GEN1_DONE")
 
 
@@ -164,7 +169,7 @@ def main(argv=None) -> None:
                     help="load SDXL's fp16 weight files instead of casting the fp32 ones (HPC disk); stored in run.json")
     l = sub.add_parser("llm"); l.add_argument("--out", action="append", required=True); l.add_argument("--llm-device", default="auto")
     l.add_argument("--llm-cast-pixels", action="store_true",
-                   help="cast pixel_values to the model dtype (needed with transformers 4.x; off = paper code path)")
+                   help="cast pixel_values to the model dtype (needed with transformers 4.x, harmless otherwise; off = paper code path)")
     g1 = sub.add_parser("gen1"); g1.add_argument("--out", action="append", required=True); g1.add_argument("--device", default="cuda:0")
     m = sub.add_parser("manifest"); m.add_argument("--out", action="append", required=True); m.add_argument("-o", required=True)
     a = ap.parse_args(argv)

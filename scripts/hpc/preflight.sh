@@ -10,7 +10,7 @@ if [ -n "$(git status --porcelain --untracked-files=no)" ] && [ "${ALLOW_DIRTY:-
   echo "PREFLIGHT FAIL: uncommitted changes in $REPO (set ALLOW_DIRTY=1 only for debugging)"; exit 2
 fi
 drv=$(nvidia-smi --query-gpu=driver_version --format=csv,noheader | head -1 | cut -d. -f1)
-[ "$drv" -ge "$DRIVER_MIN" ] || { echo "PREFLIGHT FAIL: driver $drv < $DRIVER_MIN for cu126"; exit 2; }
+[ "$drv" -ge "$DRIVER_MIN" ] || { echo "PREFLIGHT FAIL: driver $drv < $DRIVER_MIN for cu124"; exit 2; }
 nvidia-smi --query-gpu=index,name,memory.total,driver_version --format=csv,noheader
 # Every allocated GPU must be an A100 with ~40 GB or more (the V100 32 GB node is excluded in the sbatch files;
 # this catches a wrong allocation). SAVIER_ALLOW_ANY_GPU=1 skips the check (e.g. a rented machine).

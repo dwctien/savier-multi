@@ -59,7 +59,7 @@ gen_stage() {    # $1 = gen0|gen1: two lanes, each a chain over the seeds, the f
 for st in "${stages[@]}"; do
   case "$st" in
     gen0|gen1) gen_stage "$st" ;;
-    llm)  prev=("$(submit $(dep "${prev[@]}") "${DEP_OPTS[@]}" --time="$T_LLM" scripts/hpc/llm.sbatch "${OUTS[@]}")") ;;
+    llm)  prev=("$(submit $(dep "${prev[@]}") "${DEP_OPTS[@]}" --time="$T_LLM" scripts/hpc/llm.sbatch "${OUTS[@]}" --llm-cast-pixels)") ;;
     eval) prev=("$(submit $(dep "${prev[@]}") "${DEP_OPTS[@]}" --time="$T_EVAL" \
                  --export=ALL,IMAGES=runs/p1/images.json,MANIFEST_FROM="${OUTS[*]}" \
                  scripts/hpc/eval.sbatch --images runs/p1/images.json --pair I0:I1 --pair I0:refs_only -o runs/p1/metrics_multi)") ;;

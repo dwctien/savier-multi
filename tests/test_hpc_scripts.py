@@ -66,6 +66,7 @@ def test_pilot_dry_run_never_more_than_two_jobs():
     assert jobs[llm] == set(range(1001, 1007))             # llm waits for every gen0
     assert jobs[1014] == set(range(1008, 1014))            # eval waits for every gen1
     assert "--sdxl-variant" not in r.stderr and "--nodelist=gpu01" in r.stderr
+    assert [m for m in r.stderr.splitlines() if "llm.sbatch" in m][0].endswith(" --llm-cast-pixels")
     assert "protocol is not locked" in r.stderr            # the draft protocol must not pass the lock check
 
 
@@ -83,7 +84,8 @@ def test_parity_dry_run_two_jobs_fp32():
     assert r.returncode == 0, r.stdout + r.stderr
     jobs = _jobs(r.stderr)
     assert len(jobs) == 2 and "--sdxl-variant" not in r.stderr
-    assert "llm.sbatch --out runs/parity/llm_on_paper_I0" in r.stderr
+    assert "--out runs/parity/v2/gen_sdxl_s5000 " in r.stderr            # the first parity run in runs/parity/ is kept
+    assert "llm.sbatch --out runs/parity/v2/llm_on_paper_I0 --llm-cast-pixels" in r.stderr
 
 
 def test_warm_reads_blobs_once_and_guards_speed(tmp_path):

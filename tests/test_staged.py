@@ -140,7 +140,8 @@ def test_cli_end_to_end_with_fakes(tmp_path, monkeypatch):
     sys.path.insert(0, str(ROOT / "scripts"))
     import run_staged
     import savier.llm
-    monkeypatch.setattr(run_staged, "make_gen", lambda backend, device, sdxl_variant=None: FakeGen())
+    gen = FakeGen(); gen.guidance = 6.5
+    monkeypatch.setattr(run_staged, "make_gen", lambda backend, device, sdxl_variant=None: gen)
     monkeypatch.setattr(savier.llm, "MistralVL", lambda model, device, **kw: FakeLLM())
     out = tmp_path / "sdxl_s5000"
     common = ["--backend", "sdxl", "--seed", "5000", "--ids", "C001,C044", "--prompts", str(ROOT / "data/multi/prompts_complex.json"),
@@ -155,6 +156,8 @@ def test_cli_end_to_end_with_fakes(tmp_path, monkeypatch):
     run_staged.main(["manifest", "--out", str(out), "-o", str(tmp_path / "images.json")])
     cfg = json.loads((out / "run.json").read_text(encoding="utf-8"))
     assert [s["stage"] for s in cfg["stages"]] == ["gen0", "llm", "gen1"] and cfg["contracts"] == "none"
+    assert all("compel" in s for s in cfg["stages"])
+    assert [s.get("guidance") for s in cfg["stages"]] == [6.5, None, 6.5]   # read from the generator, not from a constant
     items = json.loads((tmp_path / "images.json").read_text(encoding="utf-8"))
     assert {(i["pid"], i["arm"]) for i in items} >= {("C001", "A"), ("C001", "I0"), ("C001", "I1"), ("C044", "I0")}
     assert all(Path(i["image"]).exists() for i in items)
@@ -185,7 +188,7 @@ def test_sdxl_variant_is_pinned_in_run_json(tmp_path, monkeypatch):
 
 
 def test_sdxlgen_paper_path_passes_no_variant(monkeypatch):
-    """Without variant the from_pretrained call is exactly the paper's; with it, only variant= is added."""
+    """Default: fp32 files cast to fp16, no variant kwarg (the one difference from SAVIER a29636d); with it, only variant= is added."""
     import types
     seen = []
 
@@ -199,7 +202,7 @@ def test_sdxlgen_paper_path_passes_no_variant(monkeypatch):
 
     fake_diffusers = types.SimpleNamespace(AutoencoderKL=types.SimpleNamespace(from_pretrained=lambda *a, **k: "vae"),
                                            DPMSolverMultistepScheduler=types.SimpleNamespace(from_config=lambda *a, **k: "sched"),
-                                           StableDiffusionXLPipeline=Pipe)
+                                           AutoPipelineForText2Image=Pipe)
     monkeypatch.setitem(sys.modules, "diffusers", fake_diffusers)
     monkeypatch.setitem(sys.modules, "torch", types.SimpleNamespace(float16="fp16dtype"))
     from savier.generators import SDXLGen
