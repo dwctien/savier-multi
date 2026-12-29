@@ -1,6 +1,6 @@
 """Generators G. Not agents: they make no decisions.
 
-    SDXLGen  Stable Diffusion XL 1.0 base · fp16 weights · fp16 VAE fix · DPM++ 2M Karras · guidance 6.5
+    SDXLGen  Stable Diffusion XL 1.0 base · fp32 weights cast to fp16 · fp16 VAE fix · DPM++ 2M Karras · guidance 6.5
              · plain prompt up to 75 CLIP tokens, compel beyond
              · optional IP-Adapter Plus (ViT-H) with up to two reference photographs
     FluxGen  FLUX.1-dev bf16 · model CPU offload · optional XLabs IP-Adapter (one reference photograph)
@@ -15,9 +15,9 @@ from pathlib import Path
 
 
 class SDXLGen:
-    """Settings of the released images (results/sdxl): 30 steps, guidance 6.5, DPM++ 2M Karras, fp16 weight files,
-    fp16-fix VAE (no slicing, no tiling). Prompts of at most 75 CLIP tokens go to the pipeline as plain text
-    (all-zero unconditional embedding); longer prompts are embedded with compel and the empty-prompt embedding is
+    """Settings of the released images (results/sdxl): 30 steps, guidance 6.5, DPM++ 2M Karras, fp16-fix VAE
+    (no slicing, no tiling). By default the fp32 weight files are loaded and cast to fp16 (see variant below).
+    Prompts of at most 75 CLIP tokens go to the pipeline as plain text (all-zero unconditional embedding); longer prompts are embedded with compel and the empty-prompt embedding is
     padded to the same length."""
     REPO, VAE = "stabilityai/stable-diffusion-xl-base-1.0", "madebyollin/sdxl-vae-fp16-fix"
 

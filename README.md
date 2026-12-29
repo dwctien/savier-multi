@@ -48,7 +48,8 @@ P1 + reference photos ──► G (same seed) ──► I1                (arm C
 
 All three agents run on **Mistral-Small-3.1-24B-Instruct** with different system prompts (`savier/llm.py`,
 `savier/agents.py`). Generators (`savier/generators.py`): SDXL 1.0 base (DPM++ 2M Karras, 30 steps,
-CFG 5, compel for prompts > 77 CLIP tokens, IP-Adapter Plus ViT-H with two photos, scale 0.5) and
+guidance 6.5, fp32 weights cast to fp16, fp16-fix VAE; prompts of at most 75 CLIP tokens are passed as plain text,
+longer ones are embedded with compel; IP-Adapter Plus ViT-H with two photos, scale 0.5) and
 FLUX.1-dev (28 steps, guidance 3.5, T5 `max_sequence_length=512`, XLabs IP-Adapter with one photo, scale
 0.6). **No negative prompt is used in any arm.** Same seed for A, I0 and I1.
 

@@ -16,7 +16,7 @@ for st in "${stages[@]}"; do
   case "$st" in
     gen0) for o in "${runs[@]}"; do b=$(basename "$o" | cut -d_ -f1); s=${o##*_s}
             python -u scripts/run_staged.py gen0 --out "$o" --backend "$b" --seed "$s" "${COMMON[@]}"; done ;;
-    llm)  python -u scripts/run_staged.py llm --llm-device auto "${outs[@]}" ;;       # one Mistral load for all six runs
+    llm)  python -u scripts/run_staged.py llm --llm-device auto --llm-cast-pixels "${outs[@]}" ;;       # one Mistral load for all six runs
     gen1) for o in "${runs[@]}"; do python -u scripts/run_staged.py gen1 --out "$o"; done ;;
     eval) python -u scripts/run_staged.py manifest "${outs[@]}" -o runs/p1/images.json
           python -u scripts/eval_multi.py score --judge qwen --images runs/p1/images.json --pair I0:I1 --pair I0:refs_only \
