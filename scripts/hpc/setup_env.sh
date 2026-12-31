@@ -1,8 +1,12 @@
 #!/bin/bash
-# Login node, once: build the venv with uv (no conda on the cluster). ~10-15 min, ~6 GB.
+# Login node, once: build the venv with uv (no conda on the cluster). ~10-15 min, ~6 GB (peak ~12 GB).
+# Rented machine: run scripts/vast/setup.sh, which calls this file with DISK_CHECK=df (free space is checked first).
 set -euo pipefail
 source "$(dirname "$0")/env.sh"
 command -v uv >/dev/null || { echo "install uv first: curl -LsSf https://astral.sh/uv/install.sh | sh"; exit 1; }
+if [ "${DISK_CHECK:-quota}" = df ] && [ ! -d "$VENV" ] && [ "$(free_gib)" -lt 15 ]; then
+  echo "NOT ENOUGH DISK for the venv: $(free_gib) GiB free under $SAVIER_ROOT, need 15"; exit 2
+fi
 export UV_HTTP_TIMEOUT=300 UV_CONCURRENT_DOWNLOADS=4
 [ -d "$VENV" ] || uv venv --python 3.12 "$VENV"
 source "$VENV/bin/activate"

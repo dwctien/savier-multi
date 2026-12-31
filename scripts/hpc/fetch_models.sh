@@ -11,13 +11,17 @@
 # Before each group: the account usage (du -sBG over $QUOTA_DIR, hidden folders included; the quota counts every
 # project of the account) plus what the group still needs must stay <= QUOTA_SOFT_GIB - QUOTA_MARGIN_GIB
 # (160 - 10: room for the venv peak and logs), otherwise it stops. FORCE=1 skips this check: only when you decided so.
+# On a rented machine (scripts/vast/fetch.sh sets DISK_CHECK=df) there is no quota: what the group still needs plus
+# DISK_MARGIN_GIB (25: images, logs, the 20 GB that preflight.sh wants free) must fit in the free space of the disk.
 # The HF token is asked only for gated groups, read without echo, never written to disk; revoke it when done.
 set -euo pipefail
 source "$(dirname "$0")/env.sh"
 source "$VENV/bin/activate"
-[ $# -ge 1 ] || { sed -n '2,14p' "$0"; exit 1; }
+[ $# -ge 1 ] || { sed -n '2,16p' "$0"; exit 1; }
 [ -z "${SAVIER_HF_HOME:-}" ] || { echo "SAVIER_HF_HOME is set (shared copy, read-only): not downloading into it"; exit 1; }
-QUOTA_DIR="${QUOTA_DIR:-/media02/$USER}"; QUOTA_SOFT_GIB="${QUOTA_SOFT_GIB:-160}"; QUOTA_MARGIN_GIB="${QUOTA_MARGIN_GIB:-10}"
+DISK_CHECK="${DISK_CHECK:-quota}"; DISK_MARGIN_GIB="${DISK_MARGIN_GIB:-25}"
+QUOTA_DIR="${QUOTA_DIR:-/media02/${USER:-}}"; QUOTA_SOFT_GIB="${QUOTA_SOFT_GIB:-160}"; QUOTA_MARGIN_GIB="${QUOTA_MARGIN_GIB:-10}"
+[[ "$DISK_CHECK" == quota || "$DISK_CHECK" == df ]] || { echo "DISK_CHECK must be quota or df"; exit 1; }
 declare -A SIZE=([sdxl-fp16]=10.0 [sdxl]=16.4 [mistral]=44.8 [flux]=33.9 [qwen]=15.5)
 declare -A REPOS=([sdxl-fp16]="stabilityai/stable-diffusion-xl-base-1.0 madebyollin/sdxl-vae-fp16-fix h94/IP-Adapter"
                   [sdxl]="stabilityai/stable-diffusion-xl-base-1.0 madebyollin/sdxl-vae-fp16-fix h94/IP-Adapter"
@@ -44,11 +48,19 @@ have_mib() {   # MiB already in the cache for the given repos (a resumed downloa
 }
 for g in "$@"; do
   need=$(python -c "import math; print(max(0, math.ceil(${SIZE[$g]} - $(have_mib ${REPOS[$g]}) / 1024)))")
-  used=$(du -sBG "$QUOTA_DIR" 2>/dev/null | cut -f1 | tr -dc 0-9)
-  limit=$((QUOTA_SOFT_GIB - QUOTA_MARGIN_GIB))
-  echo "== $g: needs ~${need} GiB more; account uses ${used} GiB of $QUOTA_DIR; limit ${limit} GiB (soft quota ${QUOTA_SOFT_GIB} - ${QUOTA_MARGIN_GIB})"
-  if [ $((used + need)) -gt "$limit" ] && [ "${FORCE:-0}" != 1 ]; then
-    echo "NOT ENOUGH QUOTA for $g (${used} + ${need} > ${limit} GiB), stopping before download"; exit 2
+  if [ "$DISK_CHECK" = df ]; then
+    free=$(free_gib)
+    echo "== $g: needs ~${need} GiB more; ${free} GiB free under $SAVIER_ROOT; margin ${DISK_MARGIN_GIB} GiB"
+    if [ $((need + DISK_MARGIN_GIB)) -gt "$free" ] && [ "${FORCE:-0}" != 1 ]; then
+      echo "NOT ENOUGH DISK for $g (${need} + ${DISK_MARGIN_GIB} > ${free} GiB), stopping before download"; exit 2
+    fi
+  else
+    used=$(du -sBG "$QUOTA_DIR" 2>/dev/null | cut -f1 | tr -dc 0-9)
+    limit=$((QUOTA_SOFT_GIB - QUOTA_MARGIN_GIB))
+    echo "== $g: needs ~${need} GiB more; account uses ${used} GiB of $QUOTA_DIR; limit ${limit} GiB (soft quota ${QUOTA_SOFT_GIB} - ${QUOTA_MARGIN_GIB})"
+    if [ $((used + need)) -gt "$limit" ] && [ "${FORCE:-0}" != 1 ]; then
+      echo "NOT ENOUGH QUOTA for $g (${used} + ${need} > ${limit} GiB), stopping before download"; exit 2
+    fi
   fi
   if [[ "$g" == mistral || "$g" == flux ]] && [ -z "${HF_TOKEN:-}" ]; then
     read -r -s -p "HF read-only token: " HF_TOKEN; echo; export HF_TOKEN
@@ -75,5 +87,7 @@ for g in "$@"; do
   echo "== $g done: ${got} MiB in ${dt} s ($( [ "$dt" -gt 0 ] && echo $((got / dt)) || echo -) MiB/s)"
 done
 unset HF_TOKEN
-du -sh "$HF_HUB_CACHE"; echo "account: $(du -sBG "$QUOTA_DIR" | cut -f1) of soft ${QUOTA_SOFT_GIB} GiB"
+du -sh "$HF_HUB_CACHE"
+if [ "$DISK_CHECK" = df ]; then echo "disk: $(free_gib) GiB free under $SAVIER_ROOT"
+else echo "account: $(du -sBG "$QUOTA_DIR" | cut -f1) of soft ${QUOTA_SOFT_GIB} GiB"; fi
 echo "FETCH_DONE $*"

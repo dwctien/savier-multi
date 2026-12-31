@@ -16,6 +16,7 @@ export TMPDIR="$SAVIER_ROOT/tmp"
 export LOGS="$SAVIER_ROOT/slurm_logs"            # must exist before sbatch (Slurm does not create it)
 export UV_LINK_MODE=copy
 export PYTHONUTF8=1
+free_gib() { df -BG --output=avail "$SAVIER_ROOT" | tail -1 | tr -dc 0-9; }   # free GiB of the disk that holds SAVIER_ROOT
 hub_dir() { echo "$HF_HUB_CACHE/models--${1//\//--}"; }   # HF repo id -> its cache folder
 [ -n "${SAVIER_HF_HOME:-}" ] || mkdir -p "$HF_HUB_CACHE"   # never write into a shared copy
 mkdir -p "$UV_CACHE_DIR" "$PIP_CACHE_DIR" "$XDG_CACHE_HOME" "$TORCH_HOME" "$TMPDIR" "$LOGS"

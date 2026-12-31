@@ -1,5 +1,5 @@
 #!/bin/bash
-# vast.ai fallback (default: scripts/hpc/submit_pilot.sh): P1-pilot = dev15 x {sdxl, flux} x seeds {5000, 5001, 5002}; arms A, I0, refs-only, SAVIER-naive (I1).
+# Rented machine (the cluster version is scripts/hpc/submit_pilot.sh): P1-pilot = dev15 x {sdxl, flux} x seeds {5000, 5001, 5002}; arms A, I0, refs-only, SAVIER-naive (I1).
 #   bash scripts/vast/pilot.sh            # all stages in order: gen0 -> llm -> gen1 -> eval
 #   bash scripts/vast/pilot.sh gen1 eval  # only some stages (each skips prompts already done)
 # SDXL loads the fp32 weights as in the paper (no --sdxl-variant). Only runs after protocol.md is locked.
@@ -24,4 +24,4 @@ for st in "${stages[@]}"; do
     *) echo "unknown stage $st (gen0 llm gen1 eval)"; exit 1 ;;
   esac
 done
-echo "PILOT_DONE ${stages[*]}"
+mark_done "PILOT_DONE ${stages[*]}"
