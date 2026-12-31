@@ -68,7 +68,17 @@ def test_pilot_dry_run_never_more_than_two_jobs():
     assert "--sdxl-variant" not in r.stderr and "--nodelist=gpu01" in r.stderr
     assert [m for m in r.stderr.splitlines() if "llm.sbatch" in m][0].endswith(" --llm-cast-pixels")
     assert r.stderr.count("--text-only-arm") == 6 and "--pair refs_only:I1 --pair A:I0" in r.stderr and "--quiet-tables" in r.stderr
-    assert "protocol is not locked" in r.stderr            # the draft protocol must not pass the lock check
+
+
+@pytest.mark.parametrize("status,locked", [("**Trạng thái: NHÁP.** `**Trạng thái: KHÓA**`", False), ("**Trạng thái: KHÓA** (ngày)", True)])
+def test_pilot_lock_check(tmp_path, status, locked):
+    """On a copy, so that it does not depend on the state of the real protocol."""
+    shutil.copytree(ROOT / "scripts/hpc", tmp_path / "scripts/hpc")
+    p = tmp_path / "research/experiments/P1-pilot/protocol.md"; p.parent.mkdir(parents=True)
+    p.write_text(status + "\n", encoding="utf-8", newline="\n")
+    r = subprocess.run([BASH, "scripts/hpc/submit_pilot.sh", "--dry-run", "eval"], cwd=tmp_path, capture_output=True, text=True, encoding="utf-8")
+    assert r.returncode == 0, r.stdout + r.stderr
+    assert ("protocol is not locked" in r.stderr) != locked
 
 
 def test_pilot_rejects_bad_stage_order():
