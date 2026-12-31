@@ -114,10 +114,10 @@ def test_chain_steps(box):
     gen0, llm, gen1, check = calls[1:3], calls[3], calls[4:6], calls[6]
     for c, b in zip(gen0, ("sdxl", "flux")):
         assert f"gen0 --out runs/smoke/chain_{b}_s1234 --backend {b} --ids C008,C042 --seed 1234 " in c
-        assert "--contracts none" in c and "--refs-only-arm" in c and "--refs-dir data/reference_images_complex" in c
+        assert "--contracts none" in c and "--refs-only-arm --text-only-arm" in c and "--refs-dir data/reference_images_complex" in c
     assert "llm --llm-device auto --llm-cast-pixels --out runs/smoke/chain_sdxl_s1234 --out runs/smoke/chain_flux_s1234" in llm
     assert ["gen1 --out runs/smoke/chain_sdxl_s1234" in gen1[0], "gen1 --out runs/smoke/chain_flux_s1234" in gen1[1]] == [True, True]
-    assert "check_chain.py" in check and len(calls) == 7
+    assert "check_chain.py" in check and "--judge qwen" in check and len(calls) == 7
     rows = (box.repo / "runs/smoke/chain_times.tsv").read_text(encoding="utf-8").splitlines()
     assert [r.split("\t")[0] for r in rows] == ["gen0_sdxl", "gen0_flux", "llm", "gen1_sdxl", "gen1_flux"]
     assert box.status() == ["chain.DONE"]
@@ -138,6 +138,12 @@ def test_pilot_needs_the_locked_protocol(box):
     assert rc == 1 and "protocol not locked" in out and not any("run_staged" in c for c in calls)
     assert box.status() == ["pilot.FAILED"]
     box.protocol.write_text("**Trạng thái: KHÓA**\n", encoding="utf-8", newline="\n"); box.git("commit", "-qam", "lock")
+    rc, out, calls = box.sh("vast/pilot.sh", "gen0", "eval")
+    assert rc == 0, out
+    assert sum("--refs-only-arm --text-only-arm" in c for c in calls) == 6
+    score = next(c for c in calls if "eval_multi.py score" in c)
+    assert "--quiet-tables" in score and score.count("--pair ") == 5
+    assert all(f"--pair {p}" in score for p in ("I0:I1 ", "I0:refs_only", "I0:I1_text_only", "refs_only:I1", "A:I0"))
     rc, out, calls = box.sh("vast/pilot.sh", "gen1")
     assert rc == 0, out
     assert sum("gen1 --out runs/p1/" in c for c in calls) == 6

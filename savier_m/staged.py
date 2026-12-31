@@ -35,8 +35,29 @@ def llm_flags(rows: list[dict]) -> list[dict]:
             for r in rows if isinstance(r["reply"], dict) for k in ("_truncated", "_error") if k in r["reply"]]
 
 
+T5_LIMIT = 512                       # FluxGen passes max_sequence_length=512; the last kept token is </s>
+
+
+def t5_tokens(tokenizer, prompt: str, actions: list[str] | None = None) -> dict:
+    """Real T5 length of a FLUX prompt (no truncation, </s> included) and which repair actions the encoder cannot fully read.
+    An action is cut when its last token falls after the kept part, lost when its first token does. A log only."""
+    n = lambda s: len(tokenizer(s, truncation=False, add_special_tokens=False)["input_ids"])  # noqa: E731
+    keep, out = T5_LIMIT - 1, {"tokens": n(prompt) + 1, "limit": T5_LIMIT}
+    if actions is not None:
+        cut, lost, at = [], [], prompt.rfind("Make these additions clearly visible:") if actions else 0
+        for i, a in enumerate(actions):
+            line = f"{i + 1}. {a.rstrip('.')}."                       # as written by build_P1
+            at = prompt.index(line, at)
+            if n(prompt[:at]) >= keep: lost.append(i)
+            at += len(line)
+            if n(prompt[:at]) > keep: cut.append(i)
+        out.update(n_actions=len(actions), actions_cut=cut, actions_lost=lost)
+    return out
+
+
 def stage_gen0(gen, prompts: dict, ids: list[str], ct_dir, out_dir, seed: int = 5000, refs_dir=None,
-               refs_only_arm: bool = False, log=print) -> None:
+               refs_only_arm: bool = False, log=print, t5=None) -> None:
+    """t5: the FLUX T5 tokenizer; when given, stage0.json also records the length of P_ct."""
     out_dir = Path(out_dir); out_dir.mkdir(parents=True, exist_ok=True)
     for pid in ids:
         d = out_dir / pid; d.mkdir(exist_ok=True)
@@ -51,7 +72,7 @@ def stage_gen0(gen, prompts: dict, ids: list[str], ct_dir, out_dir, seed: int = 
         if refs_only_arm and refs:          # ablation arm of the paper: Culture-TRIP prompt + reference photos, no agent
             images["refs_only"] = gen.generate(p_ct, seed, d / "refs_only.png", refs=refs)
         _write(d / "stage0.json", {"prompt_id": pid, "prompt_vi": pr["text_vi"], "P0": p0, "P_ct": p_ct, "seed": seed,
-                                   "refs": refs, "images": images})
+                                   "refs": refs, "images": images, **({"t5": {"P_ct": t5_tokens(t5, p_ct)}} if t5 else {})})
 
 
 def stage_llm(llm, prompts: dict, ids: list[str], wiki: dict, out_dir, contracts: dict | None = None, log=print) -> None:
@@ -82,7 +103,8 @@ def stage_llm(llm, prompts: dict, ids: list[str], wiki: dict, out_dir, contracts
         write_transcript(tr, out_dir / "transcript.md")
 
 
-def stage_gen1(gen, ids: list[str], out_dir, refs_dir=None, text_only_arm: bool = False, log=print) -> dict:
+def stage_gen1(gen, ids: list[str], out_dir, refs_dir=None, text_only_arm: bool = False, log=print, t5=None) -> dict:
+    """t5: as in stage_gen0; unit.json then records the length of P_ct and P1 and the actions cut off."""
     out_dir = Path(out_dir)
     units = []
     for pid in ids:
@@ -100,6 +122,8 @@ def stage_gen1(gen, ids: list[str], out_dir, refs_dir=None, text_only_arm: bool 
             images["refs_only"] = s0["images"]["refs_only"]
         u = {"prompt_id": pid, "prompt_vi": s0["prompt_vi"], "P0": s0["P0"], "P_ct": s0["P_ct"], "P1": p1, "seed": seed, "refs": refs,
              "cards": s1["cards"], "report_I0": s1["report_I0"], "gap": s1["gap"], "actions": actions, "noop": s1["noop"], "images": images}
+        if t5:
+            u["t5"] = {"P_ct": t5_tokens(t5, s0["P_ct"]), "P1": t5_tokens(t5, p1, actions)}
         _write(d / "unit.json", u)
         units.append(u)
     tf = out_dir / "transcript_llm.json"

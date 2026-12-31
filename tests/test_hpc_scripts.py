@@ -67,6 +67,7 @@ def test_pilot_dry_run_never_more_than_two_jobs():
     assert jobs[1014] == set(range(1008, 1014))            # eval waits for every gen1
     assert "--sdxl-variant" not in r.stderr and "--nodelist=gpu01" in r.stderr
     assert [m for m in r.stderr.splitlines() if "llm.sbatch" in m][0].endswith(" --llm-cast-pixels")
+    assert r.stderr.count("--text-only-arm") == 6 and "--pair refs_only:I1 --pair A:I0" in r.stderr and "--quiet-tables" in r.stderr
     assert "protocol is not locked" in r.stderr            # the draft protocol must not pass the lock check
 
 

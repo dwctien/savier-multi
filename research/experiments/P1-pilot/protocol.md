@@ -1,39 +1,41 @@
 # P1-pilot — SAVIER-naive trên dev15 (protocol)
 
-**Trạng thái: NHÁP.** Khi khóa: điền mục "Khóa", đổi dòng này thành `**Trạng thái: KHÓA**` (script nộp job kiểm dòng này),
-commit, rồi mới chạy. Không sửa file này sau khi bắt đầu chạy.
+**Trạng thái: NHÁP.** Khi khóa: điền mục "Khóa", đổi dòng này thành `**Trạng thái: KHÓA**` (script chạy pilot kiểm dòng này),
+commit, rồi mới chạy. Không sửa file này sau khi bắt đầu chạy; thay đổi ghi ở "Sai lệch so với protocol" trong `analysis.md`.
 
 ## Câu hỏi
-SAVIER như trong paper (không sửa gì cho đa thực thể) hoạt động thế nào trên prompt phức? Nếu đã tốt → nhánh dự phòng
-(journal = đánh giá mở rộng + RQ1). Nếu hỏng → giả thuyết nào trong H1–H6 (`../../findings.md`) giải thích, để thiết kế SAVIER-M.
+1. SAVIER giữ nguyên thiết kế một thực thể ("SAVIER-naive") có đủ tốt trên prompt đa thực thể không?
+2. Nếu không, lỗi đến từ đâu: thiếu văn bản hoặc ảnh cho từng thực thể (H1), trộn thuộc tính do ảnh tham chiếu (H2), hay sinh lại toàn ảnh
+   làm hỏng thực thể đang đúng (H3)? Kết quả dùng để chọn module làm trước cho SAVIER-M.
+
+Đây là thí nghiệm **thăm dò trên dev**: 15 prompt, không báo làm kết quả chính của bài.
 
 ## Thiết kế
 | | |
 |---|---|
-| Prompt | dev15 (`data/multi/dev15.txt`) — **không báo kết quả chính trên dev** |
-| Generator | SDXL 1.0 (IP-Adapter Plus, ≤2 ảnh, scale 0.5; trọng số fp32 ép fp16 như paper) · FLUX.1-dev (XLabs IP-Adapter, 1 ảnh, scale 0.6, CPU offload) |
-| Seed | 5000, 5001, 5002 |
-| Nhánh | A (P0) · I0 (P0 + expansion Culture-TRIP) · refs-only (I0 prompt + ảnh tham chiếu, không agent) · SAVIER-naive (I1) |
-| LLM | Mistral-Small-3.1-24B-Instruct-2503, bf16, greedy (như paper); 1 GPU 80 GB trên vast.ai (`device_map="auto"`) |
-| Nơi chạy | Một máy vast.ai 1 × GPU 80 GB, pipeline tách giai đoạn (`scripts/vast/pilot.sh`). Lý do: đĩa chung của HPC đã đầy (7 GB trống, 2026-11-25) |
-| Đầu vào Curator | `data/wiki_curated/complex_dev15.json` (một trang/thực thể, chọn theo tên; `data/multi/wiki_pages_dev15.json`) |
-| Từ khóa cắt trích đoạn | tên thực thể + từ > 3 ký tự của prompt tiếng Việt; **`--contracts none`** (contract v3 chỉ để đánh giá) |
-| Ảnh tham chiếu | `data/reference_images_complex/selected/` đã đóng băng; chọn bằng `reference_images()` gốc (2 file đầu theo tên) |
-| Chấm | `scripts/eval_multi.py` + `data/multi/contracts_v3_dev15.json` (đóng băng `da0cfce`), judge Qwen2.5-VL-7B; báo cả `*-sv` |
+| Prompt | dev15 (`data/multi/dev15.txt`): 50 thực thể, 48 thấy trực tiếp (direct), 2 theo ngữ cảnh |
+| Generator | SDXL 1.0 (30 bước, guidance 6.5, IP-Adapter Plus ≤ 2 ảnh, scale 0.5, fp32 ép fp16) · FLUX.1-dev (28 bước, guidance 3.5, XLabs IP-Adapter 1 ảnh, scale 0.6, CPU offload) |
+| Seed | 5000, 5001, 5002; mọi nhánh cùng seed trong một lượt |
+| LLM | Mistral-Small-3.1-24B-Instruct-2503, bf16, greedy, ép `pixel_values` về bf16 |
+| Code | `savier/` đồng bộ với SAVIER `a29636d` (đường sinh SDXL, cứu JSON bị cắt, dọn câu trong P1, no-op vẫn dùng ảnh tham chiếu) |
+| Môi trường | Python 3.12, torch 2.6.0+cu124, torchvision 0.21.0, transformers 5.17.0, diffusers 0.40.0, compel 2.6.0 |
+| Nơi chạy | Một máy thuê 1 × A100 80 GB; **toàn bộ pilot trên cùng một máy** |
+| Đầu vào Curator | `data/wiki_curated/complex_dev15.json`; từ khóa cắt đoạn = tên thực thể + từ > 3 ký tự của prompt tiếng Việt; `--contracts none` |
+| Ảnh tham chiếu | `data/reference_images_complex/selected/` đã đóng băng (curated reference setting), chọn bằng `reference_images()` gốc |
+| Chấm | `scripts/eval_multi.py`, contract v3 đóng băng `da0cfce`, judge Qwen2.5-VL-7B, τ = 0,75 |
 
-Lệnh (mỗi generator × seed; `scripts/vast/pilot.sh` chạy cả chuỗi):
-```bash
-python scripts/run_staged.py gen0 --out runs/p1/sdxl_s5000 --backend sdxl --seed 5000 --ids-file data/multi/dev15.txt \
-  --prompts data/multi/prompts_complex.json --wiki data/wiki_curated/complex_dev15.json --contracts none \
-  --refs-dir data/reference_images_complex --refs-only-arm
-python scripts/run_staged.py llm --llm-device auto --out runs/p1/sdxl_s5000 ...   # một lần nạp Mistral cho mọi run dir
-python scripts/run_staged.py gen1 --out runs/p1/sdxl_s5000
-```
-Nhánh refs-only sinh ở gen0 (P_ct + ảnh tham chiếu, cùng seed, không agent), như ablation của paper.
+**Nhánh.** Bốn nhánh cuối tạo thành thiết kế 2 × 2, nên tách được phần của ảnh và phần của agent:
 
-Khác paper về cách chạy (ghi lại để đọc kết quả):
-- **Máy khác paper.** Cùng cấu hình (Mistral bf16 trên 1 GPU 80 GB, SDXL fp32 ép fp16, FLUX bf16 CPU offload) nhưng
-  phần cứng/phiên bản thư viện có thể khác; host/GPU/torch/diffusers của từng giai đoạn nằm trong `run.json`.
+| Nhánh | Prompt | Ảnh tham chiếu |
+|---|---|---|
+| A | P0 | không |
+| I0 | P_ct (P0 + expansion Culture-TRIP) | không |
+| refs_only | P_ct | có |
+| I1_text_only | P1 (do agent viết) | không |
+| I1 (SAVIER-naive) | P1 | có |
+
+Tổng: 15 prompt × 3 seed × 2 generator × 5 nhánh = 450 ảnh (ít hơn nếu có no-op).
+Khi no-op (agent không đề xuất gì), P1 = P_ct: I1 trùng refs_only, còn I1_text_only không được sinh và lấy bằng I0 khi phân tích.
 
 ## Dữ kiện đầu vào đã biết (tính tĩnh, chưa chạy)
 **Ngân sách văn bản Curator** (4.000 ký tự, chia theo thứ tự trang; số ký tự mỗi trang nhận được):
@@ -77,32 +79,108 @@ Khác paper về cách chạy (ghi lại để đọc kết quả):
 | C044 | 4 | 01.jpg, 02.jpg | 3/4 | 3/4 | 3/4 | sân đình |
 | **tổng** | 50 | | **42/50** | **40/50** | 48/50 | |
 
-## Dự đoán (để kiểm, viết trước khi chạy)
-- H1: E-VCFS theo thực thể của SAVIER-naive thấp hơn ở thực thể **không** nhận được chữ từ Curator và **không** có ảnh tham chiếu.
-- H2: LEAK ở refs-only và SAVIER-naive cao hơn I0.
-- H3: REG(I0→I1) tăng theo số thực thể của prompt.
-- H5: có prompt mà E-VCFS tăng trong khi BIND/LEAK xấu đi.
+**Prompt quá dài với FLUX** (T5 cắt ở 512 token; số token của P_ct từ `data/multi/complex_scan.md`): C042 660, C033 559. Hành động của agent
+nằm ở **cuối** P1, nên ở hai prompt này FLUX chắc chắn không đọc được chúng; C019 (422) có thể cũng bị cắt sau khi thêm hành động.
+Phải đếm token thật của P1 và báo số lượt có hành động bị cắt.
+
+## Điểm yếu đã biết của thiết kế
+- **Ít prompt.** Khoảng tin cậy sẽ rộng; "không thấy khác biệt" không có nghĩa là không có. Chỉ hai prompt có hơn 4 thực thể (C008, C019).
+- **LEAK chỉ có 6 câu, ở 3 prompt** (C008, C019, C044): không đủ để kết luận H2, chỉ mô tả. BIND có 28 câu ở 12 prompt nên là số đo chính cho H2.
+- **LEAK và BIND bị cổng presence làm lệch:** nhánh vẽ đủ thực thể hơn sẽ có nhiều cơ hội rò rỉ hơn. Vì vậy dùng bản có điều kiện (`-cond`): chỉ tính câu
+  mà mọi thực thể phụ thuộc đều có mặt ở **cả hai** nhánh đang so.
+- **H1 bị trộn với độ quan trọng:** thực thể nhận được văn bản thường là thực thể chính của câu. Vì vậy so **mức tăng**, không so điểm tuyệt đối.
+- **H3 có hồi quy về trung bình:** thực thể đạt ở I0 một phần do may mắn. Vì vậy phải so REG với mức đổi tự nhiên giữa hai seed.
+- **Judge chưa được kiểm ở mức cue × thực thể.** Xem mục "Kiểm judge".
+- **H4 (Observer không gắn thuộc tính với thực thể) không kiểm được** ở pilot này.
+- **Hành vi agent khác paper.** Khi cho Mistral xem đúng ảnh I0 của paper (10 prompt đơn), identity cue chỉ trùng ở mức median Jaccard 0,42, dưới ngưỡng
+  0,50 đặt trước. Mọi nhánh ở đây dùng chung một môi trường nên so sánh nội bộ vẫn hợp lệ, nhưng số tuyệt đối không so trực tiếp với paper.
+
+## Số đo
+Gộp: trung bình qua seed trong từng prompt, rồi bootstrap theo prompt (2.000 lần, KTC 95%). Mọi so sánh là hiệu **ghép cặp** cùng prompt, seed, generator;
+báo riêng từng generator. Δ(X − Y) là hiệu của nhánh X trừ nhánh Y.
+
+- **Chính:** E-VCFS, với hai so sánh Δ(I1 − I0) và Δ(I1 − refs_only).
+- **Mức đạt:** ESR và AllEnt của I1.
+- **Phụ:** BIND-cond, REL, CCR, SCENE, REG/FIX, LEAK-cond (mô tả), mọi số `*-sv`.
+- **REG_seed** (mức đổi tự nhiên): tỉ lệ thực thể đạt ở I0 seed a nhưng không đạt ở I0 seed b, trên mọi cặp seed có thứ tự.
+- **Kỹ thuật:** số no-op, `_error`, `_truncated` (JSON bị cắt hoặc sai cú pháp nhưng cứu được), số lượt P1 vượt 512 token T5 và số lượt có hành động bị cắt.
+
+## Dự đoán (viết trước khi chạy)
+| | Dự đoán | Phép kiểm |
+|---|---|---|
+| H1a văn bản | Agent giúp nhiều hơn ở thực thể có trang Wikipedia được Curator đọc | Δ E_e (I1 − refs_only) ở nhóm có văn bản **trừ** nhóm không có văn bản > 0 |
+| H1b ảnh | Ảnh giúp nhiều hơn ở thực thể có mặt trong ảnh được dùng | Δ E_e (refs_only − I0) ở nhóm được phủ **trừ** nhóm không được phủ > 0 |
+| H2 trộn thuộc tính | Ảnh tham chiếu làm gán thuộc tính kém đi | Δ BIND-cond (refs_only − I0) < 0 |
+| H3 hồi quy | Sinh lại toàn ảnh làm hỏng thực thể đang đúng | REG(I0 → I1) ≥ 20% |
+| H5 VCFS mù | Có lượt E-VCFS tăng mà BIND-cond giảm | tỉ lệ lượt như vậy ở Δ(I1 − I0), chỉ mô tả |
+| H6 expansion nhiễu | Expansion không giúp, nhất là ở prompt bị drift | Δ E-VCFS (I0 − A); xem riêng C008, C013, chỉ mô tả |
+
+Với H3, báo thêm REG_seed: nếu REG(I0 → I1) không thấp hơn REG_seed thì sinh lại cùng seed không giữ thực thể đúng tốt hơn sinh ảnh mới.
+
+**Cách gọi kết quả cho H1a, H1b, H2:**
+- **Ủng hộ:** đúng chiều ở cả hai generator, và KTC 95% không chứa 0 ở ít nhất một.
+- **Gợi ý:** đúng chiều ở cả hai generator, KTC đều chứa 0.
+- **Không ủng hộ:** còn lại.
+
+H3 là "ủng hộ" nếu REG ≥ 20% ở cả hai generator, "gợi ý" nếu ở một. Không hiệu chỉnh đa so sánh vì đây là bước thăm dò.
 
 ## Tiêu chí quyết định
-- SAVIER-naive ≥ refs-only và REG thấp trên cả hai generator → nhánh dự phòng.
-- Ngược lại → ablation để tách đóng góp của H1–H3 (thứ tự trang, ảnh theo thực thể, sửa cục bộ).
-- Kết luận phải giữ nguyên ở bản `*-sv`; nếu không, ghi rõ là phụ thuộc cue chưa kiểm chứng.
+Các ngưỡng dưới đây chọn theo lý lẽ, **chưa hiệu chỉnh bằng dữ liệu**.
+
+1. **SAVIER-naive đủ tốt** nếu trên **cả hai** generator: ESR(I1) ≥ 75, AllEnt(I1) ≥ 50, và Δ E-VCFS (I1 − refs_only) ≥ −5.
+   → Nhánh dự phòng: journal là đánh giá mở rộng + RQ1.
+2. **Không đủ tốt** → làm SAVIER-M, thứ tự module theo bằng chứng:
+
+| Kết quả | Làm trước |
+|---|---|
+| H1a ủng hộ hoặc gợi ý | Evidence card riêng cho từng thực thể (M0) |
+| H1b ủng hộ hoặc gợi ý | Ngân hàng ảnh theo thực thể (M0) |
+| H2 ủng hộ hoặc gợi ý | Ảnh tham chiếu có mặt nạ vùng (E-global) |
+| H3 ủng hộ hoặc gợi ý | Sửa cục bộ, giữ nguyên thực thể đúng (E-local) |
+
+   Nhiều giả thuyết cùng có bằng chứng: "ủng hộ" trước "gợi ý"; cùng mức thì theo thứ tự trong bảng.
+3. **Không đủ tốt mà không giả thuyết nào có bằng chứng** → dừng, xem ảnh lỗi và lập giả thuyết mới, chưa viết phương pháp.
+4. **Kiểm độ nhạy:** kết luận phải giữ ở bản `*-sv`, khi bỏ unit no-op, và khi bỏ unit có `_error`. Đổi kết luận thì ghi rõ và hạ xuống "gợi ý".
+   Riêng FLUX, báo thêm bản bỏ các prompt có hành động bị cắt.
+
+## Kiểm judge (làm trước khi xem bảng kết quả theo nhánh)
+- Một tác giả chấm tay **240 câu** lấy ngẫu nhiên phân tầng: 100 cue, 60 binding + spatial, 40 presence, 30 confusable, 10 leak; chia đều theo generator và nhánh.
+- Trang chấm chỉ hiện ảnh và câu; không hiện nhánh, generator, seed, prompt hay câu trả lời của judge.
+- So "YES" với "không phải YES". **Judge dùng được** nếu trên 160 câu cue + quan hệ: tỉ lệ khớp ≥ 0,80 **và** Cohen κ ≥ 0,40.
+- Không đạt: không quyết nhánh theo số của judge; chấm tay thêm hoặc thử judge khác trước.
+- Giới hạn: một người chấm, cũng là tác giả đã duyệt contract.
+
+## Cổng kỹ thuật (trên máy thuê, trước pilot)
+1. `verify_ref_freeze.py`: 0 lỗi; git sạch, đúng commit khóa.
+2. Parity sinh ảnh S001–S010: rA ≤ 0,30 và rI ≤ 0,30, không quá 2/10 prompt có d/s > 0,60. Phần LLM: cấu trúc 10/10; noop và Jaccard chỉ báo cáo.
+3. Thử cả chuỗi với C008 và C042, seed 1234, cả hai generator: đủ ảnh mọi nhánh, không Traceback, không `_error`.
+   Nạp judge và hỏi 10 câu chỉ để kiểm nó trả lời đúng định dạng; không tính hay xem điểm.
+
+Trượt cổng nào thì dừng, không chạy pilot.
+
+## Quy tắc khi chạy
+- Thiếu ảnh hoặc Traceback: chạy lại đúng lệnh cũ (stage tự bỏ qua phần đã xong), ghi lại.
+- `_error` của agent là hành vi của hệ thống: giữ nguyên, không chạy lại, tính vào kết quả. Hơn 20% unit có `_error` thì dừng.
+- Không đổi seed, prompt, tham số hay phiên bản giữa chừng. Không xem điểm từng phần để quyết định chạy tiếp.
+- Trần thời gian thuê: **15 giờ**. Chạm trần thì tải kết quả về rồi hỏi.
+- Tải `runs/p1/` về và kiểm đủ file (sha256) trước khi hủy máy.
+
+## Lệnh
+```bash
+bash scripts/vast/parity.sh      # cổng 2
+bash scripts/vast/pilot.sh       # gen0 → llm → gen1 → eval, 6 run dir; nhánh refs_only và I1_text_only bật sẵn
+```
+
+## Ước tính tài nguyên
+Pilot khoảng 7–8 GPU-giờ, cộng khoảng 2–3 giờ cài đặt, tải trọng số và ba cổng kỹ thuật [ước tính từ transcript paper, chưa đo trên dev15].
 
 ## Việc phải xong trước khi khóa
-- [x] Chọn nơi chạy: HPC Khoa, tách giai đoạn (2026-11-18). Tương đương với `run()` gốc: `tests/test_staged.py`.
-- [x] Đổi sang hybrid HPC + vast.ai vì HPC thiếu đĩa (2026-11-18).
-- [x] Đổi sang chạy hết trên vast.ai vì đĩa chung HPC đầy (2026-11-25); bỏ SDXL fp16, dùng fp32 như paper.
-- [ ] Thuê vast.ai (hỏi người dùng trước: giá, số giờ).
-- [x] Nhánh refs-only: `--refs-only-arm` ở gen0.
-- [ ] Dựng môi trường + tải model trên máy vast; chạy `scripts/vast/parity.sh`, đọc báo cáo `parity_paper.py compare`, ghi log.
-- [ ] Ghi commit hash vào mục "Khóa" (node, GPU, build torch được ghi tự động trong `run.json` của từng lần chạy).
-
-## Ước tính tài nguyên (từ transcript paper, `D:\Projects\SAVIER\results`, GPU 80 GB; chưa đo trên dev15 hay A100 40 GB)
-- Một lượt (prompt × seed) SAVIER: median 119 s (SDXL), 148 s (FLUX), gồm sinh A, I0, I1 và mọi lời gọi Mistral.
-- 90 lượt SAVIER ≈ 3,3 h; nhân 1,3 cho prompt nhiều thực thể ≈ 4,3 h. refs-only: 90 ảnh ≈ 0,5 h. Chấm Qwen
-  (~360 ảnh × ~22 câu ≈ 8.000 lời gọi): ≈ 1 h [chưa đo]. Tổng ≈ 6–7 GPU-giờ, chưa tính tải trọng số và chờ hàng đợi.
-- vast.ai (1 GPU 80 GB, tuần tự): gen0 6 run, llm ~4–5 h, gen1 6 run, eval 1–3 h; tổng ≈ 6–7 GPU-giờ như trên, cộng
-  ~1 h dựng môi trường + tải ~118 GB, và ~1–2 h parity. Chưa đo.
+- [x] Đồng bộ ba thay đổi còn lại của SAVIER `a29636d`, test qua (`2d1320d`).
+- [x] `pilot.sh` bật `--text-only-arm`; lệnh chấm có đủ các cặp so sánh.
+- [x] `scripts/analyze_pilot.py` tính đủ các số trên, chạy được với judge giả.
+- [x] Trang chấm tay 240 câu.
+- [x] Người phụ trách duyệt ngưỡng (2026-12-31).
+- [ ] Điền mục "Khóa".
 
 ## Khóa
-(để trống cho tới khi khóa: ngày, commit, nơi chạy, GPU/node, build torch)
+(để trống cho tới khi khóa: ngày, commit code, người duyệt. GPU, driver, build torch được ghi tự động trong `run.json`)

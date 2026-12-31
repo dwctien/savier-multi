@@ -1,5 +1,5 @@
 #!/bin/bash
-# Login node: P1-pilot = dev15 x {sdxl, flux} x seeds {5000, 5001, 5002}; arms A, I0, refs-only, SAVIER-naive (I1).
+# Login node: P1-pilot = dev15 x {sdxl, flux} x seeds {5000, 5001, 5002}; arms A, I0, refs_only, I1_text_only, I1.
 #   bash scripts/hpc/submit_pilot.sh [--dry-run] all                 # gen0 -> llm -> gen1 -> eval, chained
 #   bash scripts/hpc/submit_pilot.sh [--dry-run] gen0|llm|gen1|eval  # one stage (or several, in this order)
 # At most 2 jobs of the account may run at once, so jobs are chained with --dependency:
@@ -26,7 +26,7 @@ BACKENDS=(sdxl flux); SEEDS=(5000 5001 5002)
 declare -A T_GEN0=([sdxl]=01:30:00 [flux]=02:30:00) T_GEN1=([sdxl]=00:45:00 [flux]=01:30:00)
 T_LLM=08:00:00; T_EVAL=03:00:00
 COMMON=(--ids-file data/multi/dev15.txt --prompts data/multi/prompts_complex.json --wiki data/wiki_curated/complex_dev15.json
-        --contracts none --refs-dir data/reference_images_complex --refs-only-arm)
+        --contracts none --refs-dir data/reference_images_complex --refs-only-arm --text-only-arm)
 OUTS=(); for b in "${BACKENDS[@]}"; do for s in "${SEEDS[@]}"; do OUTS+=(--out "runs/p1/${b}_s${s}"); done; done
 dep() { local IFS=:; [ $# -eq 0 ] || echo "--dependency=afterok:$*"; }   # afterok on all given job ids
 
@@ -62,7 +62,8 @@ for st in "${stages[@]}"; do
     llm)  prev=("$(submit $(dep "${prev[@]}") "${DEP_OPTS[@]}" --time="$T_LLM" scripts/hpc/llm.sbatch "${OUTS[@]}" --llm-cast-pixels)") ;;
     eval) prev=("$(submit $(dep "${prev[@]}") "${DEP_OPTS[@]}" --time="$T_EVAL" \
                  --export=ALL,IMAGES=runs/p1/images.json,MANIFEST_FROM="${OUTS[*]}" \
-                 scripts/hpc/eval.sbatch --images runs/p1/images.json --pair I0:I1 --pair I0:refs_only -o runs/p1/metrics_multi)") ;;
+                 scripts/hpc/eval.sbatch --images runs/p1/images.json --quiet-tables --pair I0:I1 --pair I0:refs_only \
+                 --pair I0:I1_text_only --pair refs_only:I1 --pair A:I0 -o runs/p1/metrics_multi)") ;;
   esac
   echo "$st: ${prev[*]}"
 done

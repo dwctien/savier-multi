@@ -167,7 +167,7 @@ def cmd_score(a) -> int:
         for k, d in pairs.items():
             md.append(f"| {k.replace('|', ' · ')} | {f(d['REG'])} | {f(d['FIX'])} |\n")
     (out / "metrics_multi.md").write_text("".join(md), encoding="utf-8")
-    print("".join(md))
+    print(f"tables written to {out} (not shown: --quiet-tables)" if a.quiet_tables else "".join(md))
     return 0
 
 
@@ -186,6 +186,8 @@ def main(argv=None) -> int:
     s.add_argument("--pair", action="append", help="arm pair for REG/FIX, e.g. I0:I1 (repeatable)")
     s.add_argument("--tau", type=float, default=M.TAU, help="entity pass threshold on E_e")
     s.add_argument("--seed", type=int, default=7)
+    s.add_argument("--quiet-tables", action="store_true",
+                   help="write the result tables to files only (the judge is checked by hand before anyone sees them)")
     a = ap.parse_args(argv)
     return cmd_validate(a) if a.cmd == "validate" else cmd_score(a)
 

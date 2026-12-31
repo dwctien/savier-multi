@@ -81,6 +81,11 @@ def make_gen(backend: str, device: str, sdxl_variant: str | None = None):
     return SDXLGen(device=device, variant=sdxl_variant) if sdxl_variant else SDXLGen(device=device)
 
 
+def t5_tokenizer(backend: str, gen):
+    """The T5 tokenizer of the loaded FLUX pipeline, to log prompt lengths. None for SDXL (its tokenizer_2 is a CLIP one)."""
+    return getattr(getattr(gen, "pipe", None), "tokenizer_2", None) if backend == "flux" else None
+
+
 def record(out: Path, stage: str, extra: dict | None = None) -> None:
     cfg = json.loads((out / "run.json").read_text(encoding="utf-8"))
     cfg.setdefault("stages", []).append({"stage": stage, **env_info(), **(extra or {})})
@@ -106,7 +111,8 @@ def cmd_gen0(a) -> None:
         cf.write_text(json.dumps(cfg, ensure_ascii=False, indent=1), encoding="utf-8")
     prompts = load_prompts(a.prompts)
     gen = make_gen(a.backend, a.device, a.sdxl_variant)
-    staged.stage_gen0(gen, prompts, ids, a.culture_trip, out, seed=a.seed, refs_dir=a.refs_dir, refs_only_arm=a.refs_only_arm)
+    staged.stage_gen0(gen, prompts, ids, a.culture_trip, out, seed=a.seed, refs_dir=a.refs_dir, refs_only_arm=a.refs_only_arm,
+                       t5=t5_tokenizer(a.backend, gen))
     record(out, "gen0", {"guidance": getattr(gen, "guidance", None)})      # the value the generator really used
     print("GEN0_DONE")
 
@@ -131,7 +137,8 @@ def cmd_gen1(a) -> None:
     out = Path(a.out[0])
     c = json.loads((out / "run.json").read_text(encoding="utf-8"))
     gen = make_gen(c["backend"], a.device, c.get("sdxl_variant"))   # gen1 always uses the weights gen0 used
-    staged.stage_gen1(gen, c["ids"], out, refs_dir=c["refs_dir"], text_only_arm=c["text_only_arm"])
+    staged.stage_gen1(gen, c["ids"], out, refs_dir=c["refs_dir"], text_only_arm=c["text_only_arm"],
+                       t5=t5_tokenizer(c["backend"], gen))
     record(out, "gen1", {"guidance": getattr(gen, "guidance", None)})
     print("GEN1_DONE")
 

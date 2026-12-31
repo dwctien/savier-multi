@@ -66,6 +66,23 @@ def test_each_condition_fails_alone(tmp_path, breakage, expected):
     assert rc == 1 and "FAIL" in md and expected in md
 
 
+def _with_prompt_ids(run):
+    for pid in ("C008", "C042"):
+        _edit(run / pid / "unit.json", prompt_id=pid)
+    return run
+
+
+def test_judge_format_reports_only_a_count(tmp_path, monkeypatch):
+    import savier_m.judge
+    run = _with_prompt_ids(_run(tmp_path))
+    rc, md = _check(run, "--judge", "mock")
+    assert rc == 0 and "expected format: 10/10" in md
+    assert not any(w in md for w in ("YES", "PARTIAL", " NO "))
+    monkeypatch.setattr(savier_m.judge.MockJudge, "__call__", lambda self, *a, **k: (0.5, "Maybe"))
+    rc, md = _check(run, "--judge", "mock")
+    assert rc == 1 and "judge format 0/10" in md and "Maybe" not in md
+
+
 def test_traceback_in_log_fails(tmp_path):
     log = tmp_path / "log"; log.write_text("x\nTraceback (most recent call last):\n", encoding="utf-8")
     rc, md = _check(_run(tmp_path), "--log", log)
