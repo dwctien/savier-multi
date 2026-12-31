@@ -1,7 +1,6 @@
 # P1-pilot — SAVIER-naive trên dev15 (protocol)
 
-**Trạng thái: NHÁP.** Khi khóa: điền mục "Khóa", đổi dòng này thành `**Trạng thái: KHÓA**` (script chạy pilot kiểm dòng này),
-commit, rồi mới chạy. Không sửa file này sau khi bắt đầu chạy; thay đổi ghi ở "Sai lệch so với protocol" trong `analysis.md`.
+**Trạng thái: KHÓA** (2026-12-31, xem mục "Khóa"). Không sửa file này sau khi bắt đầu chạy; thay đổi ghi ở "Sai lệch so với protocol" trong `analysis.md`.
 
 ## Câu hỏi
 1. SAVIER giữ nguyên thiết kế một thực thể ("SAVIER-naive") có đủ tốt trên prompt đa thực thể không?
@@ -127,7 +126,7 @@ H1a và H1b tính **trong từng prompt** (mức tăng trung bình của nhóm c
 loại khác biệt độ khó giữa các prompt. H1a còn 13 prompt. H1b chỉ còn 7 (SDXL) và 8 (FLUX) prompt nên **tối đa là "gợi ý"**.
 
 H3 là "ủng hộ" nếu REG_confirmed ≥ 20% ở cả hai generator, "gợi ý" nếu ở một; nhưng nếu tỉ lệ chọn I0 ở các cặp đối chứng không thấp hơn ở các cặp hồi quy
-thì H3 là "không ủng hộ". Không hiệu chỉnh đa so sánh vì đây là bước thăm dò.
+thì H3 là "không ủng hộ". Điều kiện đối chứng xét riêng từng generator; generator không đạt thì không được tính vào nhãn. Không hiệu chỉnh đa so sánh vì đây là bước thăm dò.
 
 ## Tiêu chí quyết định
 Các ngưỡng dưới đây chọn theo lý lẽ, **chưa hiệu chỉnh bằng dữ liệu**.
@@ -199,7 +198,12 @@ Pilot khoảng 7–8 GPU-giờ, cộng khoảng 2–3 giờ cài đặt, tải t
 - [x] Trang xác nhận hồi quy; `analyze_pilot.py` theo quy tắc mới của H1 và H3.
 - [x] Người phụ trách duyệt ngưỡng (2026-12-31).
 - [x] Người phụ trách duyệt thay đổi quy tắc H1, H3 và kết luận "không chắc".
-- [ ] Điền mục "Khóa".
+- [x] Điền mục "Khóa".
 
 ## Khóa
-(để trống cho tới khi khóa: ngày, commit code, người duyệt. GPU, driver, build torch được ghi tự động trong `run.json`)
+- Ngày: 2026-12-31
+- Commit code: `c30da6b` (commit khóa chỉ đổi file này)
+- Người duyệt: người phụ trách (dwctien)
+- Nơi chạy: một máy thuê 1 × A100 80 GB
+
+GPU, driver, build torch được ghi tự động trong `run.json`.
