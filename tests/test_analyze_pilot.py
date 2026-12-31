@@ -83,23 +83,39 @@ def test_reg_fix_and_reg_seed():
     assert r["REG"] == 50                                        # same definition as eval_multi.py
 
 
-def test_difference_of_differences_keeps_prompts_with_one_group():
-    # P1: text entity gains 100, the other 0. P2: both gain 0. P3 has only text entities, gaining 100.
-    d = _toy({("P1", 0, "I1"): {}, ("P1", 0, "refs_only"): {"e0_c": 0}, ("P2", 0, "I1"): {}, ("P2", 0, "refs_only"): {},
-              ("P3", 0, "I1"): {}, ("P3", 0, "refs_only"): {"e0_c": 0, "e1_c": 0}})
-    d.groups["P3"]["e1"]["text"] = True
-    b = P.View(d, "sdxl").h1a()
-    assert b["mean"] == pytest.approx(200 / 3) and (b["n"], b["n_yes"], b["n_no"]) == (3, 3, 2)
-    assert 0 < b["empty"] < P.N_BOOT                             # resamples made of P3 alone have no "no" group
-    assert P.boot_groups({"P3": 1.0}, {"P3": None}) is None
+def test_h1_is_computed_inside_prompts_with_both_groups():
+    # P1: text entity +100, other 0 -> +100. P2: 0 and +100 -> -100. P3: +100 and 0 -> +100. P4 has only text entities, all +100: left out.
+    d = _toy({("P1", 0, "I1"): {}, ("P1", 0, "refs_only"): {"e0_c": 0}, ("P2", 0, "I1"): {}, ("P2", 0, "refs_only"): {"e1_c": 0},
+              ("P3", 0, "I1"): {}, ("P3", 0, "refs_only"): {"e0_c": 0}, ("P4", 0, "I1"): {}, ("P4", 0, "refs_only"): {"e0_c": 0, "e1_c": 0}})
+    d.groups["P4"]["e1"]["text"] = True
+    within, pooled = P.View(d, "sdxl").h1a()
+    assert within["mean"] == pytest.approx(100 / 3) and within["n"] == 3
+    # reference: mean of "yes" over 4 prompts (75) minus mean of "no" over 3 (33.3); a resample of P4 alone has no "no" group
+    assert pooled["mean"] == pytest.approx(75 - 100 / 3) and (pooled["n"], pooled["n_yes"], pooled["n_no"]) == (4, 4, 3) and pooled["empty"] > 0
+    assert P.boot_groups({"P4": 1.0}, {"P4": None}) is None
 
 
 def test_coverage_group_uses_the_photos_really_given():
     ans = {("P1", 0, "refs_only"): {}, ("P1", 0, "I0"): {"e0_c": 0}}
-    assert P.View(_toy(ans), "sdxl").h1b()["mean"] == 100
-    assert P.View(_toy(ans, refs=("other.jpg",)), "sdxl").h1b() is None       # nothing covered
+    assert P.View(_toy(ans), "sdxl").h1b()[0]["mean"] == 100
+    assert P.View(_toy(ans, refs=("other.jpg",)), "sdxl").h1b() == (None, None)       # nothing covered
     assert P.used_refs([r"x\01.jpg", "y/02.webp", "03.jpg"], "sdxl") == ["01.jpg", "02.webp"]
     assert P.used_refs(["y/01.jpg", "y/02.webp"], "flux") == ["01.jpg"]
+
+
+def _confirm(reg, control, n=30):
+    return {"regression": {"n": n, "i0": reg}, "control": {"n": 10, "i0": control}}
+
+
+def test_reg_confirmed():
+    reg = {"mean": 40.0, "lo": 30.0, "hi": 50.0, "n": 15}
+    c = P.reg_confirmed(reg, _confirm(0.5, 0.2))
+    assert (c["mean"], c["lo"], c["hi"], c["control_ok"]) == (20, 15, 25, True)
+    assert P.reg_confirmed(reg, _confirm(1.0, 0.0))["mean"] == 40 and P.reg_confirmed(reg, _confirm(0.0, 0.0))["mean"] == 0
+    assert not P.reg_confirmed(reg, _confirm(0.9, 0.9))["control_ok"]       # picks I0 as often when nothing got worse
+    none = P.reg_confirmed({**reg, "mean": 0.0}, _confirm(None, 0.3, n=0))
+    assert none["mean"] == 0 and P.label("H3", {g: {"H3": none} for g in P.GENS}) == P.NO
+    assert P.reg_confirmed(reg, None) is None
 
 
 # ---------------------------------------------------------------------------------------------- decision rules
@@ -107,8 +123,12 @@ def _b(mean, lo=None, hi=None):
     return {"mean": mean, "lo": mean - 1 if lo is None else lo, "hi": mean + 1 if hi is None else hi}
 
 
+def _h3(mean, ok=True):
+    return {**_b(mean), "control_ok": ok}
+
+
 def _cores(**over):
-    base = {"ESR": _b(50), "AllEnt": _b(20), "dE": _b(3), "H1a": _b(-5), "H1b": _b(-5), "H2": _b(5), "H3": _b(10)}
+    base = {"ESR": _b(50), "AllEnt": _b(20), "dE": _b(3), "H1a": _b(-5), "H1b": _b(-5), "H2": _b(5), "H3": _h3(10)}
     one = {g: {**base, **{k: (v[i] if isinstance(v, tuple) else v) for k, v in over.items()}} for i, g in enumerate(P.GENS)}
     return {v: json.loads(json.dumps(one)) for v in ("chính", *P.CHECKED)}
 
@@ -118,17 +138,27 @@ def test_labels():
     assert lab("H1a", _b(5), _b(1, -3, 4)) == P.YES and lab("H1a", _b(5, -1, 9), _b(1, -3, 4)) == P.MAYBE
     assert lab("H1a", _b(5), _b(-1)) == P.NO and lab("H1a", _b(5), None) == P.NA and lab("H1a", _b(0, 0, 0), _b(5)) == P.NO
     assert lab("H2", _b(-5), _b(-1, -3, 1)) == P.YES and lab("H2", _b(5), _b(-5)) == P.NO
-    assert [lab("H3", _b(a), _b(b)) for a, b in ((20, 25), (20, 19.9), (0, 19))] == [P.YES, P.MAYBE, P.NO]
+    assert [lab("H3", _h3(a), _h3(b)) for a, b in ((20, 25), (20, 19.9), (0, 19))] == [P.YES, P.MAYBE, P.NO]
+    assert lab("H3", _h3(40, False), _h3(40, False)) == P.NO and lab("H3", None, _h3(40)) == P.NA
+    assert lab("H1b", _b(5), _b(5)) == P.MAYBE and lab("H1b", _b(5), _b(-5)) == P.NO       # capped
 
 
 def test_decision_order_and_downgrade():
-    c = _cores(H1b=(_b(4, -1, 9), _b(4, -1, 9)), H3=_b(30))
+    c = _cores(H1b=(_b(4, -1, 9), _b(4, -1, 9)), H3=_h3(30))
     d = P.decide(c, 0.0, True)
     assert d["order"] == ["H3", "H1b"] and "SAVIER-M" in d["text"]
-    c["bỏ no-op"]["flux"]["H3"] = _b(5)                          # H3 weaker without no-ops: supported -> suggested, table order again
+    c["bỏ no-op"]["flux"]["H3"] = _h3(5)                          # H3 weaker without no-ops: supported -> suggested, table order again
     d = P.decide(c, 0.0, True)
     assert d["final"]["H3"] == P.MAYBE and d["order"] == ["H1b", "H3"] and "bỏ no-op" in d["notes"][0]
     assert "không giả thuyết nào" in P.decide(_cores(), 0.0, True)["text"]
+
+
+def test_good_enough_that_moves_is_unsure():
+    ok = dict(ESR=_b(75), AllEnt=_b(50), dE=_b(-5), H3=_h3(30))
+    for main_good in (True, False):
+        c = _cores(**ok); c["*-sv" if main_good else "chính"]["sdxl"]["ESR"] = _b(74.9)
+        d = P.decide(c, 0.0, True)
+        assert d["text"].startswith("KHÔNG CHẮC, người phụ trách quyết") and "E-local" not in d["text"] and d["order"] == []
 
 
 def test_good_enough_needs_both_generators_and_gates_come_first():
@@ -137,7 +167,7 @@ def test_good_enough_needs_both_generators_and_gates_come_first():
     assert P.decide(_cores(**{**ok, "dE": (_b(-5), _b(-5.1))}), 0.0, True)["text"].startswith("KHÔNG ĐỦ TỐT")
     assert P.decide(_cores(**ok), 0.21, True)["text"].startswith("DỪNG")
     assert P.decide(_cores(**ok), 0.0, False)["text"].startswith("KHÔNG QUYẾT")
-    assert P.decide(_cores(**ok), 0.0, None)["text"].startswith("(TẠM")
+    assert P.decide(_cores(**ok), 0.0, None)["text"].startswith("(TẠM") and P.decide(_cores(**ok), 0.0, True, confirmed=False)["text"].startswith("(TẠM")
 
 
 # ---------------------------------------------------------------------------------------------- static groups vs the protocol
@@ -226,25 +256,43 @@ def _label(m, flip=0):
     return {"id": s["id"], "labels": lab}
 
 
-def test_refuses_without_labels(pilot, tmp_path, capsys):
-    root, m = pilot; out = tmp_path / "a"
+@pytest.fixture(scope="module")
+def pairs(pilot, tmp_path_factory):
+    """Both label files: every regression confirmed, no control picked as I0."""
+    _, m = pilot; d = tmp_path_factory.mktemp("lab"); f, g = d / "labels.json", d / "pairs_labels.json"
+    half = _label(m); half["labels"].pop("3"); f.write_text(json.dumps(half), encoding="utf-8")
+    args = ["pairs-sample", "--metrics", str(m), "--labels", str(f)]
+    assert J.main(args) == 2 and not (J.folder(m) / "pairs.html").exists()         # the 240 questions come first
+    f.write_text(json.dumps(_label(m)), encoding="utf-8")
+    assert J.main(args) == 0 and J.main(args) == 1                                 # drawn once
+    s = J._json(J.folder(m) / "pairs.json"); other = {"LEFT": "RIGHT", "RIGHT": "LEFT"}
+    lab = {str(i): r["i0"] if r["kind"] == "regression" else other[r["i0"]] for i, r in enumerate(s["items"])}
+    g.write_text(json.dumps({"id": s["id"], "labels": lab}), encoding="utf-8")
+    return f, g
+
+
+def test_refuses_without_labels(pilot, pairs, tmp_path, capsys):
+    root, m = pilot; f, g = pairs; out = tmp_path / "a"
     args = ["run", "--runs", str(root), "--metrics", str(m), "-o", str(out)]
-    assert P.main(args) == 2 and not out.exists() and "REFUSED" in capsys.readouterr().out
-    half = _label(m); half["labels"].pop("3"); f = tmp_path / "half.json"; f.write_text(json.dumps(half), encoding="utf-8")
-    assert P.main([*args, "--labels", str(f)]) == 2 and not out.exists()
-    assert P.main([*args, "--allow-unlabeled"]) == 0
-    assert "(TẠM" in (out / "analysis_tables.md").read_text(encoding="utf-8")
+    assert P.main(args) == 2 and P.main([*args, "--labels", str(f)]) == 2 and P.main([*args, "--pair-labels", str(g)]) == 2 and not out.exists()
+    assert "(pairs:" in capsys.readouterr().out
+    assert P.main([*args, "--labels", str(f), "--allow-unlabeled"]) == 0
+    js = P._json(out / "analysis_tables.json")
+    assert js["decision"]["text"].startswith("(TẠM") and js["decision"]["labels"]["chính"]["H3"] == P.NA
 
 
-def test_whole_analysis_runs_and_prints_every_section(pilot, tmp_path):
-    root, m = pilot; f = tmp_path / "labels.json"; f.write_text(json.dumps(_label(m)), encoding="utf-8")
-    assert P.main(["run", "--runs", str(root), "--metrics", str(m), "--labels", str(f), "-o", str(tmp_path)]) == 0
+def test_whole_analysis_runs_and_prints_every_section(pilot, pairs, tmp_path):
+    root, m = pilot; f, g = pairs
+    assert P.main(["run", "--runs", str(root), "--metrics", str(m), "--labels", str(f), "--pair-labels", str(g), "-o", str(tmp_path)]) == 0
     md, js = (tmp_path / "analysis_tables.md").read_text(encoding="utf-8"), P._json(tmp_path / "analysis_tables.json")
-    for want in ("Kết luận cơ học", "Kiểm judge", "Kỹ thuật", "sdxl: mức", "flux: hiệu ghép cặp", "BIND-cond", "LEAK-cond", "REG-sv", "FIX", "REG_seed",
-                 "độ nhạy", "bỏ no-op", "bỏ _error", "FLUX bỏ prompt bị cắt action", "H5", "H6", "Phân nhóm thực thể direct"):
+    for want in ("Kết luận cơ học", "Kiểm judge", "Kỹ thuật", "sdxl: mức", "flux: hiệu ghép cặp", "BIND-cond", "LEAK-cond", "REG-sv", "FIX", "REG_seed", "REG_confirmed",
+                 "độ nhạy", "bỏ no-op", "bỏ _error", "FLUX bỏ prompt bị cắt action", "Số tham khảo", "H5", "H6", "Phân nhóm thực thể direct"):
         assert want in md, want
     assert js["technical"]["sdxl|5001"]["noop"] == 1 and js["technical"]["flux|5000"]["error"] == 1 and js["technical"]["flux|5002"]["cut"] == 1
+    main = js["cores"]["chính"]
     assert js["judge"]["pass"] and js["cores"]["bỏ no-op"]["sdxl"]["units"] == 44 and js["cores"]["FLUX bỏ prompt bị cắt action"]["flux"]["units"] == 42
+    assert [main[x]["H1a"]["n"] for x in P.GENS] == [13, 13] and [main[x]["H1b"]["n"] for x in P.GENS] == [7, 8]      # as the protocol says
+    assert all(main[x]["H3"]["mean"] == main[x]["REG"]["mean"] and main[x]["H3"]["control_ok"] for x in P.GENS)       # share 1
     summary = J._json(m / "metrics_multi.json")["summary"]          # levels agree with eval_multi.py where no arm was filled in
     for k in ("E-VCFS", "ESR", "CCR", "AllEnt-sv"):
         assert js["levels"]["flux|I1"][k]["mean"] == pytest.approx(summary["flux|I1"][k]["mean"], abs=0.006)
@@ -256,6 +304,49 @@ def test_incomplete_pilot_is_refused(pilot, tmp_path):
     (f / "metrics_multi.json").write_text(json.dumps(d), encoding="utf-8"); (f / "raw_judge.json").write_bytes((m / "raw_judge.json").read_bytes())
     with pytest.raises(SystemExit, match="flux_s5000/C001: no scores for I1_text_only"):
         P.load(root, f, CONTRACTS)
+
+
+def page_items(m):
+    return json.loads(re.search(r"const PAGE=(.*?);const IMAGES=", (J.folder(m) / "pairs.html").read_text(encoding="utf-8"))[1])["items"]
+
+
+def test_pairs_follow_the_quota_and_the_key_matches_the_images(pilot, pairs):
+    _, m = pilot; f, g = pairs; s = J._json(J.folder(m) / "pairs.json"); cases = J.pair_cases(m)
+    for gen in P.GENS:
+        got = [r for r in s["items"] if r["case"].startswith(gen)]
+        n = sum(k == "regression" and c.startswith(gen) for c, k in cases.items())      # the mock judge leaves fewer than 30 for one generator
+        assert [sum(r["kind"] == k for r in got) for k in J.PAIR_QUOTA] == [min(30, n), 10]
+    assert all(cases[r["case"]] == r["kind"] for r in s["items"]) and len({r["case"] for r in s["items"]}) == len(s["items"]) == len(page_items(m))
+    assert {r["i0"] for r in s["items"] if r["kind"] == "control"} == {"LEFT", "RIGHT"}
+    html = (J.folder(m) / "pairs.html").read_text(encoding="utf-8")
+    page = json.loads(re.search(r"const PAGE=(.*?);const IMAGES=", html)[1]); uri = dict(re.findall(r'"(i\d+)":"(data:[^"]+)"', html))
+    per = {q["key"]: q["img"] for q in J._json(m / "raw_judge.json")}
+    for r, it in zip(s["items"], page["items"]):                    # the side in the key is where I0 really is
+        gen, pid, seed, _ = r["case"].split("|"); left = "I0" if r["i0"] == "LEFT" else "I1"
+        assert uri[it["img"][0]] == J.data_uri(Path(per[f"{gen}|{pid}|{left}|{seed}"]))
+    assert all(set(i) == {"img", "q"} for i in page["items"])
+    text = re.sub(r"data:image/jpeg;base64,[\w+/=]+", "", html)
+    for leak in ("sdxl", "flux", "I0", "I1", "refs", "seed", "regress", "control", "hồi quy", "đối chứng", "raw_", "_blind"):
+        assert leak not in text, leak
+    r = J.pairs_compare(m, g)["generators"]
+    assert r["flux"] == {"regression": {"n": 30, "i0": 1.0}, "control": {"n": 10, "i0": 0.0}} and r["sdxl"]["regression"]["i0"] == 1
+
+
+def test_pair_labels_are_checked(pilot, pairs, tmp_path):
+    _, m = pilot; lab = J._json(pairs[1]); f = tmp_path / "p.json"
+    f.write_text(json.dumps({**lab, "labels": {**lab["labels"], "0": "TIE"}}), encoding="utf-8")
+    r = J.pairs_compare(m, f)["generators"]                         # a tie is an answer, not a choice of I0
+    first = J._json(J.folder(m) / "pairs.json")["items"][0]
+    assert r[first["case"].split("|")[0]][first["kind"]]["i0"] == (pytest.approx(1 - 1 / r[first["case"].split("|")[0]]["regression"]["n"]) if first["kind"] == "regression" else 0)
+    lab["labels"].pop("5"); f.write_text(json.dumps(lab), encoding="utf-8")
+    with pytest.raises(ValueError, match="1 of "):
+        J.pairs_compare(m, f)
+
+
+def test_few_or_no_regressions():
+    cases = {f"sdxl|C|{i}|e": "control" for i in range(20)} | {"flux|C|1|e": "regression"}
+    rows = J.draw_pairs(cases)
+    assert sorted(r["kind"] for r in rows) == ["control"] * 10 + ["regression"] and J.draw_pairs({}) == []
 
 
 def test_label_page_is_blind_and_compare_gates(pilot, tmp_path):

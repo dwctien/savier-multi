@@ -29,10 +29,18 @@ def _write(p: Path, d: dict) -> None:
 
 
 def llm_flags(rows: list[dict]) -> list[dict]:
-    """Agent calls whose reply was salvaged (_truncated) or failed (_error). A log only: nothing reads it to decide anything.
+    """Agent calls whose reply was salvaged (_truncated) or failed (_error). A log only: no agent or
+    generator sees it; the pilot counts the units with an _error before gen1.
     _truncated is set for every reply that repair_truncated() had to salvage, cut off at the token cap or malformed otherwise."""
     return [{"agent": r["agent"], "step": r["step"], "flag": k, "detail": str(r["reply"][k])[:300]}
             for r in rows if isinstance(r["reply"], dict) for k in ("_truncated", "_error") if k in r["reply"]]
+
+
+MAX_ERROR_SHARE = 0.20               # P1-pilot protocol: stop when more than this share of the units has a failed agent call
+
+
+def has_error(stage1: dict) -> bool:
+    return any(f["flag"] == "_error" for f in stage1["llm_flags"])
 
 
 T5_LIMIT = 512                       # FluxGen passes max_sequence_length=512; the last kept token is </s>

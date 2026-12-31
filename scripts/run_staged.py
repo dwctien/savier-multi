@@ -15,6 +15,9 @@
     # CPU: image list for scripts/eval_multi.py
     python -X utf8 scripts/run_staged.py manifest --out runs/p1/sdxl_s5000 --out runs/p1/flux_s5000 -o runs/p1/images.json
 
+    # CPU: exit 1 when more than 20% of the units have a failed agent call (P1-pilot stop rule, between llm and gen1)
+    python -X utf8 scripts/run_staged.py check-errors --out runs/p1/sdxl_s5000 --out runs/p1/flux_s5000
+
 Contracts: `--contracts none` is required for complex prompts (v3 contracts are evaluation-only); the simple set may
 pass contracts_v2 as in the paper (keyword anchors for cutting Wikipedia passages).
 """
@@ -155,6 +158,21 @@ def cmd_manifest(a) -> None:
     print(f"{len(items)} images -> {a.o}")
 
 
+def cmd_check_errors(a) -> None:
+    """Stop rule after the llm stage: exit 1 when more than 20% of all units have a failed agent call."""
+    bad, n = [], 0
+    for o in map(Path, a.out):
+        for pid in json.loads((o / "run.json").read_text(encoding="utf-8"))["ids"]:
+            n += 1
+            if staged.has_error(json.loads((o / pid / "stage1.json").read_text(encoding="utf-8"))):
+                bad.append(f"{o.name}/{pid}")
+    print(f"units with an agent _error: {len(bad)}/{n}" + (f" ({', '.join(bad)})" if bad else ""))
+    if len(bad) > staged.MAX_ERROR_SHARE * n:
+        if not a.allow:
+            sys.exit(f"STOP: more than {100 * staged.MAX_ERROR_SHARE:.0f}% of the units have an agent _error")
+        print("over the limit, continuing because it was allowed explicitly")
+
+
 def main(argv=None) -> None:
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -179,10 +197,12 @@ def main(argv=None) -> None:
                    help="cast pixel_values to the model dtype (needed with transformers 4.x, harmless otherwise; off = paper code path)")
     g1 = sub.add_parser("gen1"); g1.add_argument("--out", action="append", required=True); g1.add_argument("--device", default="cuda:0")
     m = sub.add_parser("manifest"); m.add_argument("--out", action="append", required=True); m.add_argument("-o", required=True)
+    e = sub.add_parser("check-errors"); e.add_argument("--out", action="append", required=True)
+    e.add_argument("--allow", action="store_true", help="report only, do not stop")
     a = ap.parse_args(argv)
     if a.cmd == "gen0" and not (a.ids or a.ids_file):
         ap.error("gen0 needs --ids or --ids-file")
-    {"gen0": cmd_gen0, "llm": cmd_llm, "gen1": cmd_gen1, "manifest": cmd_manifest}[a.cmd](a)
+    {"gen0": cmd_gen0, "llm": cmd_llm, "gen1": cmd_gen1, "manifest": cmd_manifest, "check-errors": cmd_check_errors}[a.cmd](a)
 
 
 if __name__ == "__main__":

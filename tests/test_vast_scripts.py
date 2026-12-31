@@ -147,7 +147,17 @@ def test_pilot_needs_the_locked_protocol(box):
     rc, out, calls = box.sh("vast/pilot.sh", "gen1")
     assert rc == 0, out
     assert sum("gen1 --out runs/p1/" in c for c in calls) == 6
+    staged = [c for c in calls if "run_staged.py" in c]
+    assert "check-errors" in staged[0] and staged[0].count("--out") == 6 and "--allow" not in staged[0]
     assert "PILOT_DONE gen1" in (box.root / "status/pilot.DONE").read_text(encoding="utf-8")
+
+
+def test_pilot_stops_before_gen1_when_too_many_agent_errors(box):
+    box.protocol.write_text("**Trạng thái: KHÓA**\n", encoding="utf-8", newline="\n"); box.git("commit", "-qam", "lock")
+    rc, _, calls = box.sh("vast/pilot.sh", "llm", "gen1", FAIL_ON="check-errors")
+    assert rc != 0 and box.status() == ["pilot.FAILED"] and any("run_staged.py llm" in c for c in calls) and not any("gen1" in c for c in calls)
+    rc, _, calls = box.sh("vast/pilot.sh", "gen1", ALLOW_AGENT_ERRORS="1")
+    assert rc == 0 and any("check-errors" in c and c.endswith("--allow") for c in calls) and sum("gen1 --out" in c for c in calls) == 6
 
 
 def test_fetch_checks_the_disk_of_the_machine_not_the_quota(box):
