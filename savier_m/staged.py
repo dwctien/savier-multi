@@ -2,7 +2,8 @@
 
     gen0  (1 GPU)   A = G(P0), I0 = G(P_ct), optional refs-only = G(P_ct, refs)      -> <pid>/stage0.json
     llm   (2 GPU)   Curator -> Observer(I0) -> Refiner -> P1   (Mistral bf16, device_map="auto")  -> <pid>/stage1.json
-    gen1  (1 GPU)   I1 = G(P1, refs) if actions else I0                              -> <pid>/unit.json, savier.json
+    gen1  (1 GPU)   I1 = G(P1, refs); without actions P1 = P_ct, so I1 = G(P_ct, refs); I0 only if there are
+                    neither actions nor refs                                     -> <pid>/unit.json, savier.json
 
 Every stage calls the SAME functions as savier.pipeline.run() in the same order and with the same arguments, so for a
 deterministic LLM and generator the units equal those of run() (tests/test_staged.py checks this with fakes).
@@ -25,6 +26,13 @@ def _write(p: Path, d: dict) -> None:
     tmp = p.with_suffix(p.suffix + ".tmp")
     tmp.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
     tmp.replace(p)                                                   # atomic: a killed job never leaves half a file
+
+
+def llm_flags(rows: list[dict]) -> list[dict]:
+    """Agent calls whose reply was salvaged (_truncated) or failed (_error). A log only: nothing reads it to decide anything.
+    _truncated is set for every reply that repair_truncated() had to salvage, cut off at the token cap or malformed otherwise."""
+    return [{"agent": r["agent"], "step": r["step"], "flag": k, "detail": str(r["reply"][k])[:300]}
+            for r in rows if isinstance(r["reply"], dict) for k in ("_truncated", "_error") if k in r["reply"]]
 
 
 def stage_gen0(gen, prompts: dict, ids: list[str], ct_dir, out_dir, seed: int = 5000, refs_dir=None,
@@ -68,7 +76,8 @@ def stage_llm(llm, prompts: dict, ids: list[str], wiki: dict, out_dir, contracts
         actions = gap["repair_actions"]
         p1 = build_P1(p_ct, p0, actions, cards["prompt_preservation"], gap["drop_phrases"])
         tr.log(pid, "P1", "prompt", "(P1 = P0 verbatim + trimmed expansion + Keep clause + <=3 actions; no negative prompt)", "", {"P1": p1})
-        _write(d / "stage1.json", {"P1": p1, "cards": cards, "report_I0": rep0, "gap": gap, "actions": actions, "noop": not actions})
+        _write(d / "stage1.json", {"P1": p1, "cards": cards, "report_I0": rep0, "gap": gap, "actions": actions, "noop": not actions,
+                                   "llm_flags": llm_flags([r for r in tr.rows if r["prompt_id"] == pid])})
         _write(tf, {"rows": tr.rows})
         write_transcript(tr, out_dir / "transcript.md")
 
@@ -83,7 +92,7 @@ def stage_gen1(gen, ids: list[str], out_dir, refs_dir=None, text_only_arm: bool 
         s0, s1 = _read(d / "stage0.json"), _read(d / "stage1.json")
         seed, p1, actions = s0["seed"], s1["P1"], s1["actions"]
         refs = reference_images(refs_dir, pid)
-        i1 = gen.generate(p1, seed, d / "I1.png", refs=refs) if actions else s0["images"]["I0"]
+        i1 = gen.generate(p1, seed, d / "I1.png", refs=refs) if (actions or refs) else s0["images"]["I0"]   # as in run()
         images = {"A": s0["images"]["A"], "I0": s0["images"]["I0"], "I1": i1}
         if text_only_arm and actions:
             images["I1_text_only"] = gen.generate(p1, seed, d / "I1_text_only.png")

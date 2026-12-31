@@ -66,7 +66,8 @@ Each check encodes a failure that was observed in development, not a hypothetica
 | R | `drop_phrases` must occur verbatim in the expansion and never in P0 | the Culture-TRIP expansion pushed áo dài prompts toward qipao on both generators |
 | P1 | the Keep clause lists the Preservation Card's supporting objects | reference conditioning dropped the "school gate" and the "tray" the prompt asked for |
 
-If R produces no valid action the module is a **no-op** and I1 = I0; the no-op rate is reported.
+If R produces no valid action the module is a **no-op**: P1 = P_ct and the reference photographs are still applied
+(I1 = I0 only when there are no references either). The no-op rate is reported.
 
 ## Evaluation protocol
 
