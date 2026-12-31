@@ -40,6 +40,19 @@ Những gì đã biết, cập nhật khi có kết quả mới. Mỗi mục ghi
 - File `.fp16.safetensors` của SDXL base trùng từng bit với file fp32 ép xuống fp16 (cách paper nạp) trên **mẫu** 36 tensor
   của unet, text_encoder, text_encoder_2; tên tensor và shape khớp toàn bộ. Kiểm toàn bộ: `scripts/check_sdxl_fp16.py` [chưa chạy; không cần cho Phase 1 vì chạy fp32 trên vast].
 
+### Đối chiếu với ảnh và văn bản của paper (SDXL, S001–S010, seed 5000; ngưỡng đặt trước lần so đầu)
+Số đo: r = median tỉ số giữa sai khác của ảnh sinh lại so với ảnh paper và sai khác A–I0 của chính paper (Tốt ≤ 0,10; Chấp nhận ≤ 0,30).
+- **Lần 1 không qua phần generator** (rA 0,493; rI 0,460; 4/10 prompt có dA/s > 0,60). Đường sinh SDXL của repo khi đó khác SAVIER
+  `a29636d` ở ba điểm: guidance 5.0 thay vì 6.5; prompt ngắn (≤ 75 token CLIP) cũng qua compel thay vì đưa thẳng văn bản; cách đệm
+  embedding rỗng cho prompt dài.
+- **Lần 2 qua phần generator, mức Tốt** (rA 0,045; rI 0,058; 0/10 prompt > 0,60), sau khi đồng bộ `savier/generators.py` và phiên bản
+  thư viện với `a29636d`. Code và phiên bản đổi cùng lúc nên chưa tách được phần đóng góp của từng thay đổi.
+- **Phần LLM, lần 2** (Mistral trên chính I0 của paper): cấu trúc đầu ra 10/10, noop trùng 10/10, nhưng P1 và actions trùng 0/10 và
+  median Jaccard của identity cue 0,42, **dưới ngưỡng 0,50** (lần 1: 0,75, với bộ phiên bản khác). Văn bản agent ở môi trường này không
+  tái lập được văn bản của paper; thí nghiệm sau phải ghi điều này như một giới hạn.
+- Phạm vi: chỉ A và I0, 10 prompt, một seed. **Chưa phủ nhánh có ảnh tham chiếu** (refs-only, I1). Lần 2 được so sau khi đã biết kết quả
+  lần 1. Bằng chứng: `runs/parity/report.md`, `runs/parity/v2/report.md` (không commit); commit chạy lần 2: `3bd3ba8` cộng torchvision 0.21.0.
+
 ## Chưa có bằng chứng (giả thuyết, từ `docs/review.md`)
 Trạng thái: tất cả **chưa kiểm**. Pilot Phase 1 (dev15 × 2 generator × 3 seed) được thiết kế để kiểm chúng.
 - **H1 Ngân sách**: nhiều thực thể chia nhau token và slot ảnh tham chiếu → điểm theo thực thể giảm khi số thực thể tăng.
