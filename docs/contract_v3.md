@@ -7,6 +7,10 @@ Chỉ dùng để **đánh giá**, không dùng lúc inference. Phải duyệt v
 C008 và C019 được viết lại còn 4 thực thể ngày 2027-01-01. File đóng băng ở trên giữ câu cũ (dùng cho P1-pilot); contract nháp cho câu mới ở
 `data/multi/contracts_v3_c008_c019_draft.json` (`scripts/build_contracts_v3_revised.py`), chưa duyệt.
 
+35 prompt còn lại: `data/multi/contracts_v3_test35_draft.json` (`scripts/build_contracts_v3_test35.py`, đang soạn; prompt chưa có nằm trong `missing`).
+Trang duyệt chung với C008 và C019: `python -X utf8 scripts/review_contracts_html.py --split test35`. Trang Wikipedia cho Curator được chốt theo tên thực thể
+trước khi viết contract (`data/multi/wiki_pages_test35.json`). Thống kê các file contract: `scripts/contract_stats.py`.
+
 ## Khác v2
 v2 có một thực thể cho mỗi prompt. v3 tách prompt thành nhiều thực thể, mỗi thực thể có cue riêng, rồi thêm
 quan hệ (ai mặc/cầm/chơi gì, cái gì ở đâu), kiểm tra rò rỉ thuộc tính và vài sự kiện không văn hóa của P0.

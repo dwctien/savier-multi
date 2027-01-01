@@ -1,22 +1,29 @@
 """Build a local HTML page for reviewing draft v3 contracts.
 
-    python -X utf8 scripts/review_contracts_html.py      # -> data/multi/review_contracts_v3.html (gitignored)
+    python -X utf8 scripts/review_contracts_html.py                 # dev15  -> data/multi/review_contracts_v3.html (gitignored)
+    python -X utf8 scripts/review_contracts_html.py --split test35  # test35 + C008/C019 -> data/multi/review_contracts_v3_test35.html
 
 Open the page in Chrome/Edge, review, then "Tải review JSON" and save it as
 data/multi/contracts_v3_dev15_review.json. `python -X utf8 scripts/build_contracts_v3.py` applies it.
+The test35 page lists the prompts with unverified sources first and exports contracts_v3_test35_review.json.
 The page deliberately shows no reference images: cues must come from sources and cultural knowledge.
 """
 from __future__ import annotations
 
+import argparse
 import hashlib
 import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-DRAFT = ROOT / "data/multi/contracts_v3_dev15_draft.json"
-REVIEW = ROOT / "data/multi/contracts_v3_dev15_review.json"
-OUT = ROOT / "data/multi/review_contracts_v3.html"
-WEAK = ["C005", "C010", "C019", "C021", "C043", "C044"]
+M = ROOT / "data/multi"
+# drafts shown on the page, file exported by it, page, browser storage key (one per page, so saved progress never mixes)
+SPLITS = {
+    "dev15": dict(drafts=["contracts_v3_dev15_draft.json"], review="contracts_v3_dev15_review.json", out="review_contracts_v3.html",
+                  key="savier_multi_contract_v3_review_v1", title="dev15", weak=["C005", "C010", "C019", "C021", "C043", "C044"]),
+    "test35": dict(drafts=["contracts_v3_c008_c019_draft.json", "contracts_v3_test35_draft.json"], review="contracts_v3_test35_review.json",
+                   out="review_contracts_v3_test35.html", key="savier_multi_contract_v3_review_test35_v1", title="test35 + C008, C019", weak=None),
+}
 
 HTML = r"""<!doctype html>
 <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -58,7 +65,7 @@ textarea{width:100%;min-height:34px;padding:4px 6px;border:1px solid var(--line)
 @media (max-width:700px){.row{grid-template-columns:1fr 1fr}.row textarea{grid-column:1/-1}}
 </style></head><body>
 <header>
- <h1>Duyệt contract v3 · dev15</h1>
+ <h1>Duyệt contract v3 · __TITLE__</h1>
  <label>Người duyệt <input type="text" id="reviewer" placeholder="tên của bạn" size="14"></label>
  <span class="prog" id="prog"></span>
  <select id="filter"><option value="all">Tất cả</option><option value="todo">Chưa duyệt</option><option value="weak">Nguồn yếu</option></select>
@@ -77,13 +84,13 @@ textarea{width:100%;min-height:34px;padding:4px 6px;border:1px solid var(--line)
 <li><b>Ô "chưa có nguồn"</b> (cạnh link nguồn của cue): tick nếu nguồn không xác nhận đặc điểm đó. Cue vẫn tính điểm, nhưng có thêm bản điểm *-sv bỏ các cue này để kiểm độ nhạy.</li>
 <li>Mỗi mục chỉ có 4 lựa chọn: giữ, sửa câu, đổi mức/loại, hoặc xóa. Thẻ <span class="tag v2">v2</span> = đã duyệt ở bộ simple, chỉ cần lướt.</li>
 <li><b>Không</b> duyệt theo ảnh tham chiếu hay ảnh sinh. Ghi lý do thay đổi vào ô cuối mỗi prompt. Tick "Đã duyệt" khi xong prompt.</li>
-<li>Tiến độ tự lưu trong trình duyệt này. Xong thì bấm <b>Tải review JSON</b>, lưu thành <code>data/multi/contracts_v3_dev15_review.json</code>.</li>
+<li>Tiến độ tự lưu trong trình duyệt này. Xong thì bấm <b>Tải review JSON</b>, lưu thành <code>data/multi/__REVIEW__</code>.</li>
 </ul></details>
 <div id="list"></div>
 </main><div id="toast"></div>
 <script>
 const DATA = __DATA__, WEAK = __WEAK__, PREV = __PREV__, PREV_SIG = __PREV_SIG__;
-const KEY = "savier_multi_contract_v3_review_v1";
+const KEY = "__KEY__";
 let st = null;
 try { st = JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) { st = null; }
 // the review file on disk wins whenever it changed since this browser last loaded it (e.g. edited outside the page)
@@ -274,7 +281,7 @@ document.getElementById("filter").onchange = render;
 document.getElementById("exp").onclick = () => {
   if (!st.reviewer.trim()) { toast("Nhập tên người duyệt trước"); return; }
   const blob = new Blob([JSON.stringify(exportObj(), null, 1)], { type: "application/json" });
-  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "contracts_v3_dev15_review.json"; a.click();
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "__REVIEW__"; a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 2000);
 };
 document.getElementById("imp").onchange = async (ev) => {
@@ -283,21 +290,41 @@ document.getElementById("imp").onchange = async (ev) => {
   catch (e) { toast("File JSON không hợp lệ"); }
 };
 render();
-if (reloaded) toast("Đã nạp bản review mới từ file contracts_v3_dev15_review.json");
+if (reloaded) toast("Đã nạp bản review mới từ file __REVIEW__");
 </script></body></html>
 """
 
 
-def main() -> None:
-    draft = json.loads(DRAFT.read_text(encoding="utf-8"))
-    prev = json.loads(REVIEW.read_text(encoding="utf-8")) if REVIEW.exists() else None
-    sig = hashlib.sha1(REVIEW.read_bytes()).hexdigest()[:12] if REVIEW.exists() else ""
-    html = (HTML.replace("__DATA__", json.dumps(draft, ensure_ascii=False))
-                .replace("__WEAK__", json.dumps(WEAK))
+def has_weak(c: dict) -> bool:
+    return any(r.get("source_unverified") for e in c["entities"] for r in e["required"])
+
+
+def page(split: str) -> str:
+    cfg = SPLITS[split]
+    contracts = {}
+    for name in cfg["drafts"]:
+        contracts.update(json.loads((M / name).read_text(encoding="utf-8"))["contracts"])
+    weak = cfg["weak"]
+    if weak is None:                                     # weak sources first, prompt order kept inside each group
+        weak = [p for p in sorted(contracts) if has_weak(contracts[p])]
+        contracts = {p: contracts[p] for p in weak + [p for p in sorted(contracts) if p not in weak]}
+    review = M / cfg["review"]
+    prev = json.loads(review.read_text(encoding="utf-8")) if review.exists() else None
+    sig = hashlib.sha1(review.read_bytes()).hexdigest()[:12] if prev else ""
+    return (HTML.replace("__TITLE__", cfg["title"]).replace("__KEY__", cfg["key"]).replace("__REVIEW__", cfg["review"])
+                .replace("__DATA__", json.dumps({"contracts": contracts}, ensure_ascii=False))
+                .replace("__WEAK__", json.dumps(weak))
                 .replace("__PREV__", json.dumps(prev, ensure_ascii=False))
                 .replace("__PREV_SIG__", json.dumps(sig)))
-    OUT.write_text(html, encoding="utf-8")
-    print("wrote", OUT, "(prefilled from existing review)" if prev else "")
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--split", choices=SPLITS, default="dev15")
+    split = ap.parse_args().split
+    out = M / SPLITS[split]["out"]
+    out.write_text(page(split), encoding="utf-8")
+    print("wrote", out, "(prefilled from existing review)" if (M / SPLITS[split]["review"]).exists() else "")
 
 
 if __name__ == "__main__":
