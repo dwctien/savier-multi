@@ -1,6 +1,7 @@
 """Judges for contract-v3 questions: one image + one statement -> YES / PARTIAL / NO (1 / 0.5 / 0).
 
   QwenJudge   Qwen2.5-VL-7B-Instruct, same model and answer format as scripts/eval_metrics.py (needs GPU).
+  Qwen3VLJudge  Qwen3-VL-8B-Instruct, second judge, same questions and answer format (needs GPU).
   LabelJudge  answers read from a labels file (human labels or a second judge's output), same key format.
   MockJudge   deterministic pseudo-random answers, only for testing the pipeline on CPU.
 
@@ -40,13 +41,14 @@ def parse(ans: str) -> float:
 
 class QwenJudge:
     name = "Qwen/Qwen2.5-VL-7B-Instruct"
+    arch = "Qwen2_5_VLForConditionalGeneration"
 
     def __init__(self, model_id: str = name, device: str = "cuda:0"):
         import torch
-        from transformers import AutoProcessor, Qwen2_5_VLForConditionalGeneration
+        import transformers
         self.torch, self.name = torch, model_id
-        self.model = Qwen2_5_VLForConditionalGeneration.from_pretrained(model_id, torch_dtype=torch.bfloat16, device_map=device)
-        self.proc = AutoProcessor.from_pretrained(model_id)
+        self.model = getattr(transformers, self.arch).from_pretrained(model_id, torch_dtype=torch.bfloat16, device_map=device)
+        self.proc = transformers.AutoProcessor.from_pretrained(model_id)
         self.calls = 0
 
     def __call__(self, image: str, kind: str, statement: str, key: str = "") -> tuple[float, str]:
@@ -60,6 +62,14 @@ class QwenJudge:
         ans = self.proc.batch_decode(out[:, inputs["input_ids"].shape[1]:], skip_special_tokens=True)[0]
         self.calls += 1
         return parse(ans), ans.strip()
+
+
+class Qwen3VLJudge(QwenJudge):
+    name = "Qwen/Qwen3-VL-8B-Instruct"
+    arch = "Qwen3VLForConditionalGeneration"
+
+    def __init__(self, model_id: str = name, device: str = "cuda:0"):
+        super().__init__(model_id, device)
 
 
 class LabelJudge:

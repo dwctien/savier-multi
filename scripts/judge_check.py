@@ -114,8 +114,9 @@ def agreement(pairs: list[tuple[bool, bool]]) -> dict:
             "hand_yes": ph, "judge_yes": pj}
 
 
-def compare(metrics: Path, labels: Path | None = None) -> dict:
-    """Agreement per question kind and the pass/fail of the gate. ValueError if the labels are incomplete or belong to another sample."""
+def compare(metrics: Path, labels: Path | None = None, judge: dict[str, float] | None = None) -> dict:
+    """Agreement per question kind and the pass/fail of the gate. judge: label key -> score of another judge (default: the answers
+    in raw_judge.json). ValueError if the labels are incomplete or belong to another sample."""
     out = folder(metrics); s = _json(out / "sample.json"); lab = _json(labels or out / "labels.json")
     if lab.get("id") != s["id"]:
         raise ValueError(f"labels belong to sample {lab.get('id')}, not {s['id']}")
@@ -123,7 +124,8 @@ def compare(metrics: Path, labels: Path | None = None) -> dict:
     missing = [i for i in range(len(s["items"])) if ans.get(i) not in Y]
     if missing:
         raise ValueError(f"{len(missing)} of {len(s['items'])} questions have no label")
-    judge = {q["label_key"]: q["y"] for q in _json(Path(metrics) / "raw_judge.json")}
+    if judge is None:
+        judge = {q["label_key"]: q["y"] for q in _json(Path(metrics) / "raw_judge.json")}
     by = defaultdict(list)
     for i, it in enumerate(s["items"]):
         by[it["kind"]].append((ans[i] == "YES", judge[it["key"]] == Y["YES"]))
