@@ -1,0 +1,388 @@
+{
+ "note": "Trang Wikipedia cho Curator, chọn theo TÊN thực thể (không đọc contract). Lấy ngày 2027-01-02. Nội dung CC BY-SA 4.0.",
+ "pages": {
+  "C002": {
+   "áo bà ba": {
+    "url": "https://vi.wikipedia.org/wiki/%C3%81o_b%C3%A0_ba"
+   },
+   "khăn rằn": {
+    "url": "https://vi.wikipedia.org/wiki/Kh%C4%83n_r%E1%BA%B1n"
+   },
+   "chợ nổi": {
+    "url": "https://vi.wikipedia.org/wiki/Ch%E1%BB%A3_n%E1%BB%95i"
+   }
+  },
+  "C003": {
+   "múa rối nước": {
+    "url": "https://vi.wikipedia.org/wiki/M%C3%BAa_r%E1%BB%91i_n%C6%B0%E1%BB%9Bc"
+   },
+   "rối gỗ": {
+    "url": "https://vi.wikipedia.org/wiki/Con_r%E1%BB%91i"
+   },
+   "thủy đình": {
+    "url": null,
+    "reason": "không có bài riêng"
+   }
+  },
+  "C004": {
+   "váy xòe thổ cẩm H'Mông": {
+    "url": "https://vi.wikipedia.org/wiki/Ng%C6%B0%E1%BB%9Di_H%27mong"
+   },
+   "cao nguyên đá Đồng Văn": {
+    "url": "https://vi.wikipedia.org/wiki/Cao_nguy%C3%AAn_%C4%91%C3%A1_%C4%90%E1%BB%93ng_V%C4%83n"
+   }
+  },
+  "C006": {
+   "bánh chưng": {
+    "url": "https://vi.wikipedia.org/wiki/B%C3%A1nh_ch%C6%B0ng"
+   },
+   "Tết Nguyên Đán": {
+    "url": "https://vi.wikipedia.org/wiki/T%E1%BA%BFt_Nguy%C3%AAn_%C4%90%C3%A1n"
+   },
+   "cành đào": {
+    "url": "https://vi.wikipedia.org/wiki/%C4%90%C3%A0o"
+   },
+   "mâm ngũ quả": {
+    "url": "https://vi.wikipedia.org/wiki/M%C3%A2m_ng%C5%A9_qu%E1%BA%A3"
+   }
+  },
+  "C007": {
+   "ruộng bậc thang Mù Cang Chải": {
+    "url": "https://vi.wikipedia.org/wiki/Ru%E1%BB%99ng_b%E1%BA%ADc_thang_M%C3%B9_Cang_Ch%E1%BA%A3i"
+   },
+   "liềm gặt lúa": {
+    "url": "https://vi.wikipedia.org/wiki/Li%E1%BB%81m"
+   },
+   "bó lúa": {
+    "url": null,
+    "reason": "không có bài riêng ('Lúa' là bài về cây)"
+   }
+  },
+  "C009": {
+   "cốm": {
+    "url": "https://vi.wikipedia.org/wiki/C%E1%BB%91m"
+   },
+   "gói lá sen": {
+    "url": null,
+    "reason": "không có bài riêng ('Sen hồng' là bài về cây)"
+   },
+   "cối đá chày gỗ": {
+    "url": "https://vi.wikipedia.org/wiki/Ch%C3%A0y_c%E1%BB%91i"
+   },
+   "rơm nếp": {
+    "url": "https://vi.wikipedia.org/wiki/R%C6%A1m"
+   }
+  },
+  "C011": {
+   "đờn ca tài tử": {
+    "url": "https://vi.wikipedia.org/wiki/%C4%90%E1%BB%9Dn_ca_t%C3%A0i_t%E1%BB%AD_Nam_B%E1%BB%99"
+   },
+   "đàn kìm": {
+    "url": "https://vi.wikipedia.org/wiki/%C4%90%C3%A0n_nguy%E1%BB%87t"
+   },
+   "đàn cò": {
+    "url": "https://vi.wikipedia.org/wiki/%C4%90%C3%A0n_nh%E1%BB%8B"
+   },
+   "vườn cây trái miệt vườn": {
+    "url": "https://vi.wikipedia.org/wiki/V%C6%B0%E1%BB%9Dn_c%C3%A2y_%C4%83n_tr%C3%A1i"
+   }
+  },
+  "C014": {
+   "áo dài": {
+    "url": "https://vi.wikipedia.org/wiki/%C3%81o_d%C3%A0i"
+   },
+   "xe đạp": {
+    "url": "https://vi.wikipedia.org/wiki/Xe_%C4%91%E1%BA%A1p"
+   },
+   "hàng cây phượng": {
+    "url": "https://vi.wikipedia.org/wiki/Ph%C6%B0%E1%BB%A3ng_v%C4%A9"
+   }
+  },
+  "C015": {
+   "lễ ăn hỏi": {
+    "url": "https://vi.wikipedia.org/wiki/L%E1%BB%85_%C4%83n_h%E1%BB%8Fi"
+   },
+   "tráp sơn đỏ trầu cau": {
+    "url": null,
+    "reason": "không có bài riêng"
+   },
+   "bánh phu thê": {
+    "url": "https://vi.wikipedia.org/wiki/B%C3%A1nh_phu_th%C3%AA"
+   }
+  },
+  "C016": {
+   "hát bội": {
+    "url": "https://vi.wikipedia.org/wiki/Tu%E1%BB%93ng"
+   },
+   "vẽ mặt tuồng": {
+    "url": null,
+    "reason": "không có bài riêng; được nhắc trong bài Tuồng (đã lấy)"
+   },
+   "đình làng": {
+    "url": "https://vi.wikipedia.org/wiki/%C4%90%C3%ACnh"
+   },
+   "trống chầu": {
+    "url": null,
+    "reason": "'Trống chầu' là trang định hướng; không có bài riêng"
+   }
+  },
+  "C017": {
+   "mì Quảng": {
+    "url": "https://vi.wikipedia.org/wiki/M%C3%AC_Qu%E1%BA%A3ng"
+   },
+   "bánh tráng mè": {
+    "url": "https://vi.wikipedia.org/wiki/B%C3%A1nh_tr%C3%A1ng"
+   },
+   "quán ăn bình dân": {
+    "url": null,
+    "reason": "không có bài riêng"
+   }
+  },
+  "C018": {
+   "đồi chè": {
+    "url": "https://vi.wikipedia.org/wiki/Tr%C3%A0_%28th%E1%BB%B1c_v%E1%BA%ADt%29"
+   },
+   "hái chè": {
+    "url": null,
+    "reason": "không có bài riêng"
+   },
+   "sọt tre": {
+    "url": "https://vi.wikipedia.org/wiki/G%C3%B9i"
+   },
+   "trang phục truyền thống H'Mông": {
+    "url": "https://vi.wikipedia.org/wiki/Ng%C6%B0%E1%BB%9Di_H%27mong"
+   }
+  },
+  "C020": {
+   "bánh tét": {
+    "url": "https://vi.wikipedia.org/wiki/B%C3%A1nh_t%C3%A9t"
+   },
+   "nhân đậu xanh thịt mỡ": {
+    "url": null,
+    "reason": "không có bài riêng; được nhắc trong bài Bánh tét (đã lấy)"
+   }
+  },
+  "C022": {
+   "đàn t'rưng": {
+    "url": "https://vi.wikipedia.org/wiki/T%27r%C6%B0ng"
+   },
+   "trang phục thổ cẩm Gia Rai": {
+    "url": "https://vi.wikipedia.org/wiki/Ng%C6%B0%E1%BB%9Di_Gia_Rai"
+   }
+  },
+  "C023": {
+   "nước mắm Phú Quốc": {
+    "url": "https://vi.wikipedia.org/wiki/N%C6%B0%E1%BB%9Bc_m%E1%BA%AFm_Ph%C3%BA_Qu%E1%BB%91c"
+   },
+   "thùng gỗ ủ chượp": {
+    "url": null,
+    "reason": "không có bài riêng"
+   },
+   "biển đảo Phú Quốc": {
+    "url": "https://vi.wikipedia.org/wiki/Ph%C3%BA_Qu%E1%BB%91c"
+   }
+  },
+  "C024": {
+   "làm gốm": {
+    "url": "https://vi.wikipedia.org/wiki/G%E1%BB%91m"
+   },
+   "lò bầu gạch cổ": {
+    "url": null,
+    "reason": "không có bài riêng"
+   }
+  },
+  "C026": {
+   "cải lương": {
+    "url": "https://vi.wikipedia.org/wiki/C%E1%BA%A3i_l%C6%B0%C6%A1ng"
+   },
+   "phục trang cải lương": {
+    "url": null,
+    "reason": "không có bài riêng"
+   },
+   "mão hoa cải lương": {
+    "url": null,
+    "reason": "không có bài riêng"
+   }
+  },
+  "C027": {
+   "làng hương": {
+    "url": null,
+    "reason": "không có bài riêng"
+   },
+   "bó chân hương": {
+    "url": "https://vi.wikipedia.org/wiki/H%C6%B0%C6%A1ng_%28t%E1%BA%BF_l%E1%BB%85%29"
+   }
+  },
+  "C028": {
+   "ruộng muối": {
+    "url": "https://vi.wikipedia.org/wiki/Ru%E1%BB%99ng_mu%E1%BB%91i"
+   },
+   "cào muối gỗ": {
+    "url": null,
+    "reason": "không có bài riêng"
+   },
+   "ụ muối": {
+    "url": null,
+    "reason": "không có bài riêng"
+   }
+  },
+  "C029": {
+   "áo dài nam": {
+    "url": "https://vi.wikipedia.org/wiki/%C3%81o_d%C3%A0i"
+   },
+   "khăn xếp": {
+    "url": "https://vi.wikipedia.org/wiki/Kh%C4%83n_v%E1%BA%A5n"
+   },
+   "đàn bầu": {
+    "url": "https://vi.wikipedia.org/wiki/%C4%90%C3%A0n_b%E1%BA%A7u"
+   }
+  },
+  "C030": {
+   "cầu Long Biên": {
+    "url": "https://vi.wikipedia.org/wiki/C%E1%BA%A7u_Long_Bi%C3%AAn"
+   },
+   "sông Hồng": {
+    "url": "https://vi.wikipedia.org/wiki/S%C3%B4ng_H%E1%BB%93ng"
+   }
+  },
+  "C031": {
+   "tranh Hàng Trống": {
+    "url": "https://vi.wikipedia.org/wiki/Tranh_H%C3%A0ng_Tr%E1%BB%91ng"
+   },
+   "tranh Ngũ Hổ": {
+    "url": null,
+    "reason": "không có bài riêng"
+   },
+   "tô màu bút lông": {
+    "url": "https://vi.wikipedia.org/wiki/B%C3%BAt_l%C3%B4ng"
+   }
+  },
+  "C032": {
+   "nón lá": {
+    "url": "https://vi.wikipedia.org/wiki/N%C3%B3n_l%C3%A1"
+   },
+   "gánh hàng rong": {
+    "url": "https://vi.wikipedia.org/wiki/G%C3%A1nh_h%C3%A0ng_rong"
+   }
+  },
+  "C034": {
+   "bánh mì": {
+    "url": "https://vi.wikipedia.org/wiki/B%C3%A1nh_m%C3%AC_Vi%E1%BB%87t_Nam"
+   },
+   "xe đẩy bán hàng rong": {
+    "url": "https://vi.wikipedia.org/wiki/Ng%C6%B0%E1%BB%9Di_b%C3%A1n_h%C3%A0ng_rong"
+   }
+  },
+  "C035": {
+   "đèn lồng lụa Hội An": {
+    "url": "https://vi.wikipedia.org/wiki/%C4%90%C3%A8n_l%E1%BB%93ng"
+   },
+   "phố cổ Hội An": {
+    "url": "https://vi.wikipedia.org/wiki/Ph%E1%BB%91_c%E1%BB%95_H%E1%BB%99i_An"
+   }
+  },
+  "C036": {
+   "cồng chiêng Tây Nguyên": {
+    "url": "https://vi.wikipedia.org/wiki/Kh%C3%B4ng_gian_v%C4%83n_h%C3%B3a_C%E1%BB%93ng_chi%C3%AAng_T%C3%A2y_Nguy%C3%AAn"
+   },
+   "nhà rông Tây Nguyên": {
+    "url": "https://vi.wikipedia.org/wiki/Nh%C3%A0_r%C3%B4ng"
+   }
+  },
+  "C037": {
+   "đèn ông sao": {
+    "url": null,
+    "reason": "không có bài riêng"
+   },
+   "Tết Trung Thu": {
+    "url": "https://vi.wikipedia.org/wiki/T%E1%BA%BFt_Trung_thu"
+   }
+  },
+  "C040": {
+   "áo dài cô dâu chú rể": {
+    "url": "https://vi.wikipedia.org/wiki/%C3%81o_d%C3%A0i"
+   },
+   "mâm quả phủ khăn đỏ": {
+    "url": null,
+    "reason": "không có bài riêng"
+   },
+   "lễ ăn hỏi": {
+    "url": "https://vi.wikipedia.org/wiki/L%E1%BB%85_%C4%83n_h%E1%BB%8Fi"
+   }
+  },
+  "C041": {
+   "chèo thuyền thúng": {
+    "url": "https://vi.wikipedia.org/wiki/Thuy%E1%BB%81n_th%C3%BAng"
+   },
+   "làng chài": {
+    "url": null,
+    "reason": "không có bài riêng"
+   }
+  },
+  "C045": {
+   "bao lì xì đỏ": {
+    "url": "https://vi.wikipedia.org/wiki/L%C3%AC_x%C3%AC"
+   },
+   "chúc Tết": {
+    "url": null,
+    "reason": "không có bài riêng"
+   },
+   "Tết Nguyên Đán": {
+    "url": "https://vi.wikipedia.org/wiki/T%E1%BA%BFt_Nguy%C3%AAn_%C4%90%C3%A1n"
+   }
+  },
+  "C046": {
+   "hát then": {
+    "url": "https://vi.wikipedia.org/wiki/H%C3%A1t_then"
+   },
+   "đàn tính": {
+    "url": "https://vi.wikipedia.org/wiki/T%C3%ADnh_t%E1%BA%A9u"
+   },
+   "áo chàm người Tày": {
+    "url": "https://vi.wikipedia.org/wiki/%C3%81o_ch%C3%A0m"
+   },
+   "nhà sàn": {
+    "url": "https://vi.wikipedia.org/wiki/Nh%C3%A0_s%C3%A0n"
+   }
+  },
+  "C047": {
+   "dệt thổ cẩm": {
+    "url": "https://vi.wikipedia.org/wiki/Th%E1%BB%95_c%E1%BA%A9m"
+   },
+   "khung cửi gỗ": {
+    "url": "https://vi.wikipedia.org/wiki/Khung_c%E1%BB%ADi"
+   },
+   "khăn piêu": {
+    "url": null,
+    "reason": "không có bài riêng"
+   }
+  },
+  "C048": {
+   "gỏi cuốn": {
+    "url": "https://vi.wikipedia.org/wiki/G%E1%BB%8Fi_cu%E1%BB%91n"
+   },
+   "bánh tráng": {
+    "url": "https://vi.wikipedia.org/wiki/B%C3%A1nh_tr%C3%A1ng"
+   },
+   "tương đen đậu phộng": {
+    "url": "https://vi.wikipedia.org/wiki/T%C6%B0%C6%A1ng_%C4%91en"
+   }
+  },
+  "C049": {
+   "áo dài": {
+    "url": "https://vi.wikipedia.org/wiki/%C3%81o_d%C3%A0i"
+   },
+   "Chùa Cầu Hội An": {
+    "url": "https://vi.wikipedia.org/wiki/Ch%C3%B9a_C%E1%BA%A7u"
+   }
+  },
+  "C050": {
+   "mâm cỗ Trung Thu": {
+    "url": "https://vi.wikipedia.org/wiki/T%E1%BA%BFt_Trung_thu"
+   },
+   "bánh nướng": {
+    "url": "https://vi.wikipedia.org/wiki/B%C3%A1nh_trung_thu"
+   }
+  }
+ }
+}
