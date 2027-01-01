@@ -177,12 +177,12 @@ def test_groups_match_the_tables_in_the_protocol():
     names = lambda pid: {e["name"]: e["text"] for e in g[pid].values()}  # noqa: E731
     assert names("C001") == {"ông đồ": True, "thư pháp mực tàu": True, "Văn Miếu - Quốc Tử Giám": False}
     budget = dict(re.findall(r"^\| (C\d{3}) \| ([^|]*→?[^|]*\d) \|$", md, re.M))
-    prompts, curated = P.load_prompts(ROOT / "data/multi/prompts_complex.json"), P._json(ROOT / "data/wiki_curated/complex_dev15.json")
+    prompts, curated = P.load_prompts(P.INPUTS / "multi/prompts_complex.json"), P._json(P.INPUTS / "wiki_curated/complex_dev15.json")
     assert set(budget) == set(g)
     for pid, cell in budget.items():                             # characters per page, in page order
         want = [int(x) for part in cell.split(" · ") for x in [re.search(r"(\d+)$", part)[1]] for _ in range(part.count(",") + 1)]
         assert list(P.passage_chars(prompts[pid], curated[pid]).values()) == want, pid
-    ref_map = P._json(ROOT / "data/multi/ref_entity_map.json")["prompts"]
+    ref_map = P._json(P.INPUTS / "multi/ref_entity_map.json")["prompts"]
     cover = re.findall(r"^\| (C\d{3}) \| (\d+) \| ([^|]+) \| (\d+)/\d+ \| (\d+)/\d+ \|", md, re.M)
     assert len(cover) == 15
     for pid, n, files, sdxl, flux in cover:                      # photos used and entities covered (contextual ones included)

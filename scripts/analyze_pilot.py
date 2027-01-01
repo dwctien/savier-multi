@@ -27,6 +27,7 @@ from pathlib import Path
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
+INPUTS = ROOT / "research/experiments/P1-pilot/inputs"      # prompts, photo map and pages as the pilot used them (C008, C019 changed later)
 sys.path[:0] = [str(ROOT), str(ROOT / "scripts")]
 
 import judge_check  # noqa: E402
@@ -71,7 +72,7 @@ def passage_chars(prompt: dict, pages: list[dict]) -> dict[str, int]:
     return {p["url"]: got.get(p["url"], 0) for p in pages}
 
 
-def entity_groups(contracts: dict, data: Path = ROOT / "data") -> dict[str, dict[str, dict]]:
+def entity_groups(contracts: dict, data: Path = INPUTS) -> dict[str, dict[str, dict]]:
     """pid -> eid -> {name, text: bool, chars, images: [files that show it]} for the direct entities."""
     prompts = load_prompts(data / "multi/prompts_complex.json"); curated = _json(data / "wiki_curated/complex_dev15.json")
     pages, refs = _json(data / "multi/wiki_pages_dev15.json")["pages"], _json(data / "multi/ref_entity_map.json")["prompts"]
@@ -93,7 +94,7 @@ def used_refs(files: list[str], gen: str) -> list[str]:
     return [Path(f.replace("\\", "/")).name for f in files][:N_REFS[gen]]
 
 
-def static_refs(contracts: dict, data: Path = ROOT / "data") -> dict[str, list[str]]:
+def static_refs(contracts: dict, data: Path = INPUTS) -> dict[str, list[str]]:
     """What reference_images() picks: the first two files by name (the map lists every file of the frozen selected/ folder)."""
     m = _json(data / "multi/ref_entity_map.json")["prompts"]
     return {pid: sorted(m[pid]["images"])[:2] for pid in contracts}

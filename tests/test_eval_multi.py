@@ -32,7 +32,7 @@ def test_dev15_contracts_valid(cs):
 
 
 def test_entities_match_prompts(cs):
-    prompts = {p["id"]: p for p in json.loads((ROOT / "data/multi/prompts_complex.json").read_text(encoding="utf-8"))}
+    prompts = {p["id"]: p for p in json.loads((ROOT / "research/experiments/P1-pilot/inputs/multi/prompts_complex.json").read_text(encoding="utf-8"))}
     for pid, c in cs.items():
         assert [e["name_vi"] for e in c["entities"]] == prompts[pid]["entities"]
 

@@ -658,7 +658,7 @@ UNVERIFIED = {
 
 
 def build() -> dict:
-    prompts = {p["id"]: p for p in json.loads((ROOT / "data/multi/prompts_complex.json").read_text(encoding="utf-8"))}
+    prompts = {p["id"]: p for p in json.loads((ROOT / "research/experiments/P1-pilot/inputs/multi/prompts_complex.json").read_text(encoding="utf-8"))}
     dev = (ROOT / "data/multi/dev15.txt").read_text(encoding="utf-8").split()
     assert sorted(S) == sorted(dev), sorted(set(dev) ^ set(S))
     out = {}
