@@ -45,9 +45,9 @@ FLUX 1 ảnh, scale 0.6). Không negative prompt. Cả 3 agent dùng một Mistr
 Ablation cho thấy **ảnh tham chiếu mang phần lớn mức tăng**; agent thêm lợi ích nhỏ (chỉ CAIRE-VN trên FLUX có ý nghĩa).
 
 ## Dữ kiện về bộ prompts_complex (50 prompt)
-2 thực thể: 19 prompt; 3: 20; 4: 9; 6: 1 (C019); 7: 1 (C008). 141 thực thể khác nhau, 39 thực thể trùng với bộ simple
-(xuất hiện ở 34/50 prompt). Expansion Culture-TRIP dài hơn (median 207 từ vs 126) và có drift (đã thấy ở C008, C019).
-Contract v3 mới có cho dev15 (`data/multi/contracts_v3_dev15.json`, đã đóng băng).
+2 thực thể: 19 prompt; 3: 20; 4: 11 (C008 và C019 viết lại còn 4 ngày 2027-01-01; câu cũ ở `research/experiments/P1-pilot/inputs/`). 136 thực thể khác nhau, 39 thực thể trùng với bộ simple
+(xuất hiện ở 34/50 prompt). Expansion Culture-TRIP dài hơn (median 207 từ vs 126) và có drift (đã thấy ở C008, C019 bản cũ; hai file này đang chờ chạy lại, code từ chối dùng).
+Contract v3 mới có cho dev15 (`data/multi/contracts_v3_dev15.json`, đã đóng băng, ứng với câu cũ của C008, C019; nháp cho câu mới: `contracts_v3_c008_c019_draft.json`).
 
 ## Quy ước nghiên cứu
 - Giữ nguyên hành vi pipeline gốc; mọi thay đổi đặt sau cờ/tham số mới hoặc module mới (ví dụ `savier_m/`), để còn so với baseline.

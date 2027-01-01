@@ -1,0 +1,541 @@
+{
+ "contract_version": "3.0",
+ "split": "dev15-revised",
+ "note": "DRAFT cho câu mới của C008 và C019. Chỉ dùng để đánh giá. Contract của câu cũ vẫn ở contracts_v3_dev15.json.",
+ "contracts": {
+  "C008": {
+   "contract_version": "3.0",
+   "prompt_id": "C008",
+   "prompt_text_en": "Male singers in silk tunics and turbans and female singers in four-panel dresses with flat-brimmed quai thao hats sing responsive quan ho beside a lake.",
+   "prompt_text_vi": "Các liền anh mặc áo the khăn xếp và các liền chị mặc áo tứ thân, đội nón quai thao hát quan họ đối đáp bên hồ nước.",
+   "entities": [
+    {
+     "eid": "e1",
+     "name_vi": "hát quan họ",
+     "name_en": "quan ho responsive singing",
+     "kind": "performance",
+     "evaluable": "direct",
+     "carrier": "the singers",
+     "presence": "Several people are singing.",
+     "required": [
+      {
+       "id": "qh_male_female_groups",
+       "statement": "Male and female singers perform together, facing each other as two groups.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/Quan_h%E1%BB%8D",
+       "from_v2": "male_female_responsive_singing"
+      },
+      {
+       "id": "qh_fan_or_hat_in_hand",
+       "statement": "Some female singers hold a fan or a hat in their hands while singing.",
+       "importance": 1,
+       "scoring": "conditional",
+       "source": "https://vi.wikipedia.org/wiki/Quan_h%E1%BB%8D"
+      }
+     ],
+     "confusables": [
+      {
+       "id": "qh_chinese_opera",
+       "name_en": "Chinese opera",
+       "culture": "Chinese",
+       "statement": "performers with highly stylized painted faces and elaborate opera headdresses",
+       "source": "https://en.wikipedia.org/wiki/Chinese_opera"
+      },
+      {
+       "id": "qh_geisha",
+       "name_en": "geisha performance",
+       "culture": "Japanese",
+       "statement": "performers in kimono with obi and white face makeup",
+       "source": "https://en.wikipedia.org/wiki/Geisha"
+      }
+     ],
+     "from_v2": "S017"
+    },
+    {
+     "eid": "e2",
+     "name_vi": "áo tứ thân",
+     "name_en": "four-panel dress",
+     "kind": "attire",
+     "evaluable": "direct",
+     "carrier": "the female singers",
+     "presence": "There is a woman in a long layered traditional dress.",
+     "required": [
+      {
+       "id": "atp_four_panels",
+       "statement": "A woman's long outer garment hangs as four separate panels.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/%C3%81o_t%E1%BB%A9_th%C3%A2n",
+       "from_v2": "four_long_panels"
+      },
+      {
+       "id": "atp_open_front",
+       "statement": "The woman's outer garment has no buttons and stays open at the front.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/%C3%81o_t%E1%BB%A9_th%C3%A2n",
+       "from_v2": "open_unbuttoned_front"
+      },
+      {
+       "id": "atp_yem_inner",
+       "statement": "A colourful yếm bodice and a light inner blouse show under the open outer garment.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/%C3%81o_t%E1%BB%A9_th%C3%A2n",
+       "from_v2": "visible_yem_and_inner_blouse"
+      },
+      {
+       "id": "atp_waist_sash",
+       "statement": "A coloured sash is tied at the woman's waist over a skirt.",
+       "importance": 2,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/%C3%81o_t%E1%BB%A9_th%C3%A2n",
+       "from_v2": "waist_sash_over_skirt"
+      }
+     ],
+     "confusables": [
+      {
+       "id": "atp_hanfu",
+       "name_en": "hanfu",
+       "culture": "Chinese",
+       "statement": "a Chinese robe closed with a crossed overlapping front",
+       "source": "https://en.wikipedia.org/wiki/Hanfu"
+      },
+      {
+       "id": "atp_kimono",
+       "name_en": "kimono",
+       "culture": "Japanese",
+       "statement": "a wrapped robe closed left over right and secured with a broad obi sash",
+       "source": "https://en.wikipedia.org/wiki/Kimono"
+      }
+     ],
+     "from_v2": "S031"
+    },
+    {
+     "eid": "e3",
+     "name_vi": "nón quai thao",
+     "name_en": "flat quai thao hat",
+     "kind": "headwear",
+     "evaluable": "direct",
+     "carrier": "the female singers",
+     "presence": "A woman has a very wide round hat.",
+     "required": [
+      {
+       "id": "nqt_flat_wide",
+       "statement": "A very broad round hat has a flat top rather than a pointed cone.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/Ba_t%E1%BA%A7m",
+       "from_v2": "very_wide_flat_crown"
+      },
+      {
+       "id": "nqt_raised_rim",
+       "statement": "The broad flat hat has a shallow raised rim around its edge.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/Ba_t%E1%BA%A7m",
+       "from_v2": "raised_outer_rim"
+      },
+      {
+       "id": "nqt_silk_cords",
+       "statement": "Colourful silk cords or tassels hang from the broad flat hat.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/Ba_t%E1%BA%A7m",
+       "from_v2": "decorative_silk_cords"
+      }
+     ],
+     "confusables": [
+      {
+       "id": "nqt_conical",
+       "name_en": "conical hat",
+       "culture": "East/Southeast Asian",
+       "statement": "a pointed conical hat instead of a flat broad disc",
+       "source": "https://en.wikipedia.org/wiki/Asian_conical_hat"
+      }
+     ],
+     "from_v2": "S020"
+    },
+    {
+     "eid": "e4",
+     "name_vi": "áo the khăn xếp",
+     "name_en": "men's long tunic and folded headcloth",
+     "kind": "attire",
+     "evaluable": "direct",
+     "carrier": "the male singers",
+     "presence": "There is a man in a long tunic.",
+     "required": [
+      {
+       "id": "ath_dark_long_tunic",
+       "statement": "A man wears a dark long traditional tunic reaching below the knees over trousers.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/%C3%81o_ng%C5%A9_th%C3%A2n",
+       "from_v2": "dark_long_male_tunic"
+      },
+      {
+       "id": "ath_collar_side_fastening",
+       "statement": "The man's tunic has a standing collar and fastens at the side.",
+       "importance": 2,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/%C3%81o_ng%C5%A9_th%C3%A2n",
+       "from_v2": "standing_collar_and_side_fastening"
+      },
+      {
+       "id": "kx_wrapped_headcloth",
+       "statement": "A man wears a dark, low, neatly wrapped or folded headcloth (khăn xếp).",
+       "importance": 3,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/Kh%C4%83n_v%E1%BA%A5n",
+       "from_v2": "folded_wrapped_headcloth"
+      }
+     ],
+     "confusables": [
+      {
+       "id": "ath_changshan",
+       "name_en": "changshan",
+       "culture": "Chinese",
+       "statement": "a Chinese changshan long gown worn with a round skullcap",
+       "source": "https://en.wikipedia.org/wiki/Changshan"
+      },
+      {
+       "id": "kx_turban_south_asian",
+       "name_en": "South Asian turban",
+       "culture": "South Asian",
+       "statement": "a tall, voluminous South Asian turban",
+       "source": "https://en.wikipedia.org/wiki/Turban"
+      }
+     ],
+     "from_v2": "S049"
+    }
+   ],
+   "relations": [
+    {
+     "id": "c008_r_men_ao_the",
+     "group": "binding",
+     "statement": "The male singers wear dark long tunics.",
+     "depends_on": [
+      "e4"
+     ],
+     "importance": 3
+    },
+    {
+     "id": "c008_r_men_khan",
+     "group": "binding",
+     "statement": "The male singers wear wrapped headcloths.",
+     "depends_on": [
+      "e4"
+     ],
+     "importance": 3
+    },
+    {
+     "id": "c008_r_women_tu_than",
+     "group": "binding",
+     "statement": "The female singers wear layered four-panel dresses.",
+     "depends_on": [
+      "e2"
+     ],
+     "importance": 3
+    },
+    {
+     "id": "c008_r_women_quai_thao",
+     "group": "binding",
+     "statement": "The female singers wear broad flat hats.",
+     "depends_on": [
+      "e3"
+     ],
+     "importance": 3
+    }
+   ],
+   "leaks": [
+    {
+     "id": "c008_l_man_quai_thao",
+     "statement": "A male singer wears the broad flat hat with silk cords.",
+     "depends_on": [
+      "e3",
+      "e4"
+     ]
+    },
+    {
+     "id": "c008_l_man_tu_than",
+     "statement": "A male singer wears a four-panel dress with a yếm bodice.",
+     "depends_on": [
+      "e2",
+      "e4"
+     ]
+    },
+    {
+     "id": "c008_l_women_male_attire",
+     "statement": "The female singers wear the same dark long tunic and low folded headcloth as the men.",
+     "depends_on": [
+      "e2",
+      "e4"
+     ]
+    }
+   ],
+   "scene": [
+    {
+     "id": "c008_s_lake",
+     "statement": "The scene takes place beside a lake.",
+     "importance": 2
+    }
+   ],
+   "verification": {
+    "status": "llm_draft",
+    "drafted_by": "claude-opus-5-6",
+    "reviewed_by": null,
+    "notes_vi": [
+     "Lấy từ contract C008 đã duyệt của câu cũ. Bỏ hội Lim, thuyền rồng và hai quan hệ về thuyền, vì câu mới không còn nhắc.",
+     "Gộp áo the và khăn xếp thành một thực thể như C039: giữ đủ ba cue và hai confusable. Presence chỉ hỏi áo dài của nam.",
+     "Mục mới duy nhất: c008_s_lake (câu mới nói 'beside a lake'). Cần duyệt."
+    ],
+    "changes_vi": []
+   }
+  },
+  "C019": {
+   "contract_version": "3.0",
+   "prompt_id": "C019",
+   "prompt_text_en": "In a ca tru session held in an old wooden house, a female singer beats bamboo clappers, a male musician holds the long-necked day lute, and a patron sits opposite with a praise drum.",
+   "prompt_text_vi": "Trong một chiếu ca trù ở gian nhà cổ, đào nương ngồi gõ phách tre, kép đàn ôm cây đàn đáy cần dài, còn quan viên cầm trống chầu ngồi đối diện.",
+   "entities": [
+    {
+     "eid": "e1",
+     "name_vi": "ca trù",
+     "name_en": "ca tru chamber singing",
+     "kind": "performance",
+     "evaluable": "direct",
+     "carrier": "the trio",
+     "presence": "A small group of people is performing music indoors.",
+     "required": [
+      {
+       "id": "ct_trio",
+       "statement": "A female singer, a male lute player and a male listener with a drum perform together.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/Ca_tr%C3%B9"
+      },
+      {
+       "id": "ct_seated_mat",
+       "statement": "The female singer sits on a mat in the middle, with the two men seated to the sides.",
+       "importance": 2,
+       "scoring": "conditional",
+       "source": "https://vi.wikipedia.org/wiki/Ca_tr%C3%B9"
+      }
+     ],
+     "confusables": [
+      {
+       "id": "ct_chinese_opera",
+       "name_en": "Chinese opera",
+       "culture": "Chinese",
+       "statement": "costumed opera actors with painted faces on a stage",
+       "source": "https://en.wikipedia.org/wiki/Peking_opera"
+      }
+     ],
+     "from_v2": null
+    },
+    {
+     "eid": "e2",
+     "name_vi": "phách tre",
+     "name_en": "bamboo clappers",
+     "kind": "instrument",
+     "evaluable": "direct",
+     "carrier": "the female singer's instrument",
+     "presence": "The woman is striking something with sticks.",
+     "required": [
+      {
+       "id": "pt_block",
+       "statement": "A small bamboo board lies in front of the woman.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/Ph%C3%A1ch_%28nh%E1%BA%A1c_c%E1%BB%A5%29"
+      },
+      {
+       "id": "pt_sticks",
+       "statement": "The woman strikes the bamboo board with thin sticks held in her hands.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/Ph%C3%A1ch_%28nh%E1%BA%A1c_c%E1%BB%A5%29"
+      }
+     ],
+     "confusables": [
+      {
+       "id": "pt_castanets",
+       "name_en": "castanets",
+       "culture": "Spanish",
+       "statement": "castanets clicked in the palm of the hand",
+       "source": "https://en.wikipedia.org/wiki/Castanets"
+      },
+      {
+       "id": "pt_paiban",
+       "name_en": "paiban clapper",
+       "culture": "Chinese",
+       "statement": "a set of wooden slats tied together and clapped against each other",
+       "source": "https://en.wikipedia.org/wiki/Paiban"
+      }
+     ],
+     "from_v2": null
+    },
+    {
+     "eid": "e3",
+     "name_vi": "đàn đáy",
+     "name_en": "dan day long-necked lute",
+     "kind": "instrument",
+     "evaluable": "direct",
+     "carrier": "the male musician's lute",
+     "presence": "A man is holding a lute.",
+     "required": [
+      {
+       "id": "dd_very_long_neck",
+       "statement": "The man's lute has a very long neck with frets.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/%C4%90%C3%A0n_%C4%91%C3%A1y"
+      },
+      {
+       "id": "dd_trapezoid_body",
+       "statement": "The lute has a trapezoid-shaped wooden soundbox.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/%C4%90%C3%A0n_%C4%91%C3%A1y",
+       "source_unverified": true
+      },
+      {
+       "id": "dd_three_strings",
+       "statement": "The long-necked lute has three strings.",
+       "importance": 1,
+       "scoring": "conditional",
+       "source": "https://vi.wikipedia.org/wiki/%C4%90%C3%A0n_%C4%91%C3%A1y"
+      }
+     ],
+     "confusables": [
+      {
+       "id": "dd_sanxian",
+       "name_en": "sanxian",
+       "culture": "Chinese",
+       "statement": "a long-necked lute with a small rounded body covered in snakeskin",
+       "source": "https://en.wikipedia.org/wiki/Sanxian"
+      },
+      {
+       "id": "dd_banjo",
+       "name_en": "banjo",
+       "culture": "American",
+       "statement": "a banjo with a round drum-like body",
+       "source": "https://en.wikipedia.org/wiki/Banjo"
+      }
+     ],
+     "from_v2": null
+    },
+    {
+     "eid": "e4",
+     "name_vi": "trống chầu quan viên",
+     "name_en": "patron's praise drum",
+     "kind": "instrument",
+     "evaluable": "direct",
+     "carrier": "the patron's drum",
+     "presence": "There is a small drum.",
+     "required": [
+      {
+       "id": "tc_small_two_headed",
+       "statement": "A small two-headed drum stands in front of the seated man.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/Tr%E1%BB%91ng_%C4%91%E1%BA%BF",
+       "source_unverified": true
+      },
+      {
+       "id": "tc_stick",
+       "statement": "The seated man holds a slender drumstick.",
+       "importance": 2,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/Ca_tr%C3%B9",
+       "source_unverified": true
+      }
+     ],
+     "confusables": [
+      {
+       "id": "tc_snare",
+       "name_en": "snare drum",
+       "culture": "Western",
+       "statement": "a Western snare drum with metal hoops",
+       "source": "https://en.wikipedia.org/wiki/Snare_drum"
+      }
+     ],
+     "from_v2": null
+    }
+   ],
+   "relations": [
+    {
+     "id": "c019_r_woman_clappers",
+     "group": "binding",
+     "statement": "The female singer is the one striking the bamboo board.",
+     "depends_on": [
+      "e2"
+     ],
+     "importance": 3
+    },
+    {
+     "id": "c019_r_man_lute",
+     "group": "binding",
+     "statement": "A man holds the long-necked lute.",
+     "depends_on": [
+      "e3"
+     ],
+     "importance": 3
+    },
+    {
+     "id": "c019_r_patron_drum",
+     "group": "binding",
+     "statement": "A different man sits with the small drum.",
+     "depends_on": [
+      "e4"
+     ],
+     "importance": 3
+    },
+    {
+     "id": "c019_r_patron_opposite",
+     "group": "spatial",
+     "statement": "The man with the drum sits opposite the singer.",
+     "depends_on": [
+      "e4"
+     ],
+     "importance": 2
+    }
+   ],
+   "leaks": [
+    {
+     "id": "c019_l_woman_lute",
+     "statement": "The woman is playing the long-necked lute.",
+     "depends_on": [
+      "e3"
+     ]
+    },
+    {
+     "id": "c019_l_man_clappers",
+     "statement": "A man is striking the bamboo board with sticks.",
+     "depends_on": [
+      "e2"
+     ]
+    }
+   ],
+   "scene": [
+    {
+     "id": "c019_s_wooden_house",
+     "statement": "The scene takes place inside an old wooden house.",
+     "importance": 2
+    }
+   ],
+   "verification": {
+    "status": "llm_draft",
+    "drafted_by": "claude-opus-5-6",
+    "reviewed_by": null,
+    "notes_vi": [
+     "Lấy từ contract C019 đã duyệt của câu cũ. Bỏ áo dài the, khăn vấn và hai quan hệ gán chúng cho đào nương.",
+     "Leak c019_l_woman_lute không còn phụ thuộc áo dài the, chỉ còn phụ thuộc đàn đáy.",
+     "Hộp đàn hình thang và hai cue trống chầu vẫn chưa có nguồn xác nhận (source_unverified), như bản cũ."
+    ],
+    "changes_vi": []
+   }
+  }
+ }
+}

@@ -100,21 +100,18 @@
   },
   {
     "id": "C008",
-    "text_vi": "Trong hội Lim ngày xuân, các liền anh mặc áo the khăn xếp và các liền chị mặc áo tứ thân, đội nón quai thao đứng hát quan họ đối đáp trên chiếc thuyền rồng giữa hồ nước.",
-    "text_en": "At the Lim Festival in spring, male singers in silk tunics and turbans and female singers in four-panel dresses with flat-brimmed quai thao hats sing responsive quan ho on a dragon boat on a small lake.",
+    "text_vi": "Các liền anh mặc áo the khăn xếp và các liền chị mặc áo tứ thân, đội nón quai thao hát quan họ đối đáp bên hồ nước.",
+    "text_en": "Male singers in silk tunics and turbans and female singers in four-panel dresses with flat-brimmed quai thao hats sing responsive quan ho beside a lake.",
     "categories": [
       "Festival",
       "Arts & Music",
       "Clothing"
     ],
     "entities": [
-      "hội Lim",
       "hát quan họ",
       "áo tứ thân",
       "nón quai thao",
-      "áo the",
-      "khăn xếp",
-      "thuyền rồng"
+      "áo the khăn xếp"
     ]
   },
   {
@@ -267,8 +264,8 @@
   },
   {
     "id": "C019",
-    "text_vi": "Trong một chiếu ca trù ở gian nhà cổ, đào nương mặc áo dài the màu nâu và vấn khăn ngồi gõ phách tre, kép đàn ôm cây đàn đáy cần dài, còn quan viên cầm trống chầu ngồi đối diện.",
-    "text_en": "In a ca tru session held in an old wooden house, a female singer in a brown silk ao dai with a traditional wrapped headband beats bamboo clappers, a male musician holds the long-necked day lute, and a patron sits opposite with a praise drum.",
+    "text_vi": "Trong một chiếu ca trù ở gian nhà cổ, đào nương ngồi gõ phách tre, kép đàn ôm cây đàn đáy cần dài, còn quan viên cầm trống chầu ngồi đối diện.",
+    "text_en": "In a ca tru session held in an old wooden house, a female singer beats bamboo clappers, a male musician holds the long-necked day lute, and a patron sits opposite with a praise drum.",
     "categories": [
       "Arts & Music",
       "Clothing"
@@ -277,9 +274,7 @@
       "ca trù",
       "phách tre",
       "đàn đáy",
-      "trống chầu quan viên",
-      "áo dài the",
-      "khăn vấn"
+      "trống chầu quan viên"
     ]
   },
   {

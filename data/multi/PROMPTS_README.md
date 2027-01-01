@@ -34,14 +34,17 @@ Cả hai file dùng chung schema:
 |  | `prompts_simple` | `prompts_complex` |
 |---|---|---|
 | Số prompt | 50 | 50 |
-| Entity / prompt | **đúng 1** | **≥ 2** (trung vị 3, tối đa 7) |
+| Entity / prompt | **đúng 1** | **≥ 2** (trung vị 3, tối đa 4) |
 | Category / prompt | đúng 1 | 1–3 (đa số 2) |
-| Độ dài `text_vi` | 7–19 từ (trung vị 12) | 15–41 từ (trung vị 24) |
-| Số entity duy nhất | 50 (không trùng lặp) | 141 |
+| Độ dài `text_vi` | 7–19 từ (trung vị 12) | 15–33 từ (trung vị 24) |
+| Số entity duy nhất | 50 (không trùng lặp) | 136 |
 
 **Tập simple** kiểm tra khả năng dựng đúng **một** khái niệm văn hoá. Mỗi prompt nhắm vào một entity riêng biệt, không prompt nào trùng entity với prompt khác.
 
 **Tập complex** kiểm tra khả năng **bố cục nhiều khái niệm** cùng lúc, có ràng buộc về vị trí, thời điểm hoặc hoạt động giữa chúng. Tập này kế thừa từ tập simple: cùng chủ thể văn hoá nhưng thêm bối cảnh, thêm entity tương tác, hoặc thêm quy trình đang diễn ra.
+
+**Cập nhật 2027-01-01:** C008 (7 thực thể) và C019 (6 thực thể) được viết lại còn 4 thực thể; số trong bảng trên đã tính lại. Câu cũ ở
+`research/experiments/P1-pilot/inputs/`. Category của hai câu chưa đổi.
 
 ## Thống kê category
 

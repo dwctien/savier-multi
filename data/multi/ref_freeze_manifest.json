@@ -45,6 +45,13 @@
    "entity": "dệt thổ cẩm"
   }
  ],
+ "mapping_updates": [
+  {
+   "date": "2027-01-01",
+   "mapping_sha256": "0ab338b033cd2fd127b5b316f33c638f2f26d5f1ba1089c2ba4d4d2a1073e398",
+   "reason": "C008 và C019 viết lại còn 4 thực thể. Chỉ đổi tên thực thể trong ánh xạ, ảnh selected không đổi. Pilot P1 dùng ánh xạ cũ (mapping_sha256 ở trên), lưu ở research/experiments/P1-pilot/inputs."
+  }
+ ],
  "files": {
   "C001/01.jpg": {
    "sha256": "852084f2f466c8c9c4e6d4f3bf9324e1f639aef6daa394418a9957736e3e6cfa",

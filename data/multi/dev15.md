@@ -2,6 +2,9 @@
 
 Danh sách id: `dev15.txt`. 35 prompt còn lại là test. Số liệu lấy từ `complex_scan.md`.
 
+**Cập nhật 2027-01-01:** C008 và C019 được viết lại còn 4 thực thể; expansion Culture-TRIP của hai câu chờ làm lại. Nội dung dưới đây tả câu cũ,
+là câu đã dùng ở P1-pilot.
+
 ## Tiêu chí
 - Phủ mọi mức số thực thể, lấy dư ở mức cao: 2 (5), 3 (5), 4 (3), 6 (C019), 7 (C008).
 - Đủ 8 category.

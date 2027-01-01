@@ -289,59 +289,38 @@
   },
   "C008": {
    "entities": [
-    "hội Lim",
     "hát quan họ",
     "áo tứ thân",
     "nón quai thao",
-    "áo the",
-    "khăn xếp",
-    "thuyền rồng"
+    "áo the khăn xếp"
    ],
    "images": {
     "01.jpg": [
-     "hội Lim",
      "hát quan họ",
      "áo tứ thân",
      "nón quai thao",
-     "áo the",
-     "khăn xếp",
-     "thuyền rồng"
+     "áo the khăn xếp"
     ],
     "02.jpg": [
-     "hội Lim",
      "hát quan họ",
      "áo tứ thân",
      "nón quai thao",
-     "áo the",
-     "khăn xếp",
-     "thuyền rồng"
+     "áo the khăn xếp"
     ],
     "03.jpg": [
-     "hội Lim",
      "hát quan họ",
      "áo tứ thân",
      "nón quai thao",
-     "áo the",
-     "khăn xếp",
-     "thuyền rồng"
+     "áo the khăn xếp"
     ],
     "04.jpg": [
-     "hội Lim",
      "hát quan họ",
      "áo tứ thân",
      "nón quai thao",
-     "áo the",
-     "khăn xếp",
-     "thuyền rồng"
+     "áo the khăn xếp"
     ]
    },
    "entity_images": {
-    "hội Lim": [
-     "01.jpg",
-     "02.jpg",
-     "03.jpg",
-     "04.jpg"
-    ],
     "hát quan họ": [
      "01.jpg",
      "02.jpg",
@@ -360,19 +339,7 @@
      "03.jpg",
      "04.jpg"
     ],
-    "áo the": [
-     "01.jpg",
-     "02.jpg",
-     "03.jpg",
-     "04.jpg"
-    ],
-    "khăn xếp": [
-     "01.jpg",
-     "02.jpg",
-     "03.jpg",
-     "04.jpg"
-    ],
-    "thuyền rồng": [
+    "áo the khăn xếp": [
      "01.jpg",
      "02.jpg",
      "03.jpg",
@@ -847,42 +814,32 @@
     "ca trù",
     "phách tre",
     "đàn đáy",
-    "trống chầu quan viên",
-    "áo dài the",
-    "khăn vấn"
+    "trống chầu quan viên"
    ],
    "images": {
     "01.jpg": [
      "ca trù",
      "phách tre",
      "đàn đáy",
-     "trống chầu quan viên",
-     "áo dài the",
-     "khăn vấn"
+     "trống chầu quan viên"
     ],
     "02.webp": [
      "ca trù",
      "phách tre",
      "đàn đáy",
-     "trống chầu quan viên",
-     "áo dài the",
-     "khăn vấn"
+     "trống chầu quan viên"
     ],
     "03.jpg": [
      "ca trù",
      "phách tre",
      "đàn đáy",
-     "trống chầu quan viên",
-     "áo dài the",
-     "khăn vấn"
+     "trống chầu quan viên"
     ],
     "04.jpg": [
      "ca trù",
      "phách tre",
      "đàn đáy",
-     "trống chầu quan viên",
-     "áo dài the",
-     "khăn vấn"
+     "trống chầu quan viên"
     ]
    },
    "entity_images": {
@@ -905,18 +862,6 @@
      "04.jpg"
     ],
     "trống chầu quan viên": [
-     "01.jpg",
-     "02.webp",
-     "03.jpg",
-     "04.jpg"
-    ],
-    "áo dài the": [
-     "01.jpg",
-     "02.webp",
-     "03.jpg",
-     "04.jpg"
-    ],
-    "khăn vấn": [
      "01.jpg",
      "02.webp",
      "03.jpg",

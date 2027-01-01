@@ -99,6 +99,10 @@ def cmd_gen0(a) -> None:
     out = Path(a.out[0]); out.mkdir(parents=True, exist_ok=True)
     ids = [x.strip() for x in (Path(a.ids_file).read_text(encoding="utf-8").split() if a.ids_file else a.ids.split(",")) if x.strip()]
     load_contracts(a.contracts, ids)                         # fail early, before any GPU work
+    prompts = load_prompts(a.prompts)
+    stale = staged.stale_expansions(prompts, ids, a.culture_trip)
+    if stale:
+        sys.exit(f"Culture-TRIP expansions do not match the prompts, rerun them first: {', '.join(stale)}")
     cfg = {"backend": a.backend, "seed": a.seed, "ids": ids, "prompts": a.prompts, "culture_trip": a.culture_trip,
            "wiki": a.wiki, "contracts": a.contracts, "refs_dir": a.refs_dir, "refs_only_arm": a.refs_only_arm,
            "llm": a.llm, "text_only_arm": a.text_only_arm}
@@ -112,7 +116,6 @@ def cmd_gen0(a) -> None:
             sys.exit(f"{cf} exists with a different config: {diff}")
     else:
         cf.write_text(json.dumps(cfg, ensure_ascii=False, indent=1), encoding="utf-8")
-    prompts = load_prompts(a.prompts)
     gen = make_gen(a.backend, a.device, a.sdxl_variant)
     staged.stage_gen0(gen, prompts, ids, a.culture_trip, out, seed=a.seed, refs_dir=a.refs_dir, refs_only_arm=a.refs_only_arm,
                        t5=t5_tokenizer(a.backend, gen))

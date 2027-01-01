@@ -4,6 +4,9 @@ File: `data/multi/contracts_v3_dev15.json` (= bản nháp `contracts_v3_dev15_dr
 Công cụ chấm: `scripts/eval_multi.py` + `savier_m/` · test: `tests/test_eval_multi.py`.
 Chỉ dùng để **đánh giá**, không dùng lúc inference. Phải duyệt và đóng băng trước khi sinh ảnh.
 
+C008 và C019 được viết lại còn 4 thực thể ngày 2027-01-01. File đóng băng ở trên giữ câu cũ (dùng cho P1-pilot); contract nháp cho câu mới ở
+`data/multi/contracts_v3_c008_c019_draft.json` (`scripts/build_contracts_v3_revised.py`), chưa duyệt.
+
 ## Khác v2
 v2 có một thực thể cho mỗi prompt. v3 tách prompt thành nhiều thực thể, mỗi thực thể có cue riêng, rồi thêm
 quan hệ (ai mặc/cầm/chơi gì, cái gì ở đâu), kiểm tra rò rỉ thuộc tính và vài sự kiện không văn hóa của P0.

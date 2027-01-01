@@ -28,9 +28,6 @@
    }
   },
   "C008": {
-   "hội Lim": {
-    "url": "https://vi.wikipedia.org/wiki/H%E1%BB%99i_Lim"
-   },
    "hát quan họ": {
     "url": "https://vi.wikipedia.org/wiki/Quan_h%E1%BB%8D"
    },
@@ -40,15 +37,8 @@
    "nón quai thao": {
     "url": "https://vi.wikipedia.org/wiki/N%C3%B3n_quai_thao"
    },
-   "áo the": {
+   "áo the khăn xếp": {
     "url": "https://vi.wikipedia.org/wiki/%C3%81o_ng%C5%A9_th%C3%A2n"
-   },
-   "khăn xếp": {
-    "url": "https://vi.wikipedia.org/wiki/Kh%C4%83n_v%E1%BA%A5n"
-   },
-   "thuyền rồng": {
-    "url": null,
-    "reason": "không có bài riêng về thuyền rồng Việt Nam ('Long thuyền' là bài khác)"
    }
   },
   "C010": {
@@ -101,12 +91,6 @@
    "trống chầu quan viên": {
     "url": null,
     "reason": "'Trống chầu' là trang định hướng; không có bài riêng"
-   },
-   "áo dài the": {
-    "url": "https://vi.wikipedia.org/wiki/%C3%81o_d%C3%A0i"
-   },
-   "khăn vấn": {
-    "url": "https://vi.wikipedia.org/wiki/Kh%C4%83n_v%E1%BA%A5n"
    }
   },
   "C021": {

@@ -63,6 +63,19 @@ def t5_tokens(tokenizer, prompt: str, actions: list[str] | None = None) -> dict:
     return out
 
 
+def stale_expansions(prompts: dict, ids: list[str], ct_dir) -> list[str]:
+    """Ids whose Culture-TRIP file is marked as waiting for a rerun or was made from another wording of the prompt. Without this
+    check the pipeline would put the new prompt in front of the old expansion, or silently use P0 as I0."""
+    out = []
+    for pid in ids:
+        f = Path(ct_dir) / f"{pid}.json"
+        if f.exists():
+            d = _read(f)
+            if d.get("status") == "pending_rerun" or str(d.get("prompt_en", "")).strip() != prompts[pid]["text_en"].strip():
+                out.append(pid)
+    return out
+
+
 def stage_gen0(gen, prompts: dict, ids: list[str], ct_dir, out_dir, seed: int = 5000, refs_dir=None,
                refs_only_arm: bool = False, log=print, t5=None) -> None:
     """t5: the FLUX T5 tokenizer; when given, stage0.json also records the length of P_ct."""

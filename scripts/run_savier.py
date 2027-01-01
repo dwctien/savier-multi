@@ -17,6 +17,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from savier.llm import MistralVL  # noqa: E402
 from savier.pipeline import load_prompts, run  # noqa: E402
+from savier_m import staged  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -40,6 +41,9 @@ def main():
 
     prompts = load_prompts(a.prompts)
     ids = [x.strip() for x in a.ids.split(",") if x.strip() in prompts]
+    stale = staged.stale_expansions(prompts, ids, a.culture_trip)
+    if stale:
+        sys.exit(f"Culture-TRIP expansions do not match the prompts, rerun them first: {', '.join(stale)}")
     wiki = json.loads(Path(a.wiki).read_text(encoding="utf-8"))
     # contracts_v2 are used ONLY as keyword anchors for cutting Wikipedia passages, as in the paper (simple set).
     # Complex prompts must run without any contract: v3 contracts are evaluation-only. Behaviour on the simple
