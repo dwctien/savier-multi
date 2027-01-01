@@ -1,8 +1,12 @@
-"""Check that the reference photos on this machine are exactly the frozen set (data/multi/ref_freeze_manifest.json).
+"""Check that the reference photos on this machine are exactly the frozen sets (sha256 of every file in selected/).
 
-    python -X utf8 scripts/verify_ref_freeze.py [--root data/reference_images_complex]
+    python -X utf8 scripts/verify_ref_freeze.py                    # complex set (default, run before every job with references)
+    python -X utf8 scripts/verify_ref_freeze.py --set simple       # simple set, data/multi/ref_freeze_manifest_simple.json
+    python -X utf8 scripts/verify_ref_freeze.py --set all
+    python -X utf8 scripts/verify_ref_freeze.py [--root DIR] [--manifest FILE]    # another copy of one set
 
-Exit 1 on any missing, changed or extra file in selected/. Run before every job that conditions on references.
+Exit 1 on any missing, changed or extra file in selected/. The default stays on the complex set because the machines that
+only run complex prompts do not hold the simple photos.
 """
 from __future__ import annotations
 
@@ -13,15 +17,13 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+SETS = {"complex": ("data/reference_images_complex", "data/multi/ref_freeze_manifest.json"),
+        "simple": ("data/reference_images_simple", "data/multi/ref_freeze_manifest_simple.json")}
 
 
-def main(argv=None) -> int:
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--root", default=str(ROOT / "data/reference_images_complex"))
-    ap.add_argument("--manifest", default=str(ROOT / "data/multi/ref_freeze_manifest.json"))
-    a = ap.parse_args(argv)
-    man = json.loads(Path(a.manifest).read_text(encoding="utf-8"))
-    sel = Path(a.root) / "selected"
+def check(root: Path, manifest: Path) -> int:
+    man = json.loads(manifest.read_text(encoding="utf-8"))
+    sel = root / "selected"
     bad = []
     for rel, meta in man["files"].items():
         f = sel / rel
@@ -35,6 +37,20 @@ def main(argv=None) -> int:
         print("REF_FREEZE", b)
     print(f"reference freeze ({man['frozen_at']}): {len(man['files'])} files, {len(bad)} problems")
     return 1 if bad else 0
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--set", choices=[*SETS, "all"], default="complex")
+    ap.add_argument("--root"); ap.add_argument("--manifest")
+    a = ap.parse_args(argv)
+    if a.set == "all" and (a.root or a.manifest):
+        ap.error("--root / --manifest need one set")
+    rc = 0
+    for name in SETS if a.set == "all" else [a.set]:
+        root, man = SETS[name]
+        rc |= check(Path(a.root or ROOT / root), Path(a.manifest or ROOT / man))
+    return rc
 
 
 if __name__ == "__main__":
