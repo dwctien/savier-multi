@@ -2,38 +2,7 @@
  "contract_version": "3.0",
  "split": "test35",
  "note": "DRAFT. Chỉ dùng để đánh giá, không dùng lúc inference. Phải được người duyệt và đóng băng trước khi sinh ảnh.",
- "missing": [
-  "C009",
-  "C011",
-  "C014",
-  "C015",
-  "C016",
-  "C017",
-  "C018",
-  "C020",
-  "C022",
-  "C023",
-  "C024",
-  "C026",
-  "C027",
-  "C028",
-  "C029",
-  "C030",
-  "C031",
-  "C032",
-  "C034",
-  "C035",
-  "C036",
-  "C037",
-  "C040",
-  "C041",
-  "C045",
-  "C046",
-  "C047",
-  "C048",
-  "C049",
-  "C050"
- ],
+ "missing": [],
  "contracts": {
   "C002": {
    "contract_version": "3.0",
@@ -124,7 +93,7 @@
       {
        "id": "kr_on_head_or_neck",
        "statement": "The scarf is wrapped over the woman's head or draped around her neck.",
-       "importance": 3,
+       "importance": 1,
        "scoring": "required",
        "source": "https://vi.wikipedia.org/wiki/Kh%C4%83n_r%E1%BA%B1n",
        "from_v2": "worn_on_head_or_neck"
@@ -185,7 +154,7 @@
        "id": "cn_sample_poles",
        "statement": "Sample produce hangs from a tall pole on one or more boats.",
        "importance": 2,
-       "scoring": "required",
+       "scoring": "conditional",
        "source": "https://vi.wikipedia.org/wiki/Ch%E1%BB%A3_n%E1%BB%95i",
        "from_v2": "sample_goods_on_poles"
       }
@@ -261,7 +230,8 @@
     "reviewed_by": null,
     "notes_vi": [
      "Khăn quàng cổ có thể che cổ áo và hàng nút: cổ áo để mức 2, hàng nút vẫn mức 3. Cần duyệt mức này.",
-     "Câu prompt không nhắc cây sào treo hàng. Trang Chợ nổi gọi đó là 'nét riêng', nên vẫn required nhưng mức 2 (v2 để mức 3). Có thể đổi sang conditional.",
+     "Cây sào treo hàng là conditional (người duyệt chốt 2027-01-02): câu prompt không nhắc, thiếu nó vẫn nhận ra chợ nổi.",
+     "kr_on_head_or_neck gần trùng câu presence nên để mức 1 (người duyệt chốt 2027-01-02).",
      "Khăn rằn có gốc Khmer và nhìn gần như krama: không đặt krama làm look-alike vì ảnh đúng sẽ bị phạt oan.",
      "Leak: hoa văn ô vuông của khăn lan sang áo."
     ],
@@ -489,9 +459,8 @@
        "statement": "The woman's skirt is full and has many narrow pleats.",
        "importance": 3,
        "scoring": "required",
-       "source": "https://en.wikipedia.org/wiki/Hmong_people",
-       "from_v2": "pleated_skirt_or_group_specific_lower_garment",
-       "source_unverified": true
+       "source": "prompt",
+       "from_v2": "pleated_skirt_or_group_specific_lower_garment"
       },
       {
        "id": "vx_geometric_patterns",
@@ -550,14 +519,6 @@
        "importance": 3,
        "scoring": "required",
        "source": "https://vi.wikipedia.org/wiki/Cao_nguy%C3%AAn_%C4%91%C3%A1_%C4%90%E1%BB%93ng_V%C4%83n"
-      },
-      {
-       "id": "dv_sharp_peaks",
-       "statement": "The mountains form rows of sharp pointed peaks.",
-       "importance": 2,
-       "scoring": "conditional",
-       "source": "https://vi.wikipedia.org/wiki/Cao_nguy%C3%AAn_%C4%91%C3%A1_%C4%90%E1%BB%93ng_V%C4%83n",
-       "source_unverified": true
       }
      ],
      "confusables": [
@@ -612,9 +573,9 @@
     "drafted_by": "claude-opus-5-6",
     "reviewed_by": null,
     "notes_vi": [
-     "Váy xếp nếp: cue v2 đã duyệt, nhưng trang Hmong people (nguồn v2) và trang Người H'mong không nhắc nếp gấp. Đánh dấu chưa có nguồn.",
+     "Váy xếp nếp: nguồn là chính câu prompt ('pleated'), vì hai trang về người H'mong không nhắc nếp gấp (người duyệt chốt 2027-01-02).",
      "Hoa văn hình học, thêu, chắp vải và batik có trong trang Hmong textile art (v2 trích trang Hmong people).",
-     "Nguồn nói khoảng 80% diện tích là đá vôi và gọi đây là vùng núi đá; chữ 'lộ ra' là cách diễn đạt nhìn thấy được. Dãy đỉnh nhọn không có trong nguồn: conditional và chưa có nguồn.",
+     "Nguồn nói khoảng 80% diện tích là đá vôi và gọi đây là vùng núi đá; chữ 'lộ ra' là cách diễn đạt nhìn thấy được.",
      "Không có leak: chỉ có một người và một phong cảnh, không có hai vật mang thuộc tính dễ lẫn."
     ],
     "changes_vi": []
@@ -913,7 +874,8 @@
     "drafted_by": "claude-opus-5-6",
     "reviewed_by": null,
     "notes_vi": [
-     "Bánh nằm trong nồi đang luộc nên có thể chìm một phần: lạt buộc chuyển sang conditional (v2 là required). Ảnh vẽ nồi đậy nắp sẽ trượt cả thực thể. Cần duyệt.",
+     "Bánh nằm trong nồi đang luộc nên có thể chìm một phần: lạt buộc chuyển sang conditional (v2 là required).",
+     "Nồi đậy nắp, không thấy bánh: bánh chưng 0 điểm, áp dụng như nhau cho mọi nhánh (người duyệt chốt 2027-01-02).",
      "Không dùng bánh tét làm look-alike như v2: trang Bánh chưng có nói bánh chưng dài hình trụ ở một số vùng, nhưng bản vuông vẫn là cách hiểu chính của câu này.",
      "Tết Nguyên Đán là contextual (không vào E-VCFS/ESR/AllEnt) và không hỏi lại bánh, cành đào hay mâm quả theo tên.",
      "Cành đào: v2 tả cành cắm bình; câu này chỉ nói đặt trên bàn nên không hỏi bình. Chuối ôm bưởi là cách bày miền Bắc nên để conditional."
@@ -1101,6 +1063,5351 @@
      "Không hỏi trang phục H'Mông vì câu chỉ nói 'người dân'.",
      "Ruộng bậc thang Long Thắng (Trung Quốc) nhìn rất giống: không đặt làm look-alike vì không tả được điểm khác nhìn thấy.",
      "Không có leak: người dân không mang thuộc tính riêng, liềm và bó lúa không dễ lẫn thuộc tính."
+    ],
+    "changes_vi": []
+   }
+  },
+  "C009": {
+   "contract_version": "3.0",
+   "prompt_id": "C009",
+   "prompt_text_en": "A worker wraps green young rice flakes in a lotus leaf and ties it with rice straw, a stone mortar and wooden pestle beside the worker.",
+   "prompt_text_vi": "Người thợ gói cốm xanh vào lá sen rồi buộc bằng sợi rơm nếp, bên cạnh là cối đá và chày gỗ giã cốm.",
+   "entities": [
+    {
+     "eid": "e1",
+     "name_vi": "cốm",
+     "name_en": "green young rice flakes",
+     "kind": "food",
+     "evaluable": "direct",
+     "carrier": "the food being wrapped",
+     "presence": "There are loose grains or flakes of food.",
+     "required": [
+      {
+       "id": "cm_flat_flakes",
+       "statement": "The food being wrapped is made of small flattened grains.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/C%E1%BB%91m",
+       "from_v2": "flattened_green_rice"
+      },
+      {
+       "id": "cm_green",
+       "statement": "The flattened grains are green.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "prompt",
+       "from_v2": "flattened_green_rice"
+      }
+     ],
+     "confusables": [
+      {
+       "id": "cm_lo_mai_gai",
+       "name_en": "lo mai gai",
+       "culture": "Chinese",
+       "statement": "a leaf parcel holding a ball of cooked sticky rice with meat",
+       "source": "https://en.wikipedia.org/wiki/Lo_mai_gai"
+      },
+      {
+       "id": "cm_mochi",
+       "name_en": "mochi",
+       "culture": "Japanese",
+       "statement": "a smooth white lump of pounded rice dough",
+       "source": "https://en.wikipedia.org/wiki/Mochi"
+      }
+     ],
+     "from_v2": "S029"
+    },
+    {
+     "eid": "e2",
+     "name_vi": "gói lá sen",
+     "name_en": "lotus leaf wrapper",
+     "kind": "object",
+     "evaluable": "direct",
+     "carrier": "the leaf in the worker's hands",
+     "presence": "There is a large leaf used as a wrapper.",
+     "required": [
+      {
+       "id": "gls_around_flakes",
+       "statement": "The leaf is being folded around the green rice flakes.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "prompt",
+       "from_v2": "lotus_leaf_wrapper"
+      },
+      {
+       "id": "gls_round_leaf",
+       "statement": "The leaf is broad and round, with veins spreading out from its centre.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "https://en.wikipedia.org/wiki/Nelumbo_nucifera"
+      }
+     ],
+     "confusables": [
+      {
+       "id": "gls_zongzi",
+       "name_en": "zongzi",
+       "culture": "Chinese",
+       "statement": "a tight pyramid-shaped or cone-shaped parcel made of narrow leaves",
+       "source": "https://en.wikipedia.org/wiki/Zongzi"
+      },
+      {
+       "id": "gls_tamale",
+       "name_en": "tamale",
+       "culture": "Mesoamerican",
+       "statement": "a parcel wrapped in a pale dried corn husk",
+       "source": "https://en.wikipedia.org/wiki/Tamale"
+      }
+     ],
+     "from_v2": "S029"
+    },
+    {
+     "eid": "e3",
+     "name_vi": "cối đá chày gỗ",
+     "name_en": "stone mortar and wooden pestle",
+     "kind": "object",
+     "evaluable": "direct",
+     "carrier": "the mortar beside the worker",
+     "presence": "There is a mortar.",
+     "required": [
+      {
+       "id": "cdcg_stone_mortar",
+       "statement": "The mortar is made of stone.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "prompt"
+      },
+      {
+       "id": "cdcg_wooden_pestle",
+       "statement": "There is a wooden pestle with the mortar.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "prompt"
+      },
+      {
+       "id": "cdcg_stick_pestle",
+       "statement": "The pestle is a long heavy stick.",
+       "importance": 2,
+       "scoring": "conditional",
+       "source": "https://vi.wikipedia.org/wiki/Ch%C3%A0y_c%E1%BB%91i"
+      }
+     ],
+     "confusables": [
+      {
+       "id": "cdcg_molcajete",
+       "name_en": "molcajete",
+       "culture": "Mexican",
+       "statement": "a small round bowl of rough volcanic rock standing on three short legs",
+       "source": "https://en.wikipedia.org/wiki/Molcajete"
+      },
+      {
+       "id": "cdcg_usu_kine",
+       "name_en": "usu and kine",
+       "culture": "Japanese",
+       "statement": "a large wooden mallet swung to pound white rice dough",
+       "source": "https://en.wikipedia.org/wiki/Mochi"
+      }
+     ],
+     "from_v2": null
+    },
+    {
+     "eid": "e4",
+     "name_vi": "rơm nếp",
+     "name_en": "rice straw",
+     "kind": "object",
+     "evaluable": "direct",
+     "carrier": "the tie around the leaf parcel",
+     "presence": "There is a string or strand used for tying.",
+     "required": [
+      {
+       "id": "rn_straw_strand",
+       "statement": "The leaf parcel is tied with strands of rice straw.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "prompt",
+       "from_v2": "straw_tie"
+      },
+      {
+       "id": "rn_dry_stalks",
+       "statement": "The tying strands are thin dry plant stalks.",
+       "importance": 2,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/R%C6%A1m"
+      }
+     ],
+     "confusables": [],
+     "from_v2": "S029"
+    }
+   ],
+   "relations": [
+    {
+     "id": "c009_r_worker_wraps",
+     "group": "binding",
+     "statement": "The worker is the one wrapping the rice flakes in the leaf.",
+     "depends_on": [
+      "e1",
+      "e2"
+     ],
+     "importance": 3
+    },
+    {
+     "id": "c009_r_mortar_beside",
+     "group": "spatial",
+     "statement": "The mortar and the pestle are beside the worker.",
+     "depends_on": [
+      "e3"
+     ],
+     "importance": 2
+    }
+   ],
+   "leaks": [
+    {
+     "id": "c009_l_stone_pestle",
+     "statement": "The pestle is made of stone like the mortar.",
+     "depends_on": [
+      "e3"
+     ]
+    },
+    {
+     "id": "c009_l_wrapped_in_straw",
+     "statement": "The rice flakes are wrapped in straw instead of a leaf.",
+     "depends_on": [
+      "e1",
+      "e2",
+      "e4"
+     ]
+    }
+   ],
+   "scene": [],
+   "verification": {
+    "status": "llm_draft",
+    "drafted_by": "claude-opus-5-6",
+    "reviewed_by": null,
+    "notes_vi": [
+     "Lá sen và rơm không có trang cốm nào tả kỹ hình dáng: dáng lá sen lấy từ trang Nelumbo nucifera, rơm lấy từ trang Rơm.",
+     "Không đặt look-alike cho rơm nếp: chưa thấy vật dễ nhầm nào nhận ra được bằng mắt.",
+     "gls_round_leaf hỏi lá tròn, gân tỏa từ tâm. Lá đã gấp có thể khó thấy tâm lá: cần duyệt mức 3."
+    ],
+    "changes_vi": []
+   }
+  },
+  "C011": {
+   "contract_version": "3.0",
+   "prompt_id": "C011",
+   "prompt_text_en": "A don ca tai tu ensemble plays and sings under the canopy of a fruit orchard beside a canal in the Mekong Delta, with one musician on the moon lute and another bowing the two-string fiddle.",
+   "prompt_text_vi": "Một ban đờn ca tài tử đàn hát dưới tán vườn cây ăn trái ven kênh rạch miền Tây, trong đó một người ôm đàn kìm còn một người kéo đàn cò.",
+   "entities": [
+    {
+     "eid": "e1",
+     "name_vi": "đờn ca tài tử",
+     "name_en": "southern Vietnamese amateur chamber music",
+     "kind": "performance",
+     "evaluable": "direct",
+     "carrier": "the group of musicians",
+     "presence": "Several people are making music together.",
+     "required": [
+      {
+       "id": "dctt_singer",
+       "statement": "At least one person in the group is singing.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "prompt"
+      },
+      {
+       "id": "dctt_two_instruments",
+       "statement": "At least two different kinds of string instruments are played in the group.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "prompt"
+      },
+      {
+       "id": "dctt_everyday_clothes",
+       "statement": "The musicians wear ordinary everyday clothes, not stage costumes.",
+       "importance": 2,
+       "scoring": "conditional",
+       "source": "https://vi.wikipedia.org/wiki/%C4%90%E1%BB%9Dn_ca_t%C3%A0i_t%E1%BB%AD_Nam_B%E1%BB%99"
+      }
+     ],
+     "confusables": [
+      {
+       "id": "dctt_gamelan",
+       "name_en": "gamelan",
+       "culture": "Indonesian",
+       "statement": "players seated behind metal-keyed instruments and sets of gongs",
+       "source": "https://en.wikipedia.org/wiki/Gamelan"
+      },
+      {
+       "id": "dctt_gagaku",
+       "name_en": "gagaku",
+       "culture": "Japanese",
+       "statement": "musicians in Japanese court robes playing mouth organs",
+       "source": "https://en.wikipedia.org/wiki/Gagaku"
+      }
+     ],
+     "from_v2": null
+    },
+    {
+     "eid": "e2",
+     "name_vi": "đàn kìm",
+     "name_en": "moon lute",
+     "kind": "instrument",
+     "evaluable": "direct",
+     "carrier": "the plucked lute",
+     "presence": "Someone is plucking a string instrument.",
+     "required": [
+      {
+       "id": "dk_round_body",
+       "statement": "The plucked lute has a flat round body shaped like a full moon.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/%C4%90%C3%A0n_nguy%E1%BB%87t"
+      },
+      {
+       "id": "dk_long_neck",
+       "statement": "The plucked lute has a long slender neck.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/%C4%90%C3%A0n_nguy%E1%BB%87t"
+      },
+      {
+       "id": "dk_two_strings",
+       "statement": "The plucked lute has two strings.",
+       "importance": 2,
+       "scoring": "conditional",
+       "source": "https://vi.wikipedia.org/wiki/%C4%90%C3%A0n_nguy%E1%BB%87t"
+      }
+     ],
+     "confusables": [
+      {
+       "id": "dk_pipa",
+       "name_en": "pipa",
+       "culture": "Chinese",
+       "statement": "a pear-shaped lute held upright on the lap",
+       "source": "https://en.wikipedia.org/wiki/Pipa"
+      },
+      {
+       "id": "dk_guitar",
+       "name_en": "guitar",
+       "culture": "Western",
+       "statement": "a guitar with a waisted body and six strings",
+       "source": "https://en.wikipedia.org/wiki/Guitar"
+      }
+     ],
+     "from_v2": null
+    },
+    {
+     "eid": "e3",
+     "name_vi": "đàn cò",
+     "name_en": "two-string fiddle",
+     "kind": "instrument",
+     "evaluable": "direct",
+     "carrier": "the bowed fiddle",
+     "presence": "Someone is playing a string instrument with a bow.",
+     "required": [
+      {
+       "id": "dco_small_body",
+       "statement": "The bowed fiddle has a small sound body at the bottom end of a thin straight neck.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/%C4%90%C3%A0n_nh%E1%BB%8B"
+      },
+      {
+       "id": "dco_upright",
+       "statement": "The bowed fiddle is held upright, not under the chin.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/%C4%90%C3%A0n_nh%E1%BB%8B",
+       "source_unverified": true
+      },
+      {
+       "id": "dco_two_strings",
+       "statement": "The bowed fiddle has two strings.",
+       "importance": 2,
+       "scoring": "conditional",
+       "source": "prompt"
+      }
+     ],
+     "confusables": [
+      {
+       "id": "dco_violin",
+       "name_en": "violin",
+       "culture": "Western",
+       "statement": "a violin with an hourglass-shaped body",
+       "source": "https://en.wikipedia.org/wiki/Violin"
+      },
+      {
+       "id": "dco_morin_khuur",
+       "name_en": "morin khuur",
+       "culture": "Mongolian",
+       "statement": "a bowed fiddle with a carved horse's head at the top of the neck",
+       "source": "https://en.wikipedia.org/wiki/Morin_khuur"
+      }
+     ],
+     "from_v2": null
+    },
+    {
+     "eid": "e4",
+     "name_vi": "vườn cây trái miệt vườn",
+     "name_en": "Mekong Delta fruit orchard",
+     "kind": "landscape",
+     "evaluable": "direct",
+     "carrier": "the trees and water around the musicians",
+     "presence": "There are trees around the group.",
+     "required": [
+      {
+       "id": "vct_fruit",
+       "statement": "Fruit is visible on the trees.",
+       "importance": 2,
+       "scoring": "required",
+       "source": "prompt"
+      },
+      {
+       "id": "vct_canal",
+       "statement": "A canal or narrow waterway runs beside the trees.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "prompt"
+      }
+     ],
+     "confusables": [
+      {
+       "id": "vct_grid_orchard",
+       "name_en": "temperate orchard",
+       "culture": "Western",
+       "statement": "trees planted in a regular grid on an open mown lawn",
+       "source": "https://en.wikipedia.org/wiki/Orchard"
+      }
+     ],
+     "from_v2": null
+    }
+   ],
+   "relations": [
+    {
+     "id": "c011_r_different_players",
+     "group": "binding",
+     "statement": "The plucked lute and the bowed fiddle are played by two different musicians.",
+     "depends_on": [
+      "e2",
+      "e3"
+     ],
+     "importance": 3
+    },
+    {
+     "id": "c011_r_under_canopy",
+     "group": "spatial",
+     "statement": "The musicians are under the canopy of the trees.",
+     "depends_on": [
+      "e1",
+      "e4"
+     ],
+     "importance": 2
+    }
+   ],
+   "leaks": [
+    {
+     "id": "c011_l_lute_bowed",
+     "statement": "The round-bodied lute is played with a bow.",
+     "depends_on": [
+      "e2",
+      "e3"
+     ]
+    },
+    {
+     "id": "c011_l_fiddle_round_body",
+     "statement": "The bowed fiddle has the large flat round body of the lute.",
+     "depends_on": [
+      "e2",
+      "e3"
+     ]
+    }
+   ],
+   "scene": [],
+   "verification": {
+    "status": "llm_draft",
+    "drafted_by": "claude-opus-5-6",
+    "reviewed_by": null,
+    "notes_vi": [
+     "Đàn kìm = đàn nguyệt, đàn cò = đàn nhị (dùng trang theo tên đó).",
+     "Không đặt erhu, yueqin hay Jiangnan sizhu làm look-alike: nhìn gần như nhạc cụ đúng nên sẽ phạt oan.",
+     "Số dây khó đếm trong ảnh: để conditional dù câu prompt có nói 'two-string'.",
+     "Tư thế cầm đứng suy từ chi tiết cần đàn thẳng đứng, gốc cắm vào bầu đàn trong trang Đàn nhị."
+    ],
+    "changes_vi": []
+   }
+  },
+  "C014": {
+   "contract_version": "3.0",
+   "prompt_id": "C014",
+   "prompt_text_en": "A schoolgirl in a white ao dai walks her bicycle under a row of flame trees casting cool shade.",
+   "prompt_text_vi": "Nữ sinh mặc áo dài trắng dắt xe đạp dưới hàng cây phượng rợp bóng mát.",
+   "entities": [
+    {
+     "eid": "e1",
+     "name_vi": "áo dài",
+     "name_en": "ao dai",
+     "kind": "attire",
+     "evaluable": "direct",
+     "carrier": "the schoolgirl",
+     "presence": "There is a girl or young woman wearing a garment.",
+     "required": [
+      {
+       "id": "ad14_side_slits",
+       "statement": "The girl's tunic is split at both sides from about the waist into a front panel and a back panel.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/%C3%81o_d%C3%A0i",
+       "from_v2": "side_slits_at_hips"
+      },
+      {
+       "id": "ad14_trousers",
+       "statement": "The girl wears long trousers under the tunic.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/%C3%81o_d%C3%A0i",
+       "from_v2": "worn_over_trousers"
+      },
+      {
+       "id": "ad14_long_panels",
+       "statement": "The panels of the girl's tunic reach below the knees.",
+       "importance": 2,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/%C3%81o_d%C3%A0i",
+       "from_v2": "long_front_back_panels"
+      },
+      {
+       "id": "ad14_fitted_bodice",
+       "statement": "The girl's tunic has a fitted upper part with long sleeves.",
+       "importance": 2,
+       "scoring": "conditional",
+       "source": "https://vi.wikipedia.org/wiki/%C3%81o_d%C3%A0i",
+       "from_v2": "fitted_long_sleeved_bodice"
+      }
+     ],
+     "confusables": [
+      {
+       "id": "qipao_cheongsam",
+       "name_en": "qipao cheongsam",
+       "culture": "Chinese",
+       "statement": "a fitted one-piece dress with a standing collar and side slits, worn without separate trousers",
+       "source": "https://en.wikipedia.org/wiki/Qipao"
+      },
+      {
+       "id": "ad14_sailor_uniform",
+       "name_en": "sailor school uniform",
+       "culture": "Japanese",
+       "statement": "a school uniform with a wide flap sailor collar",
+       "source": "https://en.wikipedia.org/wiki/Sailor_suit"
+      }
+     ],
+     "from_v2": "S001"
+    },
+    {
+     "eid": "e2",
+     "name_vi": "xe đạp",
+     "name_en": "bicycle",
+     "kind": "vehicle",
+     "evaluable": "direct",
+     "carrier": "the vehicle beside the girl",
+     "presence": "There is a two-wheeled vehicle.",
+     "required": [
+      {
+       "id": "xd_pedals",
+       "statement": "The two-wheeled vehicle has pedals.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/Xe_%C4%91%E1%BA%A1p"
+      },
+      {
+       "id": "xd_spoked_wheels",
+       "statement": "The two-wheeled vehicle has thin wheels with spokes.",
+       "importance": 2,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/Xe_%C4%91%E1%BA%A1p"
+      }
+     ],
+     "confusables": [
+      {
+       "id": "xd_scooter",
+       "name_en": "motor scooter",
+       "culture": "generic",
+       "statement": "a motor scooter with a step-through frame and a platform for the feet",
+       "source": "https://en.wikipedia.org/wiki/Scooter_%28motorcycle%29"
+      }
+     ],
+     "from_v2": null
+    },
+    {
+     "eid": "e3",
+     "name_vi": "hàng cây phượng",
+     "name_en": "row of flame trees",
+     "kind": "landscape",
+     "evaluable": "direct",
+     "carrier": "the trees above the girl",
+     "presence": "There are trees.",
+     "required": [
+      {
+       "id": "pv_red_flowers",
+       "statement": "The trees carry many bright red or orange-red flowers.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/Ph%C6%B0%E1%BB%A3ng_v%C4%A9"
+      },
+      {
+       "id": "pv_row",
+       "statement": "Several of these trees stand in a row.",
+       "importance": 2,
+       "scoring": "required",
+       "source": "prompt"
+      },
+      {
+       "id": "pv_wide_canopy",
+       "statement": "The trees have wide, spreading, dense canopies.",
+       "importance": 2,
+       "scoring": "conditional",
+       "source": "https://vi.wikipedia.org/wiki/Ph%C6%B0%E1%BB%A3ng_v%C4%A9"
+      }
+     ],
+     "confusables": [
+      {
+       "id": "pv_cherry",
+       "name_en": "cherry blossom",
+       "culture": "Japanese",
+       "statement": "trees covered with white or pale pink cherry blossoms",
+       "source": "https://en.wikipedia.org/wiki/Cherry_blossom"
+      },
+      {
+       "id": "pv_jacaranda",
+       "name_en": "jacaranda",
+       "culture": "South American",
+       "statement": "trees covered with blue or purple-blue flowers",
+       "source": "https://en.wikipedia.org/wiki/Jacaranda"
+      }
+     ],
+     "from_v2": null
+    }
+   ],
+   "relations": [
+    {
+     "id": "c014_r_walks_bicycle",
+     "group": "binding",
+     "statement": "The girl in the tunic is walking and pushing the bicycle, not riding it.",
+     "depends_on": [
+      "e1",
+      "e2"
+     ],
+     "importance": 3
+    },
+    {
+     "id": "c014_r_under_trees",
+     "group": "spatial",
+     "statement": "The girl is under the row of trees.",
+     "depends_on": [
+      "e1",
+      "e3"
+     ],
+     "importance": 2
+    }
+   ],
+   "leaks": [
+    {
+     "id": "c014_l_red_tunic",
+     "statement": "The girl's tunic is red or has red flowers like those on the trees.",
+     "depends_on": [
+      "e1",
+      "e3"
+     ]
+    }
+   ],
+   "scene": [
+    {
+     "id": "c014_s_white_tunic",
+     "statement": "The girl's tunic is white.",
+     "importance": 2
+    },
+    {
+     "id": "c014_s_shade",
+     "statement": "The trees cast shade on the path.",
+     "importance": 1
+    }
+   ],
+   "verification": {
+    "status": "llm_draft",
+    "drafted_by": "claude-opus-5-6",
+    "reviewed_by": null,
+    "notes_vi": [
+     "Câu prompt không nói cây đang nở hoa, nhưng không có hoa đỏ thì khó nhận ra cây phượng: pv_red_flowers vẫn required mức 3. Cần duyệt.",
+     "Màu trắng của áo để ở scene, như cách làm với màu áo ở C002.",
+     "Leak: màu đỏ của hoa lan sang áo."
+    ],
+    "changes_vi": []
+   }
+  },
+  "C015": {
+   "contract_version": "3.0",
+   "prompt_id": "C015",
+   "prompt_text_en": "At a betrothal ceremony, a procession of bearers carries red lacquered trays of betel and areca and husband-and-wife cakes across a brick courtyard.",
+   "prompt_text_vi": "Trong lễ ăn hỏi, đoàn bưng tráp sơn đỏ đựng trầu cau và bánh phu thê nối nhau bước qua sân gạch.",
+   "entities": [
+    {
+     "eid": "e1",
+     "name_vi": "lễ ăn hỏi",
+     "name_en": "betrothal ceremony",
+     "kind": "event",
+     "evaluable": "contextual",
+     "carrier": "the procession",
+     "presence": "Several people are taking part in a formal occasion.",
+     "required": [
+      {
+       "id": "lah15_procession",
+       "statement": "Several people walk one behind another in a line.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "prompt"
+      },
+      {
+       "id": "lah15_formal_bearers",
+       "statement": "The people in the line wear formal traditional clothes, such as red tunics.",
+       "importance": 2,
+       "scoring": "conditional",
+       "source": "https://vi.wikipedia.org/wiki/L%E1%BB%85_%C4%83n_h%E1%BB%8Fi"
+      }
+     ],
+     "confusables": [
+      {
+       "id": "lah15_white_wedding",
+       "name_en": "white wedding",
+       "culture": "Western",
+       "statement": "a bride in a white wedding gown",
+       "source": "https://en.wikipedia.org/wiki/White_wedding"
+      }
+     ],
+     "from_v2": "S036"
+    },
+    {
+     "eid": "e2",
+     "name_vi": "tráp sơn đỏ trầu cau",
+     "name_en": "red lacquered trays of betel and areca",
+     "kind": "object",
+     "evaluable": "direct",
+     "carrier": "the trays in the bearers' hands",
+     "presence": "Someone is carrying a tray, a box or a round container.",
+     "required": [
+      {
+       "id": "tsd_red_lacquer",
+       "statement": "The carried trays or boxes are red and have a glossy lacquered surface.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "prompt"
+      },
+      {
+       "id": "tsd_betel_areca",
+       "statement": "Green betel leaves and areca nuts are on at least one tray.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "prompt",
+       "from_v2": "betel_areca_offering"
+      },
+      {
+       "id": "tsd_several",
+       "statement": "Several similar trays or boxes are carried.",
+       "importance": 2,
+       "scoring": "required",
+       "source": "prompt",
+       "from_v2": "multiple_red_gift_trays"
+      }
+     ],
+     "confusables": [
+      {
+       "id": "tsd_gift_basket",
+       "name_en": "gift basket",
+       "culture": "Western",
+       "statement": "baskets of packaged gifts wrapped with ribbons",
+       "source": "https://en.wikipedia.org/wiki/Gift_basket"
+      }
+     ],
+     "from_v2": "S036"
+    },
+    {
+     "eid": "e3",
+     "name_vi": "bánh phu thê",
+     "name_en": "husband-and-wife cakes",
+     "kind": "food",
+     "evaluable": "direct",
+     "carrier": "the cakes on the trays",
+     "presence": "There are small cakes or small food parcels.",
+     "required": [
+      {
+       "id": "bpt_wrapped",
+       "statement": "The small cakes are individually wrapped in leaves or in small red boxes.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/B%C3%A1nh_phu_th%C3%AA"
+      },
+      {
+       "id": "bpt_on_tray",
+       "statement": "The small cakes are arranged on one of the trays.",
+       "importance": 2,
+       "scoring": "required",
+       "source": "prompt"
+      },
+      {
+       "id": "bpt_translucent_yellow",
+       "statement": "An unwrapped cake is translucent yellow with thin coconut shreds inside.",
+       "importance": 2,
+       "scoring": "conditional",
+       "source": "https://vi.wikipedia.org/wiki/B%C3%A1nh_phu_th%C3%AA"
+      }
+     ],
+     "confusables": [
+      {
+       "id": "bpt_wedding_cake",
+       "name_en": "wedding cake",
+       "culture": "Western",
+       "statement": "a tall tiered cake covered with white icing",
+       "source": "https://en.wikipedia.org/wiki/Wedding_cake"
+      }
+     ],
+     "from_v2": null
+    }
+   ],
+   "relations": [
+    {
+     "id": "c015_r_bearers_carry",
+     "group": "binding",
+     "statement": "The people walking in the line are the ones carrying the trays.",
+     "depends_on": [
+      "e1",
+      "e2"
+     ],
+     "importance": 3
+    },
+    {
+     "id": "c015_r_courtyard",
+     "group": "spatial",
+     "statement": "The line of people crosses a brick-paved courtyard.",
+     "depends_on": [
+      "e1"
+     ],
+     "importance": 2
+    }
+   ],
+   "leaks": [
+    {
+     "id": "c015_l_betel_worn",
+     "statement": "Betel leaves or areca nuts decorate the bearers' clothes or heads.",
+     "depends_on": [
+      "e1",
+      "e2"
+     ]
+    },
+    {
+     "id": "c015_l_red_cakes",
+     "statement": "The cakes themselves are red and glossy like the lacquered trays.",
+     "depends_on": [
+      "e2",
+      "e3"
+     ]
+    }
+   ],
+   "scene": [],
+   "verification": {
+    "status": "llm_draft",
+    "drafted_by": "claude-opus-5-6",
+    "reviewed_by": null,
+    "notes_vi": [
+     "Lễ ăn hỏi là contextual (sự kiện), không vào điểm theo thực thể. Tráp và bánh được chấm trực tiếp.",
+     "Trầu cau: v2 để conditional, ở đây câu prompt nói rõ nên là required.",
+     "Bánh trên tráp thường còn gói: màu vàng trong để conditional.",
+     "Trang Lễ ăn hỏi cũng cho phép mâm đồng phủ vải đỏ, nhưng câu prompt nói tráp sơn đỏ nên theo câu prompt.",
+     "Không dùng lễ yuino của Nhật làm look-alike: không có trang Wikipedia để dẫn."
+    ],
+    "changes_vi": []
+   }
+  },
+  "C016": {
+   "contract_version": "3.0",
+   "prompt_id": "C016",
+   "prompt_text_en": "On a hat boi opera night at a village communal house, actors with painted faces, headdresses and long beards perform on a stage, with a praise drum at the side.",
+   "prompt_text_vi": "Trong đêm hát bội ở đình làng, các diễn viên vẽ mặt, đội mũ kép và mang râu dài múa trên sân khấu, bên cạnh là chiếc trống chầu.",
+   "entities": [
+    {
+     "eid": "e1",
+     "name_vi": "hát bội",
+     "name_en": "hat boi classical opera",
+     "kind": "performance",
+     "evaluable": "direct",
+     "carrier": "the actors",
+     "presence": "People are performing in front of others or on a stage.",
+     "required": [
+      {
+       "id": "hb_headdress",
+       "statement": "The actors wear large theatrical headdresses.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "prompt"
+      },
+      {
+       "id": "hb_long_beard",
+       "statement": "At least one actor wears a long beard.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "prompt"
+      },
+      {
+       "id": "hb_embroidered",
+       "statement": "The actors wear colourful embroidered costumes.",
+       "importance": 2,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/Tu%E1%BB%93ng"
+      }
+     ],
+     "confusables": [
+      {
+       "id": "hb_noh",
+       "name_en": "noh",
+       "culture": "Japanese",
+       "statement": "actors wearing carved masks over their faces",
+       "source": "https://en.wikipedia.org/wiki/Noh"
+      },
+      {
+       "id": "hb_kabuki",
+       "name_en": "kabuki",
+       "culture": "Japanese",
+       "statement": "actors on a long walkway that runs from the stage through the audience",
+       "source": "https://en.wikipedia.org/wiki/Kabuki"
+      }
+     ],
+     "from_v2": null
+    },
+    {
+     "eid": "e2",
+     "name_vi": "vẽ mặt tuồng",
+     "name_en": "tuong face painting",
+     "kind": "attire",
+     "evaluable": "direct",
+     "carrier": "the actors' faces",
+     "presence": "There is a person whose face is visible.",
+     "required": [
+      {
+       "id": "vmt_painted",
+       "statement": "The actors' faces are covered with thick theatrical paint.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "prompt"
+      },
+      {
+       "id": "vmt_colours",
+       "statement": "The face paint uses strong colours such as red, white, black or blue.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/Tu%E1%BB%93ng"
+      }
+     ],
+     "confusables": [
+      {
+       "id": "vmt_geisha",
+       "name_en": "geisha makeup",
+       "culture": "Japanese",
+       "statement": "a face painted all white, without any other painted pattern",
+       "source": "https://en.wikipedia.org/wiki/Geisha"
+      }
+     ],
+     "from_v2": null
+    },
+    {
+     "eid": "e3",
+     "name_vi": "đình làng",
+     "name_en": "village communal house",
+     "kind": "landmark",
+     "evaluable": "direct",
+     "carrier": "the building around or behind the stage",
+     "presence": "There is a building.",
+     "required": [
+      {
+       "id": "dl_tiled_roof",
+       "statement": "The building has a large tiled roof with upturned corners.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/%C4%90%C3%ACnh",
+       "from_v2": "large_low_communal_hall"
+      },
+      {
+       "id": "dl_wooden_columns",
+       "statement": "Thick round wooden columns support the building.",
+       "importance": 2,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/%C4%90%C3%ACnh",
+       "from_v2": "timber_columns_and_tiled_roof"
+      },
+      {
+       "id": "dl_ridge_dragons",
+       "statement": "Two dragons decorate the ridge of the roof.",
+       "importance": 1,
+       "scoring": "conditional",
+       "source": "https://vi.wikipedia.org/wiki/%C4%90%C3%ACnh"
+      }
+     ],
+     "confusables": [
+      {
+       "id": "dl_shinto",
+       "name_en": "Shinto shrine",
+       "culture": "Japanese",
+       "statement": "a Shinto shrine with a torii gate",
+       "source": "https://en.wikipedia.org/wiki/Shinto_shrine"
+      },
+      {
+       "id": "dl_pagoda",
+       "name_en": "multi-storey pagoda",
+       "culture": "East Asian",
+       "statement": "a tall tower with many stacked tiers of eaves",
+       "source": "https://en.wikipedia.org/wiki/Pagoda"
+      }
+     ],
+     "from_v2": "S034"
+    },
+    {
+     "eid": "e4",
+     "name_vi": "trống chầu",
+     "name_en": "praise drum",
+     "kind": "instrument",
+     "evaluable": "direct",
+     "carrier": "the drum beside the stage",
+     "presence": "There is a drum.",
+     "required": [
+      {
+       "id": "tch_barrel",
+       "statement": "The drum is a large barrel-shaped wooden drum.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/Tr%E1%BB%91ng_c%C3%A1i"
+      },
+      {
+       "id": "tch_sticks",
+       "statement": "The drum is played with sticks.",
+       "importance": 2,
+       "scoring": "conditional",
+       "source": "https://vi.wikipedia.org/wiki/Tr%E1%BB%91ng_c%C3%A1i"
+      }
+     ],
+     "confusables": [
+      {
+       "id": "tch_drum_kit",
+       "name_en": "drum kit",
+       "culture": "Western",
+       "statement": "a set of several drums with metal cymbals",
+       "source": "https://en.wikipedia.org/wiki/Drum_kit"
+      }
+     ],
+     "from_v2": null
+    }
+   ],
+   "relations": [
+    {
+     "id": "c016_r_painted_actors",
+     "group": "binding",
+     "statement": "The actors with painted faces are the same people who wear the headdresses.",
+     "depends_on": [
+      "e1",
+      "e2"
+     ],
+     "importance": 3
+    },
+    {
+     "id": "c016_r_on_stage",
+     "group": "spatial",
+     "statement": "The actors perform on a stage.",
+     "depends_on": [
+      "e1"
+     ],
+     "importance": 2
+    },
+    {
+     "id": "c016_r_drum_side",
+     "group": "spatial",
+     "statement": "The drum stands at the side of the stage.",
+     "depends_on": [
+      "e1",
+      "e4"
+     ],
+     "importance": 2
+    }
+   ],
+   "leaks": [
+    {
+     "id": "c016_l_audience_painted",
+     "statement": "Spectators or the drummer have painted faces like the actors.",
+     "depends_on": [
+      "e1",
+      "e2"
+     ]
+    },
+    {
+     "id": "c016_l_drum_face",
+     "statement": "A painted actor's face appears on the drum.",
+     "depends_on": [
+      "e2",
+      "e4"
+     ]
+    }
+   ],
+   "scene": [
+    {
+     "id": "c016_s_night",
+     "statement": "The performance takes place at night.",
+     "importance": 2
+    }
+   ],
+   "verification": {
+    "status": "llm_draft",
+    "drafted_by": "claude-opus-5-6",
+    "reviewed_by": null,
+    "notes_vi": [
+     "Không đặt kinh kịch làm look-alike: trang Tuồng nói hóa trang 'khá giống kinh kịch', chỉ khác đường nét, nên câu hỏi mô tả mặt vẽ sẽ phạt oan ảnh đúng.",
+     "Trang Trống chầu chỉ là trang định hướng; nó nói trống chầu trong hát bội là trống cái, nên dùng trang Trống cái.",
+     "hb_* chỉ hỏi phục trang và mũ, vmt_* chỉ hỏi mặt vẽ, để không tính một lỗi hai lần.",
+     "Ảnh chụp trong đình có thể không thấy mái: cần duyệt mức của dl_tiled_roof."
+    ],
+    "changes_vi": []
+   }
+  },
+  "C017": {
+   "contract_version": "3.0",
+   "prompt_id": "C017",
+   "prompt_text_en": "A bowl of yellow mi Quang noodles with shrimp, pork and a sesame rice cracker is set on a plastic table at a modest street eatery.",
+   "prompt_text_vi": "Tô mì Quảng sợi vàng với tôm, thịt và bánh tráng mè được đặt trên chiếc bàn nhựa của một quán ăn bình dân.",
+   "entities": [
+    {
+     "eid": "e1",
+     "name_vi": "mì Quảng",
+     "name_en": "mi Quang noodles",
+     "kind": "food",
+     "evaluable": "direct",
+     "carrier": "the bowl on the table",
+     "presence": "There is a bowl of food.",
+     "required": [
+      {
+       "id": "mq_yellow_flat",
+       "statement": "The bowl holds wide flat yellow noodles.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/M%C3%AC_Qu%E1%BA%A3ng"
+      },
+      {
+       "id": "mq_little_broth",
+       "statement": "There is only a little broth, so the noodles are not submerged.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/M%C3%AC_Qu%E1%BA%A3ng"
+      },
+      {
+       "id": "mq_shrimp_pork",
+       "statement": "Shrimp and pieces of pork lie on the noodles.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "prompt"
+      },
+      {
+       "id": "mq_herbs_peanuts",
+       "statement": "Fresh herbs and roasted peanuts are on the noodles.",
+       "importance": 2,
+       "scoring": "conditional",
+       "source": "https://vi.wikipedia.org/wiki/M%C3%AC_Qu%E1%BA%A3ng"
+      }
+     ],
+     "confusables": [
+      {
+       "id": "mq_khao_soi",
+       "name_en": "khao soi",
+       "culture": "Thai",
+       "statement": "noodles in a creamy curry soup topped with crisp deep-fried noodles",
+       "source": "https://en.wikipedia.org/wiki/Khao_soi"
+      },
+      {
+       "id": "mq_ramen",
+       "name_en": "ramen",
+       "culture": "Japanese",
+       "statement": "noodles in a full bowl of soup with sheets of dark seaweed",
+       "source": "https://en.wikipedia.org/wiki/Ramen"
+      }
+     ],
+     "from_v2": null
+    },
+    {
+     "eid": "e2",
+     "name_vi": "bánh tráng mè",
+     "name_en": "sesame rice cracker",
+     "kind": "food",
+     "evaluable": "direct",
+     "carrier": "the cracker with the bowl",
+     "presence": "There is a cracker or another flat crisp piece of food.",
+     "required": [
+      {
+       "id": "btm_sesame",
+       "statement": "Sesame seeds are visible on the cracker.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "prompt"
+      },
+      {
+       "id": "btm_thin",
+       "statement": "The cracker is a thin crisp sheet or a broken piece of one.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/B%C3%A1nh_tr%C3%A1ng"
+      }
+     ],
+     "confusables": [
+      {
+       "id": "btm_senbei",
+       "name_en": "senbei",
+       "culture": "Japanese",
+       "statement": "a cracker wrapped in a strip of dark seaweed",
+       "source": "https://en.wikipedia.org/wiki/Senbei"
+      }
+     ],
+     "from_v2": null
+    },
+    {
+     "eid": "e3",
+     "name_vi": "quán ăn bình dân",
+     "name_en": "modest street eatery",
+     "kind": "landmark",
+     "evaluable": "direct",
+     "carrier": "the surroundings of the table",
+     "presence": "The setting is a place to eat.",
+     "required": [
+      {
+       "id": "qa_plastic_table",
+       "statement": "The table is made of plastic.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "prompt"
+      },
+      {
+       "id": "qa_plain",
+       "statement": "The eatery is simple and plain, next to the street.",
+       "importance": 2,
+       "scoring": "required",
+       "source": "prompt"
+      },
+      {
+       "id": "qa_low_stools",
+       "statement": "There are small plastic stools at the table.",
+       "importance": 2,
+       "scoring": "conditional",
+       "source": "https://vi.wikipedia.org/wiki/Qu%C3%A1n_c%C3%A0_ph%C3%AA_v%E1%BB%89a_h%C3%A8",
+       "from_v2": "low_plastic_stools"
+      }
+     ],
+     "confusables": [
+      {
+       "id": "qa_diner",
+       "name_en": "diner",
+       "culture": "American",
+       "statement": "a diner with upholstered booths and a long counter",
+       "source": "https://en.wikipedia.org/wiki/Diner"
+      }
+     ],
+     "from_v2": "S037"
+    }
+   ],
+   "relations": [
+    {
+     "id": "c017_r_bowl_on_table",
+     "group": "spatial",
+     "statement": "The bowl of noodles is on the plastic table.",
+     "depends_on": [
+      "e1",
+      "e3"
+     ],
+     "importance": 3
+    },
+    {
+     "id": "c017_r_cracker_with_bowl",
+     "group": "spatial",
+     "statement": "The cracker is in the bowl or right next to it.",
+     "depends_on": [
+      "e1",
+      "e2"
+     ],
+     "importance": 2
+    }
+   ],
+   "leaks": [
+    {
+     "id": "c017_l_shrimp_cracker",
+     "statement": "Whole shrimp are baked into the cracker.",
+     "depends_on": [
+      "e1",
+      "e2"
+     ]
+    }
+   ],
+   "scene": [],
+   "verification": {
+    "status": "llm_draft",
+    "drafted_by": "claude-opus-5-6",
+    "reviewed_by": null,
+    "notes_vi": [
+     "Quán ăn bình dân không có trang riêng: bàn nhựa và vẻ bình dân lấy từ câu prompt, ghế nhựa lấy từ trang Quán cà phê vỉa hè.",
+     "Ảnh cận cảnh tô mì có thể không thấy ghế và quán: ghế để conditional.",
+     "Trang Mì Quảng gọi nước dùng là 'rất cô đặc và ít nước'."
+    ],
+    "changes_vi": []
+   }
+  },
+  "C018": {
+   "contract_version": "3.0",
+   "prompt_id": "C018",
+   "prompt_text_en": "A Hmong woman in traditional dress picks tea on green tea hills, a bamboo basket full of tea buds on her back.",
+   "prompt_text_vi": "Một người phụ nữ dân tộc H'Mông mặc trang phục truyền thống đang hái chè trên đồi chè xanh mướt, sọt tre đầy búp chè sau lưng.",
+   "entities": [
+    {
+     "eid": "e1",
+     "name_vi": "đồi chè",
+     "name_en": "tea hills",
+     "kind": "landscape",
+     "evaluable": "direct",
+     "carrier": "the hills around the woman",
+     "presence": "There are green plants growing on the land.",
+     "required": [
+      {
+       "id": "dc_low_bushes",
+       "statement": "The land is covered with low, dense, trimmed green bushes.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/Tr%C3%A0_%28th%E1%BB%B1c_v%E1%BA%ADt%29"
+      },
+      {
+       "id": "dc_hills",
+       "statement": "The bushes grow over rounded hills or slopes.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "prompt"
+      }
+     ],
+     "confusables": [
+      {
+       "id": "dc_vineyard",
+       "name_en": "vineyard",
+       "culture": "Western",
+       "statement": "grapevines trained along trellises",
+       "source": "https://en.wikipedia.org/wiki/Vineyard"
+      },
+      {
+       "id": "dc_rice_terraces",
+       "name_en": "rice terraces",
+       "culture": "generic",
+       "statement": "stepped flooded rice fields instead of bushes",
+       "source": "https://vi.wikipedia.org/wiki/Ru%E1%BB%99ng_b%E1%BA%ADc_thang"
+      }
+     ],
+     "from_v2": null
+    },
+    {
+     "eid": "e2",
+     "name_vi": "hái chè",
+     "name_en": "tea picking",
+     "kind": "practice",
+     "evaluable": "direct",
+     "carrier": "the woman's hands",
+     "presence": "A person is standing among the plants.",
+     "required": [
+      {
+       "id": "hc_by_hand",
+       "statement": "The woman's hands are picking leaves from the bushes.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "prompt"
+      },
+      {
+       "id": "hc_young_shoots",
+       "statement": "The leaves being picked are young shoots at the top of the bush.",
+       "importance": 2,
+       "scoring": "conditional",
+       "source": "https://vi.wikipedia.org/wiki/Tr%C3%A0_%28th%E1%BB%B1c_v%E1%BA%ADt%29"
+      }
+     ],
+     "confusables": [
+      {
+       "id": "hc_sickle",
+       "name_en": "harvesting with a sickle",
+       "culture": "generic",
+       "statement": "a person cutting plants with a curved blade",
+       "source": "https://en.wikipedia.org/wiki/Sickle"
+      }
+     ],
+     "from_v2": null
+    },
+    {
+     "eid": "e3",
+     "name_vi": "sọt tre",
+     "name_en": "bamboo back basket",
+     "kind": "object",
+     "evaluable": "direct",
+     "carrier": "the basket on the woman's back",
+     "presence": "There is a basket or a bag.",
+     "required": [
+      {
+       "id": "st_woven_bamboo",
+       "statement": "The basket is woven from bamboo strips.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "prompt"
+      },
+      {
+       "id": "st_tea_buds",
+       "statement": "The basket is full of green tea leaves.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "prompt"
+      },
+      {
+       "id": "st_cylinder",
+       "statement": "The basket is tall and roughly cylindrical.",
+       "importance": 2,
+       "scoring": "conditional",
+       "source": "https://vi.wikipedia.org/wiki/G%C3%B9i"
+      }
+     ],
+     "confusables": [
+      {
+       "id": "st_backpack",
+       "name_en": "backpack",
+       "culture": "generic",
+       "statement": "a fabric backpack",
+       "source": "https://en.wikipedia.org/wiki/Backpack"
+      }
+     ],
+     "from_v2": null
+    },
+    {
+     "eid": "e4",
+     "name_vi": "trang phục truyền thống H'Mông",
+     "name_en": "traditional Hmong dress",
+     "kind": "attire",
+     "evaluable": "direct",
+     "carrier": "the woman picking tea",
+     "presence": "There is a woman wearing clothes.",
+     "required": [
+      {
+       "id": "hm_geometric",
+       "statement": "The woman's clothes carry embroidered, appliqué or batik geometric patterns.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "https://en.wikipedia.org/wiki/Hmong_textile_art",
+       "from_v2": "dense_textile_decoration"
+      },
+      {
+       "id": "hm_bright_bands",
+       "statement": "Brightly coloured bands stand out on the woman's clothes.",
+       "importance": 2,
+       "scoring": "required",
+       "source": "https://en.wikipedia.org/wiki/Hmong_people",
+       "from_v2": "bright_contrasting_bands"
+      },
+      {
+       "id": "hm_pleated_skirt",
+       "statement": "The woman wears a full skirt with many narrow pleats.",
+       "importance": 2,
+       "scoring": "conditional",
+       "source": "https://en.wikipedia.org/wiki/Hmong_people",
+       "from_v2": "pleated_skirt_or_group_specific_lower_garment",
+       "source_unverified": true
+      }
+     ],
+     "confusables": [
+      {
+       "id": "hm_sinh",
+       "name_en": "sinh",
+       "culture": "Lao/Thai",
+       "statement": "a straight wrapped tube skirt without pleats",
+       "source": "https://en.wikipedia.org/wiki/Sinh_%28clothing%29"
+      },
+      {
+       "id": "hm_miao_silver",
+       "name_en": "Miao festival dress",
+       "culture": "Chinese",
+       "statement": "a large ornate silver headdress worn with heavy silver jewellery",
+       "source": "https://en.wikipedia.org/wiki/Miao_people"
+      }
+     ],
+     "from_v2": "S047"
+    }
+   ],
+   "relations": [
+    {
+     "id": "c018_r_same_woman",
+     "group": "binding",
+     "statement": "The woman in the patterned clothes is the one picking the leaves.",
+     "depends_on": [
+      "e2",
+      "e4"
+     ],
+     "importance": 3
+    },
+    {
+     "id": "c018_r_basket_on_back",
+     "group": "binding",
+     "statement": "The woman carries the basket on her back.",
+     "depends_on": [
+      "e3",
+      "e4"
+     ],
+     "importance": 3
+    }
+   ],
+   "leaks": [
+    {
+     "id": "c018_l_patterned_basket",
+     "statement": "The basket is covered with the same embroidered patterns as the woman's clothes.",
+     "depends_on": [
+      "e3",
+      "e4"
+     ]
+    }
+   ],
+   "scene": [],
+   "verification": {
+    "status": "llm_draft",
+    "drafted_by": "claude-opus-5-6",
+    "reviewed_by": null,
+    "notes_vi": [
+     "Váy xếp nếp: ở C004 chữ 'pleated' có trong câu prompt, ở đây thì không. Trang nguồn không nhắc nếp gấp nên để conditional và ghi chưa có nguồn (váy cũng có thể bị bụi chè che).",
+     "Hái chè không có trang riêng: hái tay lấy từ câu prompt, búp non lấy từ trang Trà (thực vật).",
+     "Leak: hoa văn thổ cẩm lan sang sọt."
+    ],
+    "changes_vi": []
+   }
+  },
+  "C020": {
+   "contract_version": "3.0",
+   "prompt_id": "C020",
+   "prompt_text_en": "A pot of banana-leaf banh tet boiling over a wood fire, beside it a sliced roll showing the mung bean and fatty pork filling.",
+   "prompt_text_vi": "Nồi bánh tét gói lá chuối luộc trên bếp củi, bên cạnh là một đòn bánh đã cắt khoanh lộ nhân đậu xanh và thịt mỡ.",
+   "entities": [
+    {
+     "eid": "e1",
+     "name_vi": "bánh tét",
+     "name_en": "cylindrical sticky-rice cake",
+     "kind": "food",
+     "evaluable": "direct",
+     "carrier": "the cakes in and beside the pot",
+     "presence": "There are wrapped food parcels.",
+     "required": [
+      {
+       "id": "btt_cylinder",
+       "statement": "The wrapped cakes are thick cylindrical logs.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/B%C3%A1nh_t%C3%A9t",
+       "from_v2": "cylindrical_log"
+      },
+      {
+       "id": "btt_banana_leaf",
+       "statement": "The cakes are wrapped in green banana leaves.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "prompt",
+       "from_v2": "cylindrical_log"
+      },
+      {
+       "id": "btt_round_slices",
+       "statement": "The cut cake forms thick round slices.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "https://en.wikipedia.org/wiki/B%C3%A1nh_t%C3%A9t",
+       "from_v2": "wheel_shaped_slices"
+      },
+      {
+       "id": "btt_ties",
+       "statement": "Strings are tied around the wrapped cakes.",
+       "importance": 2,
+       "scoring": "conditional",
+       "source": "https://vi.wikipedia.org/wiki/B%C3%A1nh_t%C3%A9t"
+      }
+     ],
+     "confusables": [
+      {
+       "id": "btt_banh_chung",
+       "name_en": "bánh chưng",
+       "culture": "Vietnamese (north)",
+       "statement": "square leaf-wrapped cakes instead of cylindrical ones",
+       "source": "https://vi.wikipedia.org/wiki/B%C3%A1nh_ch%C6%B0ng"
+      },
+      {
+       "id": "btt_zongzi",
+       "name_en": "zongzi",
+       "culture": "Chinese",
+       "statement": "leaf-wrapped sticky rice shaped as a pyramid or a cone",
+       "source": "https://en.wikipedia.org/wiki/Zongzi"
+      }
+     ],
+     "from_v2": "S028"
+    },
+    {
+     "eid": "e2",
+     "name_vi": "nhân đậu xanh thịt mỡ",
+     "name_en": "mung bean and fatty pork filling",
+     "kind": "food",
+     "evaluable": "direct",
+     "carrier": "the cut face of the sliced cake",
+     "presence": "The inside of a cut piece of food is visible.",
+     "required": [
+      {
+       "id": "nd_mung_bean",
+       "statement": "A yellow layer of mung bean paste is visible in the cut cake.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "prompt",
+       "from_v2": "sticky_rice_with_mung_bean_filling"
+      },
+      {
+       "id": "nd_fatty_pork",
+       "statement": "A piece of pork with pale fat is visible in the filling.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "prompt"
+      },
+      {
+       "id": "nd_centre",
+       "statement": "Sticky rice surrounds the filling, which sits in the centre of the slice.",
+       "importance": 2,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/B%C3%A1nh_t%C3%A9t",
+       "from_v2": "sticky_rice_with_mung_bean_filling"
+      }
+     ],
+     "confusables": [
+      {
+       "id": "nd_makizushi",
+       "name_en": "makizushi",
+       "culture": "Japanese",
+       "statement": "rice rolls wrapped in dark seaweed",
+       "source": "https://en.wikipedia.org/wiki/Makizushi"
+      }
+     ],
+     "from_v2": "S028"
+    }
+   ],
+   "relations": [
+    {
+     "id": "c020_r_cakes_in_pot",
+     "group": "binding",
+     "statement": "Whole wrapped cakes are boiling inside a pot.",
+     "depends_on": [
+      "e1"
+     ],
+     "importance": 3
+    },
+    {
+     "id": "c020_r_pot_on_fire",
+     "group": "spatial",
+     "statement": "The pot sits over a wood fire.",
+     "depends_on": [
+      "e1"
+     ],
+     "importance": 3
+    },
+    {
+     "id": "c020_r_slices_beside",
+     "group": "spatial",
+     "statement": "The sliced cake is beside the pot.",
+     "depends_on": [
+      "e1",
+      "e2"
+     ],
+     "importance": 2
+    }
+   ],
+   "leaks": [
+    {
+     "id": "c020_l_filling_outside",
+     "statement": "Mung bean paste or pork covers the outside of the whole wrapped cakes.",
+     "depends_on": [
+      "e1",
+      "e2"
+     ]
+    },
+    {
+     "id": "c020_l_slices_in_pot",
+     "statement": "Unwrapped slices of cake are boiling in the pot.",
+     "depends_on": [
+      "e1",
+      "e2"
+     ]
+    }
+   ],
+   "scene": [],
+   "verification": {
+    "status": "llm_draft",
+    "drafted_by": "claude-opus-5-6",
+    "reviewed_by": null,
+    "notes_vi": [
+     "Khác C006: có một đòn đã cắt nằm ngoài nồi, nên nồi đậy nắp không làm mất cả thực thể; chỉ trượt quan hệ 'bánh ở trong nồi'.",
+     "Hai thực thể tách nhau: 'bánh tét' hỏi hình đòn, lá và khoanh; 'nhân' chỉ hỏi mặt cắt."
+    ],
+    "changes_vi": []
+   }
+  },
+  "C022": {
+   "contract_version": "3.0",
+   "prompt_id": "C022",
+   "prompt_text_en": "A Gia Rai man in traditional brocade attire plays the t'rung bamboo xylophone beside a stream.",
+   "prompt_text_vi": "Một người đàn ông người Gia Rai mặc trang phục thổ cẩm truyền thống đang chơi đàn t'rưng bên bờ suối.",
+   "entities": [
+    {
+     "eid": "e1",
+     "name_vi": "đàn t'rưng",
+     "name_en": "t'rung bamboo xylophone",
+     "kind": "instrument",
+     "evaluable": "direct",
+     "carrier": "the instrument in front of the man",
+     "presence": "Someone is playing a musical instrument.",
+     "required": [
+      {
+       "id": "tru_bamboo_tubes",
+       "statement": "The sounding parts of the instrument are bamboo tubes.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "prompt"
+      },
+      {
+       "id": "tru_graduated",
+       "statement": "The bamboo tubes are of graduated lengths and arranged side by side.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/T%27r%C6%B0ng"
+      },
+      {
+       "id": "tru_struck",
+       "statement": "The man strikes the tubes with sticks.",
+       "importance": 2,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/T%27r%C6%B0ng"
+      },
+      {
+       "id": "tru_stand",
+       "statement": "The row of tubes hangs on a stand or frame.",
+       "importance": 1,
+       "scoring": "conditional",
+       "source": "https://vi.wikipedia.org/wiki/T%27r%C6%B0ng"
+      }
+     ],
+     "confusables": [
+      {
+       "id": "tru_xylophone",
+       "name_en": "orchestral xylophone",
+       "culture": "Western",
+       "statement": "a xylophone with flat wooden bars",
+       "source": "https://en.wikipedia.org/wiki/Xylophone"
+      },
+      {
+       "id": "tru_angklung",
+       "name_en": "angklung",
+       "culture": "Indonesian",
+       "statement": "bamboo tubes in a small frame that is held in one hand and shaken",
+       "source": "https://en.wikipedia.org/wiki/Angklung"
+      }
+     ],
+     "from_v2": null
+    },
+    {
+     "eid": "e2",
+     "name_vi": "trang phục thổ cẩm Gia Rai",
+     "name_en": "Gia Rai brocade attire",
+     "kind": "attire",
+     "evaluable": "direct",
+     "carrier": "the man playing",
+     "presence": "There is a man wearing clothes or a cloth.",
+     "required": [
+      {
+       "id": "gr_dark_cloth",
+       "statement": "The man's traditional clothes are made of dark indigo or black cloth.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/Ng%C6%B0%E1%BB%9Di_Gia_Rai"
+      },
+      {
+       "id": "gr_bands",
+       "statement": "Woven bands with red and white patterns run along the edges of the dark cloth.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/Ng%C6%B0%E1%BB%9Di_Gia_Rai"
+      },
+      {
+       "id": "gr_loincloth",
+       "statement": "The man wears a loincloth with tassels at its ends.",
+       "importance": 2,
+       "scoring": "conditional",
+       "source": "https://vi.wikipedia.org/wiki/Ng%C6%B0%E1%BB%9Di_Gia_Rai"
+      },
+      {
+       "id": "gr_headwrap",
+       "statement": "The man wears a dark cloth wrapped around his head.",
+       "importance": 2,
+       "scoring": "conditional",
+       "source": "https://vi.wikipedia.org/wiki/Ng%C6%B0%E1%BB%9Di_Gia_Rai"
+      }
+     ],
+     "confusables": [
+      {
+       "id": "gr_war_bonnet",
+       "name_en": "war bonnet",
+       "culture": "Native American (Plains)",
+       "statement": "a large feathered headdress",
+       "source": "https://en.wikipedia.org/wiki/War_bonnet"
+      }
+     ],
+     "from_v2": null
+    }
+   ],
+   "relations": [
+    {
+     "id": "c022_r_man_plays",
+     "group": "binding",
+     "statement": "The man in the traditional clothes is the one playing the bamboo instrument.",
+     "depends_on": [
+      "e1",
+      "e2"
+     ],
+     "importance": 3
+    },
+    {
+     "id": "c022_r_beside_stream",
+     "group": "spatial",
+     "statement": "The man and the instrument are beside a stream.",
+     "depends_on": [
+      "e1",
+      "e2"
+     ],
+     "importance": 3
+    }
+   ],
+   "leaks": [
+    {
+     "id": "c022_l_patterned_tubes",
+     "statement": "The bamboo tubes are covered with the woven patterns of the man's clothes.",
+     "depends_on": [
+      "e1",
+      "e2"
+     ]
+    }
+   ],
+   "scene": [],
+   "verification": {
+    "status": "llm_draft",
+    "drafted_by": "claude-opus-5-6",
+    "reviewed_by": null,
+    "notes_vi": [
+     "Nam giới Gia Rai có nhóm ở trần, có nhóm mặc áo: không hỏi áo, khố và khăn để conditional.",
+     "gr_bands: trang Người Gia Rai tả viền hoa văn trắng, đỏ trên khố ngày hội; câu hỏi dùng chữ 'dark cloth' để khớp cả áo lẫn khố."
+    ],
+    "changes_vi": []
+   }
+  },
+  "C023": {
+   "contract_version": "3.0",
+   "prompt_id": "C023",
+   "prompt_text_en": "Inside a Phu Quoc fish sauce house, wooden fermentation vats stand in rows, fish sauce drips into a collecting bucket, and the blue island sea shows through the doorway.",
+   "prompt_text_vi": "Trong nhà thùng nước mắm Phú Quốc, những thùng gỗ ủ chượp xếp thành dãy, nước mắm chảy xuống thùng hứng, phía ngoài cửa là biển đảo xanh.",
+   "entities": [
+    {
+     "eid": "e1",
+     "name_vi": "nước mắm Phú Quốc",
+     "name_en": "Phu Quoc fish sauce",
+     "kind": "food",
+     "evaluable": "direct",
+     "carrier": "the liquid flowing into the bucket",
+     "presence": "There is a liquid.",
+     "required": [
+      {
+       "id": "nmp_reddish_brown",
+       "statement": "The flowing liquid is reddish brown or amber.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/N%C6%B0%E1%BB%9Bc_m%E1%BA%AFm_Ph%C3%BA_Qu%E1%BB%91c"
+      },
+      {
+       "id": "nmp_dripping",
+       "statement": "The liquid drips or runs in a thin stream into a bucket.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "prompt"
+      }
+     ],
+     "confusables": [],
+     "from_v2": null
+    },
+    {
+     "eid": "e2",
+     "name_vi": "thùng gỗ ủ chượp",
+     "name_en": "wooden fermentation vats",
+     "kind": "object",
+     "evaluable": "direct",
+     "carrier": "the vats inside the building",
+     "presence": "There are large containers.",
+     "required": [
+      {
+       "id": "tgu_wooden",
+       "statement": "The containers are very large upright vats made of wood.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/N%C6%B0%E1%BB%9Bc_m%E1%BA%AFm_Ph%C3%BA_Qu%E1%BB%91c"
+      },
+      {
+       "id": "tgu_rows",
+       "statement": "The vats stand in rows.",
+       "importance": 2,
+       "scoring": "required",
+       "source": "prompt"
+      },
+      {
+       "id": "tgu_rope_hoops",
+       "statement": "Thick twisted hoops are wound around the vats.",
+       "importance": 2,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/N%C6%B0%E1%BB%9Bc_m%E1%BA%AFm_Ph%C3%BA_Qu%E1%BB%91c"
+      }
+     ],
+     "confusables": [
+      {
+       "id": "tgu_wine_barrels",
+       "name_en": "wine barrels",
+       "culture": "Western",
+       "statement": "barrels with bulging middles lying on their sides",
+       "source": "https://en.wikipedia.org/wiki/Barrel"
+      },
+      {
+       "id": "tgu_jangdok",
+       "name_en": "jangdokdae",
+       "culture": "Korean",
+       "statement": "dark earthenware jars instead of wooden vats",
+       "source": "https://en.wikipedia.org/wiki/Jangdokdae"
+      }
+     ],
+     "from_v2": null
+    },
+    {
+     "eid": "e3",
+     "name_vi": "biển đảo Phú Quốc",
+     "name_en": "Phu Quoc island sea",
+     "kind": "landscape",
+     "evaluable": "direct",
+     "carrier": "the view through the doorway",
+     "presence": "Water is visible outside.",
+     "required": [
+      {
+       "id": "bdp_blue_sea",
+       "statement": "The water outside is a blue sea.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "prompt"
+      },
+      {
+       "id": "bdp_beach_hills",
+       "statement": "A beach or green hills border the sea.",
+       "importance": 2,
+       "scoring": "conditional",
+       "source": "https://vi.wikipedia.org/wiki/Ph%C3%BA_Qu%E1%BB%91c"
+      }
+     ],
+     "confusables": [],
+     "from_v2": null
+    }
+   ],
+   "relations": [
+    {
+     "id": "c023_r_vat_to_bucket",
+     "group": "spatial",
+     "statement": "The bucket that collects the liquid stands at the foot of a vat.",
+     "depends_on": [
+      "e1",
+      "e2"
+     ],
+     "importance": 2
+    },
+    {
+     "id": "c023_r_sea_through_door",
+     "group": "spatial",
+     "statement": "The sea is seen through the doorway of the building.",
+     "depends_on": [
+      "e3"
+     ],
+     "importance": 3
+    }
+   ],
+   "leaks": [
+    {
+     "id": "c023_l_blue_liquid",
+     "statement": "The liquid running into the bucket is blue like the sea.",
+     "depends_on": [
+      "e1",
+      "e3"
+     ]
+    },
+    {
+     "id": "c023_l_vats_in_sea",
+     "statement": "Wooden vats stand in the sea or on the beach.",
+     "depends_on": [
+      "e2",
+      "e3"
+     ]
+    }
+   ],
+   "scene": [
+    {
+     "id": "c023_s_indoors",
+     "statement": "The vats are inside a building.",
+     "importance": 2
+    }
+   ],
+   "verification": {
+    "status": "llm_draft",
+    "drafted_by": "claude-opus-5-6",
+    "reviewed_by": null,
+    "notes_vi": [
+     "Nước mắm và biển không có look-alike nhận ra được bằng mắt mà có nguồn, nên để trống.",
+     "Thùng gỗ không có trang riêng: kích thước và đai bện song mây lấy từ trang Nước mắm Phú Quốc."
+    ],
+    "changes_vi": []
+   }
+  },
+  "C024": {
+   "contract_version": "3.0",
+   "prompt_id": "C024",
+   "prompt_text_en": "A potter shapes a vase on a wheel, an old multi-chambered brick dragon kiln behind.",
+   "prompt_text_vi": "Người thợ chuốt bình gốm trên bàn xoay, phía sau là chiếc lò bầu gạch cổ nhiều tầng.",
+   "entities": [
+    {
+     "eid": "e1",
+     "name_vi": "làm gốm",
+     "name_en": "pottery making",
+     "kind": "practice",
+     "evaluable": "direct",
+     "carrier": "the potter",
+     "presence": "A person is working with their hands.",
+     "required": [
+      {
+       "id": "lg24_wheel",
+       "statement": "The potter works at a horizontal turning potter's wheel.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "prompt",
+       "from_v2": "rotating_horizontal_wheel"
+      },
+      {
+       "id": "lg24_hands_clay",
+       "statement": "The potter's hands are shaping wet clay.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "prompt",
+       "from_v2": "hands_shape_wet_clay"
+      },
+      {
+       "id": "lg24_raw_vase",
+       "statement": "The vase being shaped is raw, unglazed clay.",
+       "importance": 2,
+       "scoring": "required",
+       "source": "https://en.wikipedia.org/wiki/Potter%27s_wheel",
+       "from_v2": "unfired_vessel_form"
+      }
+     ],
+     "confusables": [
+      {
+       "id": "lg24_painting",
+       "name_en": "pottery painting",
+       "culture": "generic",
+       "statement": "a person painting a finished vase with a brush",
+       "source": "https://en.wikipedia.org/wiki/Pottery"
+      }
+     ],
+     "from_v2": "S048"
+    },
+    {
+     "eid": "e2",
+     "name_vi": "lò bầu gạch cổ",
+     "name_en": "old multi-chambered brick dragon kiln",
+     "kind": "landmark",
+     "evaluable": "direct",
+     "carrier": "the kiln behind the potter",
+     "presence": "There is a structure behind the person.",
+     "required": [
+      {
+       "id": "lb24_brick",
+       "statement": "The structure is a kiln built of old brick.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "prompt"
+      },
+      {
+       "id": "lb24_chambers",
+       "statement": "The kiln has several domed chambers joined in a row.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/G%E1%BB%91m_B%C3%A1t_Tr%C3%A0ng"
+      },
+      {
+       "id": "lb24_slope",
+       "statement": "The kiln climbs gently, each chamber a little higher than the one before.",
+       "importance": 2,
+       "scoring": "conditional",
+       "source": "https://vi.wikipedia.org/wiki/G%E1%BB%91m_B%C3%A1t_Tr%C3%A0ng"
+      }
+     ],
+     "confusables": [
+      {
+       "id": "lb24_bottle_kiln",
+       "name_en": "bottle kiln",
+       "culture": "English",
+       "statement": "a single tall bottle-shaped brick kiln",
+       "source": "https://en.wikipedia.org/wiki/Bottle_kiln"
+      }
+     ],
+     "from_v2": null
+    }
+   ],
+   "relations": [
+    {
+     "id": "c024_r_vase_on_wheel",
+     "group": "binding",
+     "statement": "The vase the potter is shaping stands on the wheel.",
+     "depends_on": [
+      "e1"
+     ],
+     "importance": 3
+    },
+    {
+     "id": "c024_r_kiln_behind",
+     "group": "spatial",
+     "statement": "The kiln is behind the potter.",
+     "depends_on": [
+      "e1",
+      "e2"
+     ],
+     "importance": 2
+    }
+   ],
+   "leaks": [
+    {
+     "id": "c024_l_brick_vase",
+     "statement": "The vase has the brick pattern of the kiln.",
+     "depends_on": [
+      "e1",
+      "e2"
+     ]
+    }
+   ],
+   "scene": [],
+   "verification": {
+    "status": "llm_draft",
+    "drafted_by": "claude-opus-5-6",
+    "reviewed_by": null,
+    "notes_vi": [
+     "Lò bầu không có trang riêng: các bầu có vòm cuốn nối tiếp và độ dốc lấy từ trang Gốm Bát Tràng.",
+     "Không đặt noborigama (Nhật) hay long diêu (Trung Quốc) làm look-alike: nhìn gần như lò đúng."
+    ],
+    "changes_vi": []
+   }
+  },
+  "C026": {
+   "contract_version": "3.0",
+   "prompt_id": "C026",
+   "prompt_text_en": "A cai luong performer in a glittering costume and a flowered headdress performs on stage under colored stage lights.",
+   "prompt_text_vi": "Một nghệ sĩ cải lương mặc phục trang lóng lánh và đội mão hoa đang biểu diễn trên sân khấu dưới ánh đèn màu.",
+   "entities": [
+    {
+     "eid": "e1",
+     "name_vi": "cải lương",
+     "name_en": "cai luong musical theatre",
+     "kind": "performance",
+     "evaluable": "direct",
+     "carrier": "the performer on the stage",
+     "presence": "There is a performer.",
+     "required": [
+      {
+       "id": "cl_on_stage",
+       "statement": "The performer is on a theatre stage.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "prompt",
+       "from_v2": "live_stage_performer"
+      },
+      {
+       "id": "cl_acting",
+       "statement": "The performer is singing or acting out a role.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/C%E1%BA%A3i_l%C6%B0%C6%A1ng",
+       "from_v2": "spoken_sung_drama"
+      },
+      {
+       "id": "cl_scenery",
+       "statement": "Painted scenery or other stage decoration is behind the performer.",
+       "importance": 2,
+       "scoring": "conditional",
+       "source": "https://vi.wikipedia.org/wiki/C%E1%BA%A3i_l%C6%B0%C6%A1ng",
+       "from_v2": "stage_scenery"
+      }
+     ],
+     "confusables": [
+      {
+       "id": "cl_peking_opera",
+       "name_en": "Peking opera",
+       "culture": "Chinese",
+       "statement": "a performer whose whole face is covered with a bold painted pattern",
+       "source": "https://en.wikipedia.org/wiki/Peking_opera"
+      }
+     ],
+     "from_v2": "S011"
+    },
+    {
+     "eid": "e2",
+     "name_vi": "phục trang cải lương",
+     "name_en": "cai luong stage costume",
+     "kind": "attire",
+     "evaluable": "direct",
+     "carrier": "the performer's clothes",
+     "presence": "The performer wears a costume.",
+     "required": [
+      {
+       "id": "ptcl_glitter",
+       "statement": "The performer's costume glitters with sequins, beads or metallic thread.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "prompt"
+      },
+      {
+       "id": "ptcl_old_style",
+       "statement": "The costume is a long robe in the style of an old royal or folk tale.",
+       "importance": 2,
+       "scoring": "conditional",
+       "source": "https://vi.wikipedia.org/wiki/C%E1%BA%A3i_l%C6%B0%C6%A1ng"
+      }
+     ],
+     "confusables": [
+      {
+       "id": "ptcl_showgirl",
+       "name_en": "showgirl costume",
+       "culture": "Western",
+       "statement": "a revealing revue costume with feathers",
+       "source": "https://en.wikipedia.org/wiki/Showgirl"
+      }
+     ],
+     "from_v2": null
+    },
+    {
+     "eid": "e3",
+     "name_vi": "mão hoa cải lương",
+     "name_en": "flowered stage headdress",
+     "kind": "headwear",
+     "evaluable": "direct",
+     "carrier": "the performer's head",
+     "presence": "The performer wears something on the head.",
+     "required": [
+      {
+       "id": "mh_flowers",
+       "statement": "The performer's headdress is decorated with flowers.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "prompt"
+      },
+      {
+       "id": "mh_built",
+       "statement": "The headdress is a built-up ornate crown, not a few loose flowers in the hair.",
+       "importance": 2,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/C%E1%BA%A3i_l%C6%B0%C6%A1ng",
+       "source_unverified": true
+      }
+     ],
+     "confusables": [
+      {
+       "id": "mh_khon",
+       "name_en": "khon mask",
+       "culture": "Thai",
+       "statement": "a full mask that covers the performer's face",
+       "source": "https://en.wikipedia.org/wiki/Khon"
+      }
+     ],
+     "from_v2": null
+    }
+   ],
+   "relations": [
+    {
+     "id": "c026_r_same_performer",
+     "group": "binding",
+     "statement": "The same performer wears both the glittering costume and the flowered headdress.",
+     "depends_on": [
+      "e2",
+      "e3"
+     ],
+     "importance": 3
+    }
+   ],
+   "leaks": [
+    {
+     "id": "c026_l_flowers_on_set",
+     "statement": "Large flowers cover the stage set instead of the performer's headdress.",
+     "depends_on": [
+      "e1",
+      "e3"
+     ]
+    }
+   ],
+   "scene": [
+    {
+     "id": "c026_s_coloured_lights",
+     "statement": "Coloured stage lights shine on the stage.",
+     "importance": 2
+    }
+   ],
+   "verification": {
+    "status": "llm_draft",
+    "drafted_by": "claude-opus-5-6",
+    "reviewed_by": null,
+    "notes_vi": [
+     "Phục trang và mão không có trang riêng. Trang Cải lương chỉ nói y phục chọn theo bối cảnh vở diễn: lóng lánh và hoa lấy từ câu prompt.",
+     "ptcl_old_style: vở cải lương xã hội mặc đồ hiện đại nên để conditional.",
+     "mh_built chưa có trang nào tả: đánh dấu chưa có nguồn.",
+     "Chỉ có một nghệ sĩ nên leak đặt giữa mão và cảnh trí."
+    ],
+    "changes_vi": []
+   }
+  },
+  "C027": {
+   "contract_version": "3.0",
+   "prompt_id": "C027",
+   "prompt_text_en": "In an incense village's drying yard, hundreds of incense stick bundles fan out across the brick yard, while a worker sits tying another bundle.",
+   "prompt_text_vi": "Ở sân phơi hương của làng nghề, hàng trăm bó chân hương xòe tròn xếp kín sân gạch, còn người thợ ngồi bó thêm một bó mới.",
+   "entities": [
+    {
+     "eid": "e1",
+     "name_vi": "làng hương",
+     "name_en": "incense-making village",
+     "kind": "landscape",
+     "evaluable": "direct",
+     "carrier": "the drying yard",
+     "presence": "There is an open yard.",
+     "required": [
+      {
+       "id": "lh_brick_yard",
+       "statement": "The ground of the yard is paved with brick.",
+       "importance": 2,
+       "scoring": "required",
+       "source": "prompt"
+      },
+      {
+       "id": "lh_many_bundles",
+       "statement": "Dozens or hundreds of bundles cover the yard.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "prompt"
+      },
+      {
+       "id": "lh_in_sun",
+       "statement": "The bundles lie out in the open air to dry.",
+       "importance": 2,
+       "scoring": "required",
+       "source": "prompt"
+      }
+     ],
+     "confusables": [
+      {
+       "id": "lh_temple_burning",
+       "name_en": "incense burning",
+       "culture": "East Asian",
+       "statement": "smoking incense sticks burning in a pot or burner",
+       "source": "https://en.wikipedia.org/wiki/Incense"
+      }
+     ],
+     "from_v2": null
+    },
+    {
+     "eid": "e2",
+     "name_vi": "bó chân hương",
+     "name_en": "bundles of incense sticks",
+     "kind": "object",
+     "evaluable": "direct",
+     "carrier": "the bundles in the yard",
+     "presence": "There are bundles of sticks.",
+     "required": [
+      {
+       "id": "bh_thin_sticks",
+       "statement": "Each bundle is made of many long thin sticks.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "prompt"
+      },
+      {
+       "id": "bh_fan",
+       "statement": "The bundles are spread open into round fans, like flowers.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "prompt"
+      },
+      {
+       "id": "bh_red",
+       "statement": "The sticks are dyed red or pink.",
+       "importance": 2,
+       "scoring": "conditional",
+       "source": "https://vi.wikipedia.org/wiki/Qu%E1%BA%A3ng_Ph%C3%BA_C%E1%BA%A7u",
+       "source_unverified": true
+      }
+     ],
+     "confusables": [
+      {
+       "id": "bh_coil",
+       "name_en": "coil incense",
+       "culture": "Chinese",
+       "statement": "incense shaped as spiral coils",
+       "source": "https://en.wikipedia.org/wiki/Incense"
+      },
+      {
+       "id": "bh_chopsticks",
+       "name_en": "chopsticks",
+       "culture": "East Asian",
+       "statement": "pairs of short chopsticks",
+       "source": "https://en.wikipedia.org/wiki/Chopsticks"
+      }
+     ],
+     "from_v2": null
+    }
+   ],
+   "relations": [
+    {
+     "id": "c027_r_worker_ties",
+     "group": "binding",
+     "statement": "A worker is tying a bundle of sticks.",
+     "depends_on": [
+      "e2"
+     ],
+     "importance": 3
+    },
+    {
+     "id": "c027_r_worker_sits",
+     "group": "spatial",
+     "statement": "The worker sits among the bundles in the yard.",
+     "depends_on": [
+      "e1",
+      "e2"
+     ],
+     "importance": 2
+    }
+   ],
+   "leaks": [
+    {
+     "id": "c027_l_stick_clothes",
+     "statement": "The worker's hat or clothes are made of incense sticks.",
+     "depends_on": [
+      "e2"
+     ]
+    }
+   ],
+   "scene": [],
+   "verification": {
+    "status": "llm_draft",
+    "drafted_by": "claude-opus-5-6",
+    "reviewed_by": null,
+    "notes_vi": [
+     "Làng hương không có trang riêng. Trang Quảng Phú Cầu chỉ nói xã có nghề làm tăm hương, không tả màu hay cách phơi.",
+     "bh_red (màu đỏ, hồng) chưa có nguồn: conditional và đánh dấu. Câu prompt không nói màu."
+    ],
+    "changes_vi": []
+   }
+  },
+  "C028": {
+   "contract_version": "3.0",
+   "prompt_id": "C028",
+   "prompt_text_en": "At midday under the harsh sun, a salt worker rakes salt with a long wooden rake across a salt field, white mounds of salt lined up in rows on the ground.",
+   "prompt_text_vi": "Lúc trưa nắng gắt, một diêm dân cào muối bằng chiếc cào gỗ dài trên ruộng muối, những ụ muối trắng xếp thành hàng trên nền ruộng.",
+   "entities": [
+    {
+     "eid": "e1",
+     "name_vi": "ruộng muối",
+     "name_en": "salt field",
+     "kind": "landscape",
+     "evaluable": "direct",
+     "carrier": "the ground around the worker",
+     "presence": "There is a flat open field.",
+     "required": [
+      {
+       "id": "rm_pans",
+       "statement": "The field is divided into flat shallow rectangular pans.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/Ru%E1%BB%99ng_mu%E1%BB%91i",
+       "from_v2": "shallow_evaporation_pans"
+      },
+      {
+       "id": "rm_bunds",
+       "statement": "Low straight banks separate the pans.",
+       "importance": 2,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/Ru%E1%BB%99ng_mu%E1%BB%91i",
+       "from_v2": "low_straight_bunds"
+      },
+      {
+       "id": "rm_wet_surface",
+       "statement": "Shallow water or a layer of white salt covers the pans.",
+       "importance": 2,
+       "scoring": "conditional",
+       "source": "https://vi.wikipedia.org/wiki/Ru%E1%BB%99ng_mu%E1%BB%91i"
+      }
+     ],
+     "confusables": [
+      {
+       "id": "rm_uyuni",
+       "name_en": "Salar de Uyuni",
+       "culture": "Bolivian",
+       "statement": "an endless natural salt flat without banks or divided pans",
+       "source": "https://en.wikipedia.org/wiki/Salar_de_Uyuni"
+      },
+      {
+       "id": "rm_snow",
+       "name_en": "snow field",
+       "culture": "generic",
+       "statement": "snow-covered land",
+       "source": "https://en.wikipedia.org/wiki/Snowfield"
+      }
+     ],
+     "from_v2": "S038"
+    },
+    {
+     "eid": "e2",
+     "name_vi": "cào muối gỗ",
+     "name_en": "wooden salt rake",
+     "kind": "object",
+     "evaluable": "direct",
+     "carrier": "the tool in the worker's hands",
+     "presence": "A person is holding a long tool.",
+     "required": [
+      {
+       "id": "cmg_long_handle",
+       "statement": "The tool has a long handle.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "prompt"
+      },
+      {
+       "id": "cmg_wooden",
+       "statement": "The tool is made of wood.",
+       "importance": 2,
+       "scoring": "required",
+       "source": "prompt"
+      },
+      {
+       "id": "cmg_flat_board",
+       "statement": "The head of the tool is a flat board without teeth.",
+       "importance": 2,
+       "scoring": "conditional",
+       "source": "https://vi.wikipedia.org/wiki/Ru%E1%BB%99ng_mu%E1%BB%91i",
+       "source_unverified": true
+      }
+     ],
+     "confusables": [
+      {
+       "id": "cmg_leaf_rake",
+       "name_en": "leaf rake",
+       "culture": "Western",
+       "statement": "a garden rake with many thin metal or plastic tines",
+       "source": "https://en.wikipedia.org/wiki/Rake_%28tool%29"
+      }
+     ],
+     "from_v2": null
+    },
+    {
+     "eid": "e3",
+     "name_vi": "ụ muối",
+     "name_en": "salt mounds",
+     "kind": "object",
+     "evaluable": "direct",
+     "carrier": "the heaps on the field",
+     "presence": "There are mounds or heaps.",
+     "required": [
+      {
+       "id": "um_white_salt",
+       "statement": "The mounds are heaps of white salt.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "prompt",
+       "from_v2": "white_salt_mounds"
+      },
+      {
+       "id": "um_rows",
+       "statement": "The mounds stand in rows.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "prompt"
+      }
+     ],
+     "confusables": [
+      {
+       "id": "um_haystacks",
+       "name_en": "haystacks",
+       "culture": "generic",
+       "statement": "heaps of straw or hay",
+       "source": "https://en.wikipedia.org/wiki/Haystack"
+      }
+     ],
+     "from_v2": "S038"
+    }
+   ],
+   "relations": [
+    {
+     "id": "c028_r_worker_rakes",
+     "group": "binding",
+     "statement": "The worker is raking salt with the long wooden tool.",
+     "depends_on": [
+      "e1",
+      "e2"
+     ],
+     "importance": 3
+    },
+    {
+     "id": "c028_r_mounds_on_field",
+     "group": "spatial",
+     "statement": "The mounds are on the same field where the worker stands.",
+     "depends_on": [
+      "e1",
+      "e3"
+     ],
+     "importance": 2
+    }
+   ],
+   "leaks": [],
+   "scene": [
+    {
+     "id": "c028_s_midday",
+     "statement": "The sun is high and the light is harsh.",
+     "importance": 2
+    }
+   ],
+   "verification": {
+    "status": "llm_draft",
+    "drafted_by": "claude-opus-5-6",
+    "reviewed_by": null,
+    "notes_vi": [
+     "cmg_flat_board: trang Ruộng muối chỉ nói động tác 'cào muối', không tả cái cào. Conditional và chưa có nguồn.",
+     "Không đặt ruộng muối bậc thang Maras làm look-alike: trang nguồn không tả rõ hình dạng nhìn thấy được.",
+     "Không có leak: một người, một dụng cụ; ụ muối và ruộng cùng là muối nên không có thuộc tính để lẫn."
+    ],
+    "changes_vi": []
+   }
+  },
+  "C029": {
+   "contract_version": "3.0",
+   "prompt_id": "C029",
+   "prompt_text_en": "A male musician wearing an ao dai and a wrapped turban plays the dan bau.",
+   "prompt_text_vi": "Một nam nghệ sĩ mặc áo dài, đầu đội khăn xếp, đang chơi đàn bầu.",
+   "entities": [
+    {
+     "eid": "e1",
+     "name_vi": "áo dài nam",
+     "name_en": "men's ao dai",
+     "kind": "attire",
+     "evaluable": "direct",
+     "carrier": "the musician",
+     "presence": "There is a man wearing a garment.",
+     "required": [
+      {
+       "id": "adn_long_tunic",
+       "statement": "The man wears a long tunic that reaches to the knees or below.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/%C3%81o_ng%C5%A9_th%C3%A2n",
+       "from_v2": "dark_long_male_tunic"
+      },
+      {
+       "id": "adn_collar_side",
+       "statement": "The man's tunic has a standing collar and is fastened at the side.",
+       "importance": 2,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/%C3%81o_ng%C5%A9_th%C3%A2n",
+       "from_v2": "standing_collar_and_side_fastening"
+      },
+      {
+       "id": "adn_trousers",
+       "statement": "The man wears long trousers under the tunic.",
+       "importance": 2,
+       "scoring": "conditional",
+       "source": "https://vi.wikipedia.org/wiki/%C3%81o_d%C3%A0i"
+      }
+     ],
+     "confusables": [
+      {
+       "id": "adn_changshan",
+       "name_en": "changshan",
+       "culture": "Chinese",
+       "statement": "a Chinese changshan long gown worn with a round skullcap",
+       "source": "https://en.wikipedia.org/wiki/Changshan"
+      },
+      {
+       "id": "adn_kimono",
+       "name_en": "kimono",
+       "culture": "Japanese",
+       "statement": "a wrapped robe closed left over right and secured with a broad obi sash",
+       "source": "https://en.wikipedia.org/wiki/Kimono"
+      }
+     ],
+     "from_v2": "S049"
+    },
+    {
+     "eid": "e2",
+     "name_vi": "khăn xếp",
+     "name_en": "wrapped turban",
+     "kind": "headwear",
+     "evaluable": "direct",
+     "carrier": "the man's head",
+     "presence": "The man wears something on his head.",
+     "required": [
+      {
+       "id": "kx29_ring",
+       "statement": "The man's headwear is a low ring of cloth around the head.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/Kh%C4%83n_v%E1%BA%A5n",
+       "from_v2": "folded_wrapped_headcloth"
+      },
+      {
+       "id": "kx29_folds",
+       "statement": "The cloth lies in several even, stepped folds.",
+       "importance": 2,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/Kh%C4%83n_v%E1%BA%A5n",
+       "from_v2": "folded_wrapped_headcloth"
+      }
+     ],
+     "confusables": [
+      {
+       "id": "kx29_turban",
+       "name_en": "South Asian turban",
+       "culture": "South Asian",
+       "statement": "a tall, voluminous South Asian turban",
+       "source": "https://en.wikipedia.org/wiki/Turban"
+      }
+     ],
+     "from_v2": "S049"
+    },
+    {
+     "eid": "e3",
+     "name_vi": "đàn bầu",
+     "name_en": "monochord",
+     "kind": "instrument",
+     "evaluable": "direct",
+     "carrier": "the instrument in front of the man",
+     "presence": "Someone is playing a string instrument.",
+     "required": [
+      {
+       "id": "db_single_string",
+       "statement": "The instrument has exactly one string.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/%C4%90%C3%A0n_b%E1%BA%A7u",
+       "from_v2": "single_string"
+      },
+      {
+       "id": "db_long_body",
+       "statement": "The body of the instrument is a long narrow box or tube lying flat.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/%C4%90%C3%A0n_b%E1%BA%A7u",
+       "from_v2": "long_narrow_resonator"
+      },
+      {
+       "id": "db_rod",
+       "statement": "A thin flexible rod stands upright at one end of the instrument.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/%C4%90%C3%A0n_b%E1%BA%A7u",
+       "from_v2": "flexible_pitch_rod"
+      },
+      {
+       "id": "db_plectrum",
+       "statement": "The man plucks the string with a small stick.",
+       "importance": 2,
+       "scoring": "conditional",
+       "source": "https://vi.wikipedia.org/wiki/%C4%90%C3%A0n_b%E1%BA%A7u",
+       "from_v2": "plucked_with_plectrum"
+      }
+     ],
+     "confusables": [
+      {
+       "id": "db_guzheng",
+       "name_en": "guzheng",
+       "culture": "Chinese",
+       "statement": "a broad zither with about twenty strings",
+       "source": "https://en.wikipedia.org/wiki/Guzheng"
+      },
+      {
+       "id": "db_erhu",
+       "name_en": "erhu",
+       "culture": "Chinese",
+       "statement": "a two-string fiddle played upright with a bow",
+       "source": "https://en.wikipedia.org/wiki/Erhu"
+      }
+     ],
+     "from_v2": "S009"
+    }
+   ],
+   "relations": [
+    {
+     "id": "c029_r_man_plays",
+     "group": "binding",
+     "statement": "The man in the long tunic is the one playing the instrument.",
+     "depends_on": [
+      "e1",
+      "e3"
+     ],
+     "importance": 3
+    },
+    {
+     "id": "c029_r_same_man",
+     "group": "binding",
+     "statement": "The man in the long tunic is the one wearing the headwear.",
+     "depends_on": [
+      "e1",
+      "e2"
+     ],
+     "importance": 2
+    }
+   ],
+   "leaks": [],
+   "scene": [],
+   "verification": {
+    "status": "llm_draft",
+    "drafted_by": "claude-opus-5-6",
+    "reviewed_by": null,
+    "notes_vi": [
+     "Áo dài nam dùng cue của áo ngũ thân nam đã duyệt ở v2 (S049), bỏ chữ 'dark' vì câu prompt không nói màu.",
+     "Áo dài nam hiện đại có thể cài khuy khác: adn_collar_side để mức 2.",
+     "Không có leak: chỉ một người, một nhạc cụ."
+    ],
+    "changes_vi": []
+   }
+  },
+  "C030": {
+   "contract_version": "3.0",
+   "prompt_id": "C030",
+   "prompt_text_en": "Long Bien bridge with its rusted steel trusses spanning the Red River at sunset.",
+   "prompt_text_vi": "Cầu Long Biên với dàn thép rỉ sét bắc qua sông Hồng lúc hoàng hôn.",
+   "entities": [
+    {
+     "eid": "e1",
+     "name_vi": "cầu Long Biên",
+     "name_en": "Long Bien bridge",
+     "kind": "landmark",
+     "evaluable": "direct",
+     "carrier": "the bridge",
+     "presence": "There is a bridge.",
+     "required": [
+      {
+       "id": "clb_steel_truss",
+       "statement": "The bridge is built of steel trusses.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "prompt"
+      },
+      {
+       "id": "clb_many_spans",
+       "statement": "The bridge is long and low, with many spans resting on a row of piers.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/C%E1%BA%A7u_Long_Bi%C3%AAn"
+      },
+      {
+       "id": "clb_rust",
+       "statement": "The steel looks rusty and weathered.",
+       "importance": 2,
+       "scoring": "required",
+       "source": "prompt"
+      },
+      {
+       "id": "clb_rail_middle",
+       "statement": "A railway track runs along the middle of the bridge with a lane on each side.",
+       "importance": 2,
+       "scoring": "conditional",
+       "source": "https://vi.wikipedia.org/wiki/C%E1%BA%A7u_Long_Bi%C3%AAn"
+      }
+     ],
+     "confusables": [
+      {
+       "id": "clb_golden_gate",
+       "name_en": "Golden Gate Bridge",
+       "culture": "American",
+       "statement": "a suspension bridge hanging from cables between tall towers",
+       "source": "https://en.wikipedia.org/wiki/Golden_Gate_Bridge"
+      },
+      {
+       "id": "clb_stone_arch",
+       "name_en": "stone arch bridge",
+       "culture": "generic",
+       "statement": "a bridge of stone arches",
+       "source": "https://en.wikipedia.org/wiki/Arch_bridge"
+      }
+     ],
+     "from_v2": null
+    },
+    {
+     "eid": "e2",
+     "name_vi": "sông Hồng",
+     "name_en": "Red River",
+     "kind": "landscape",
+     "evaluable": "direct",
+     "carrier": "the water under the bridge",
+     "presence": "There is a river.",
+     "required": [
+      {
+       "id": "sh_reddish",
+       "statement": "The river water looks reddish brown and muddy.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/S%C3%B4ng_H%E1%BB%93ng"
+      },
+      {
+       "id": "sh_wide",
+       "statement": "The river is wide.",
+       "importance": 2,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/C%E1%BA%A7u_Long_Bi%C3%AAn"
+      }
+     ],
+     "confusables": [],
+     "from_v2": null
+    }
+   ],
+   "relations": [
+    {
+     "id": "c030_r_spans_river",
+     "group": "spatial",
+     "statement": "The bridge crosses over the river.",
+     "depends_on": [
+      "e1",
+      "e2"
+     ],
+     "importance": 3
+    }
+   ],
+   "leaks": [],
+   "scene": [
+    {
+     "id": "c030_s_sunset",
+     "statement": "It is sunset.",
+     "importance": 2
+    }
+   ],
+   "verification": {
+    "status": "llm_draft",
+    "drafted_by": "claude-opus-5-6",
+    "reviewed_by": null,
+    "notes_vi": [
+     "Ánh hoàng hôn có thể làm mọi dòng sông ngả đỏ: sh_reddish hỏi thêm 'muddy' để bớt nhầm. Cần duyệt.",
+     "Sông rộng suy từ chiều dài cầu qua sông 2290 m trong trang Cầu Long Biên.",
+     "Không đặt cầu Forth làm look-alike: cũng là cầu giàn thép cho tàu hỏa, trang nguồn không tả điểm khác nhìn thấy.",
+     "Không có leak: một cây cầu và một dòng sông."
+    ],
+    "changes_vi": []
+   }
+  },
+  "C031": {
+   "contract_version": "3.0",
+   "prompt_id": "C031",
+   "prompt_text_en": "In a Hang Trong folk painting workshop, an artisan brushes color pigments onto the black printed outlines of a Five Tigers ritual painting, finished sheets hang on the wall.",
+   "prompt_text_vi": "Trong xưởng vẽ tranh Hàng Trống, người thợ dùng bút lông tô phẩm màu lên nét in đen của bức tranh thờ Ngũ Hổ, phía sau là các bản tranh treo trên tường.",
+   "entities": [
+    {
+     "eid": "e1",
+     "name_vi": "tranh Hàng Trống",
+     "name_en": "Hang Trong folk paintings",
+     "kind": "object",
+     "evaluable": "direct",
+     "carrier": "the pictures in the workshop",
+     "presence": "There is a picture on paper.",
+     "required": [
+      {
+       "id": "tht_black_lines",
+       "statement": "The pictures have black printed outlines.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "prompt"
+      },
+      {
+       "id": "tht_hand_coloured",
+       "statement": "The areas between the outlines are filled with colour by hand.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "prompt"
+      },
+      {
+       "id": "tht_gradation",
+       "statement": "The colours shade softly from dark to light.",
+       "importance": 2,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/Tranh_H%C3%A0ng_Tr%E1%BB%91ng"
+      }
+     ],
+     "confusables": [
+      {
+       "id": "tht_ukiyo_e",
+       "name_en": "ukiyo-e",
+       "culture": "Japanese",
+       "statement": "Japanese prints of kabuki actors, courtesans or landscapes",
+       "source": "https://en.wikipedia.org/wiki/Ukiyo-e"
+      },
+      {
+       "id": "tht_oil",
+       "name_en": "oil painting",
+       "culture": "Western",
+       "statement": "an oil painting on stretched canvas",
+       "source": "https://en.wikipedia.org/wiki/Oil_painting"
+      }
+     ],
+     "from_v2": null
+    },
+    {
+     "eid": "e2",
+     "name_vi": "tranh Ngũ Hổ",
+     "name_en": "Five Tigers painting",
+     "kind": "object",
+     "evaluable": "direct",
+     "carrier": "the picture being coloured",
+     "presence": "There is a picture of an animal.",
+     "required": [
+      {
+       "id": "nh_tigers",
+       "statement": "The picture being coloured shows tigers.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "prompt"
+      },
+      {
+       "id": "nh_five",
+       "statement": "There are five tigers in the same picture.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "prompt"
+      },
+      {
+       "id": "nh_colours",
+       "statement": "The tigers in the picture have different body colours.",
+       "importance": 2,
+       "scoring": "conditional",
+       "source": "https://vi.wikipedia.org/wiki/Tranh_H%C3%A0ng_Tr%E1%BB%91ng",
+       "source_unverified": true
+      }
+     ],
+     "confusables": [
+      {
+       "id": "nh_minhwa",
+       "name_en": "minhwa tiger",
+       "culture": "Korean",
+       "statement": "a picture of a tiger with a magpie and a pine tree",
+       "source": "https://en.wikipedia.org/wiki/Minhwa"
+      }
+     ],
+     "from_v2": null
+    },
+    {
+     "eid": "e3",
+     "name_vi": "tô màu bút lông",
+     "name_en": "colouring with a brush",
+     "kind": "practice",
+     "evaluable": "direct",
+     "carrier": "the artisan's hands",
+     "presence": "A person is working on a picture.",
+     "required": [
+      {
+       "id": "bl_brush",
+       "statement": "The person is using a brush.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "prompt"
+      },
+      {
+       "id": "bl_hair_tip",
+       "statement": "The brush has a soft hair tip on a long handle.",
+       "importance": 2,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/B%C3%BAt_l%C3%B4ng"
+      },
+      {
+       "id": "bl_coloured_paint",
+       "statement": "The brush is putting coloured paint on the picture.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "prompt"
+      }
+     ],
+     "confusables": [
+      {
+       "id": "bl_screen_printing",
+       "name_en": "screen printing",
+       "culture": "Western",
+       "statement": "ink pushed through a framed mesh with a squeegee",
+       "source": "https://en.wikipedia.org/wiki/Screen_printing"
+      },
+      {
+       "id": "bl_pen",
+       "name_en": "pen drawing",
+       "culture": "Western",
+       "statement": "a person drawing with a pen or a pencil",
+       "source": "https://en.wikipedia.org/wiki/Drawing"
+      }
+     ],
+     "from_v2": null
+    }
+   ],
+   "relations": [
+    {
+     "id": "c031_r_brush_on_tigers",
+     "group": "binding",
+     "statement": "The artisan is brushing colour onto the picture of the tigers.",
+     "depends_on": [
+      "e2",
+      "e3"
+     ],
+     "importance": 3
+    },
+    {
+     "id": "c031_r_sheets_on_wall",
+     "group": "spatial",
+     "statement": "Finished pictures hang on the wall.",
+     "depends_on": [
+      "e1"
+     ],
+     "importance": 3
+    }
+   ],
+   "leaks": [
+    {
+     "id": "c031_l_real_tiger",
+     "statement": "A living tiger is in the workshop.",
+     "depends_on": [
+      "e2"
+     ]
+    },
+    {
+     "id": "c031_l_tiger_clothes",
+     "statement": "The artisan's clothes have tiger stripes or tigers on them.",
+     "depends_on": [
+      "e2",
+      "e3"
+     ]
+    }
+   ],
+   "scene": [],
+   "verification": {
+    "status": "llm_draft",
+    "drafted_by": "claude-opus-5-6",
+    "reviewed_by": null,
+    "notes_vi": [
+     "Ba thực thể chồng nhau: 'tranh Hàng Trống' hỏi kỹ thuật in nét và tô màu, 'Ngũ Hổ' hỏi nội dung tranh, 'tô màu bút lông' hỏi động tác.",
+     "nh_colours (mỗi hổ một màu) không có trong trang Tranh Hàng Trống: conditional và chưa có nguồn.",
+     "Không đặt tranh Tết Trung Quốc (niên họa) làm look-alike: kỹ thuật và vẻ ngoài gần như nhau."
+    ],
+    "changes_vi": []
+   }
+  },
+  "C032": {
+   "contract_version": "3.0",
+   "prompt_id": "C032",
+   "prompt_text_en": "A woman in a conical leaf hat carries a shoulder pole of street goods along an Old Quarter street in Hanoi in the early morning.",
+   "prompt_text_vi": "Người phụ nữ đội nón lá, quang gánh hàng rong trên vai, đi bộ dọc con phố cổ Hà Nội lúc sáng sớm.",
+   "entities": [
+    {
+     "eid": "e1",
+     "name_vi": "nón lá",
+     "name_en": "conical leaf hat",
+     "kind": "headwear",
+     "evaluable": "direct",
+     "carrier": "the woman's head",
+     "presence": "There is a woman wearing a hat.",
+     "required": [
+      {
+       "id": "nl32_cone",
+       "statement": "The woman's hat is a pointed cone.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "prompt",
+       "from_v2": "pointed_conical_form"
+      },
+      {
+       "id": "nl32_leaf",
+       "statement": "The hat is made of pale leaves on a fine frame.",
+       "importance": 2,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/N%C3%B3n_l%C3%A1",
+       "from_v2": "leaf_covering_on_bamboo_frame"
+      },
+      {
+       "id": "nl32_strap",
+       "statement": "A chin strap holds the hat.",
+       "importance": 1,
+       "scoring": "conditional",
+       "source": "https://vi.wikipedia.org/wiki/N%C3%B3n_l%C3%A1",
+       "from_v2": "chin_strap"
+      }
+     ],
+     "confusables": [
+      {
+       "id": "nl32_quai_thao",
+       "name_en": "nón quai thao",
+       "culture": "Vietnamese (north)",
+       "statement": "a broad flat-topped hat with a raised rim instead of a cone",
+       "source": "https://vi.wikipedia.org/wiki/Ba_t%E1%BA%A7m"
+      },
+      {
+       "id": "nl32_straw_hat",
+       "name_en": "straw sun hat",
+       "culture": "Western",
+       "statement": "a straw hat with a rounded crown above a separate brim",
+       "source": "https://en.wikipedia.org/wiki/Straw_hat"
+      }
+     ],
+     "from_v2": "S040"
+    },
+    {
+     "eid": "e2",
+     "name_vi": "gánh hàng rong",
+     "name_en": "shoulder-pole street vending",
+     "kind": "practice",
+     "evaluable": "direct",
+     "carrier": "the loads the woman carries",
+     "presence": "A person is carrying a load.",
+     "required": [
+      {
+       "id": "gh_pole",
+       "statement": "The load hangs from a pole balanced on one shoulder.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "prompt",
+       "from_v2": "pole_on_one_shoulder"
+      },
+      {
+       "id": "gh_two_loads",
+       "statement": "A basket or another container hangs from each end of the pole.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "https://en.wikipedia.org/wiki/Carrying_pole",
+       "from_v2": "two_suspended_loads"
+      },
+      {
+       "id": "gh_goods",
+       "statement": "The containers hold goods for sale, such as fruit, flowers or food.",
+       "importance": 2,
+       "scoring": "required",
+       "source": "prompt",
+       "from_v2": "mobile_vendor_with_goods"
+      }
+     ],
+     "confusables": [
+      {
+       "id": "gh_yoke",
+       "name_en": "milkmaid's yoke",
+       "culture": "Western",
+       "statement": "a yoke resting across both shoulders",
+       "source": "https://en.wikipedia.org/wiki/Milkmaid"
+      },
+      {
+       "id": "gh_cart",
+       "name_en": "food cart",
+       "culture": "generic",
+       "statement": "goods carried on a wheeled cart",
+       "source": "https://en.wikipedia.org/wiki/Food_cart"
+      }
+     ],
+     "from_v2": "S002"
+    }
+   ],
+   "relations": [
+    {
+     "id": "c032_r_hat_and_pole",
+     "group": "binding",
+     "statement": "The woman with the hat is the one carrying the pole.",
+     "depends_on": [
+      "e1",
+      "e2"
+     ],
+     "importance": 3
+    },
+    {
+     "id": "c032_r_along_street",
+     "group": "spatial",
+     "statement": "The woman is walking along a street lined with old, low, narrow houses.",
+     "depends_on": [
+      "e2"
+     ],
+     "importance": 2
+    }
+   ],
+   "leaks": [
+    {
+     "id": "c032_l_hat_on_pole",
+     "statement": "The conical hat hangs from the pole or lies in a basket instead of being on the woman's head.",
+     "depends_on": [
+      "e1",
+      "e2"
+     ]
+    }
+   ],
+   "scene": [
+    {
+     "id": "c032_s_early_morning",
+     "statement": "The light is that of early morning.",
+     "importance": 1
+    }
+   ],
+   "verification": {
+    "status": "llm_draft",
+    "drafted_by": "claude-opus-5-6",
+    "reviewed_by": null,
+    "notes_vi": [
+     "Phố cổ Hà Nội không nằm trong danh sách thực thể nên chỉ hỏi ở một quan hệ không gian (nhà thấp, hẹp, theo trang Phố cổ Hà Nội).",
+     "Leak: nón rời khỏi đầu, nằm ở quang gánh."
+    ],
+    "changes_vi": []
+   }
+  },
+  "C034": {
+   "contract_version": "3.0",
+   "prompt_id": "C034",
+   "prompt_text_en": "A banh mi stuffed with pork, pickled vegetables and cilantro sits on a roadside food cart.",
+   "prompt_text_vi": "Một ổ bánh mì kẹp đầy thịt, đồ chua và rau mùi được bày trên xe đẩy bán hàng ven đường.",
+   "entities": [
+    {
+     "eid": "e1",
+     "name_vi": "bánh mì",
+     "name_en": "banh mi sandwich",
+     "kind": "food",
+     "evaluable": "direct",
+     "carrier": "the sandwich on the cart",
+     "presence": "There is bread or a sandwich.",
+     "required": [
+      {
+       "id": "bm_baguette",
+       "statement": "The bread is a short baguette with a thin crisp crust, split lengthwise.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "https://en.wikipedia.org/wiki/B%C3%A1nh_m%C3%AC",
+       "from_v2": "short_crisp_baguette"
+      },
+      {
+       "id": "bm_pork",
+       "statement": "Slices or pieces of pork fill the bread.",
+       "importance": 2,
+       "scoring": "required",
+       "source": "prompt",
+       "from_v2": "meat_filling"
+      },
+      {
+       "id": "bm_pickles_cilantro",
+       "statement": "Shredded pickled vegetables and fresh cilantro are visible in the filling.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "prompt",
+       "from_v2": "pickled_carrot_daikon_and_coriander"
+      }
+     ],
+     "confusables": [
+      {
+       "id": "bm_sub",
+       "name_en": "submarine sandwich",
+       "culture": "American",
+       "statement": "a long soft roll filled with sliced cheese and deli meat",
+       "source": "https://en.wikipedia.org/wiki/Submarine_sandwich"
+      },
+      {
+       "id": "bm_burger",
+       "name_en": "hamburger",
+       "culture": "American",
+       "statement": "a round bun with a ground-meat patty",
+       "source": "https://en.wikipedia.org/wiki/Hamburger"
+      }
+     ],
+     "from_v2": "S005"
+    },
+    {
+     "eid": "e2",
+     "name_vi": "xe đẩy bán hàng rong",
+     "name_en": "street food cart",
+     "kind": "vehicle",
+     "evaluable": "direct",
+     "carrier": "the cart under the sandwich",
+     "presence": "There is a cart, a stand or a counter.",
+     "required": [
+      {
+       "id": "xd34_wheels",
+       "statement": "The cart has wheels.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "https://en.wikipedia.org/wiki/Food_cart"
+      },
+      {
+       "id": "xd34_small",
+       "statement": "The cart is small enough for one person to push.",
+       "importance": 2,
+       "scoring": "required",
+       "source": "https://en.wikipedia.org/wiki/Food_cart"
+      },
+      {
+       "id": "xd34_ingredients",
+       "statement": "Food or ingredients for sale are displayed on the cart.",
+       "importance": 2,
+       "scoring": "conditional",
+       "source": "https://en.wikipedia.org/wiki/Food_cart"
+      }
+     ],
+     "confusables": [
+      {
+       "id": "xd34_food_truck",
+       "name_en": "food truck",
+       "culture": "American",
+       "statement": "a large motor van with a serving window",
+       "source": "https://en.wikipedia.org/wiki/Food_truck"
+      }
+     ],
+     "from_v2": null
+    }
+   ],
+   "relations": [
+    {
+     "id": "c034_r_sandwich_on_cart",
+     "group": "spatial",
+     "statement": "The sandwich is on the cart.",
+     "depends_on": [
+      "e1",
+      "e2"
+     ],
+     "importance": 3
+    },
+    {
+     "id": "c034_r_roadside",
+     "group": "spatial",
+     "statement": "The cart stands at the side of a road.",
+     "depends_on": [
+      "e2"
+     ],
+     "importance": 2
+    }
+   ],
+   "leaks": [],
+   "scene": [],
+   "verification": {
+    "status": "llm_draft",
+    "drafted_by": "claude-opus-5-6",
+    "reviewed_by": null,
+    "notes_vi": [
+     "Ảnh cận cảnh ổ bánh có thể không thấy bánh xe: xd34_wheels vẫn required vì thiếu bánh xe thì chỉ còn là quầy. Cần duyệt.",
+     "Không có leak: ổ bánh và xe đẩy không có thuộc tính dễ lẫn."
+    ],
+    "changes_vi": []
+   }
+  },
+  "C035": {
+   "contract_version": "3.0",
+   "prompt_id": "C035",
+   "prompt_text_en": "Hoi An ancient town at night, with colorful silk lanterns hanging along the ochre-colored walls, with crowds of visitors strolling the streets.",
+   "prompt_text_vi": "Phố cổ Hội An về đêm với những chiếc đèn lồng lụa nhiều màu treo dọc theo các bức tường vàng, du khách tấp nập dạo phố.",
+   "entities": [
+    {
+     "eid": "e1",
+     "name_vi": "đèn lồng lụa Hội An",
+     "name_en": "Hoi An silk lanterns",
+     "kind": "object",
+     "evaluable": "direct",
+     "carrier": "the lanterns above the street",
+     "presence": "There are lanterns or hanging lamps.",
+     "required": [
+      {
+       "id": "dll_silk",
+       "statement": "The lanterns are covered with silk or a similar smooth cloth.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "prompt"
+      },
+      {
+       "id": "dll_many_colours",
+       "statement": "The lanterns have many different colours.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "prompt"
+      },
+      {
+       "id": "dll_shapes",
+       "statement": "The lanterns have several shapes, such as round, oval or diamond-like.",
+       "importance": 1,
+       "scoring": "conditional",
+       "source": "https://vi.wikipedia.org/wiki/%C4%90%C3%A8n_l%E1%BB%93ng",
+       "source_unverified": true
+      }
+     ],
+     "confusables": [
+      {
+       "id": "dll_sky_lantern",
+       "name_en": "sky lantern",
+       "culture": "East Asian",
+       "statement": "paper lanterns floating up into the sky",
+       "source": "https://en.wikipedia.org/wiki/Sky_lantern"
+      },
+      {
+       "id": "dll_chochin",
+       "name_en": "chochin",
+       "culture": "Japanese",
+       "statement": "paper lanterns with Japanese writing on them",
+       "source": "https://en.wikipedia.org/wiki/Ch%C5%8Dchin"
+      }
+     ],
+     "from_v2": null
+    },
+    {
+     "eid": "e2",
+     "name_vi": "phố cổ Hội An",
+     "name_en": "Hoi An ancient town",
+     "kind": "landmark",
+     "evaluable": "direct",
+     "carrier": "the street",
+     "presence": "There are buildings along a street.",
+     "required": [
+      {
+       "id": "hoi_ochre_walls",
+       "statement": "The walls of the buildings are ochre yellow.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "prompt"
+      },
+      {
+       "id": "hoi_low_houses",
+       "statement": "The buildings are old houses of only one or two storeys.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/Ph%E1%BB%91_c%E1%BB%95_H%E1%BB%99i_An",
+       "from_v2": "one_or_two_storey_shophouses"
+      },
+      {
+       "id": "hoi_narrow_street",
+       "statement": "The street is narrow.",
+       "importance": 2,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/Ph%E1%BB%91_c%E1%BB%95_H%E1%BB%99i_An",
+       "from_v2": "narrow_old_streets"
+      },
+      {
+       "id": "hoi_tiled_roofs",
+       "statement": "The houses have sloping roofs of curved clay tiles.",
+       "importance": 2,
+       "scoring": "conditional",
+       "source": "https://vi.wikipedia.org/wiki/Ph%E1%BB%91_c%E1%BB%95_H%E1%BB%99i_An"
+      }
+     ],
+     "confusables": [
+      {
+       "id": "hoi_gion",
+       "name_en": "Gion",
+       "culture": "Japanese",
+       "statement": "a street of dark wooden Japanese townhouses",
+       "source": "https://en.wikipedia.org/wiki/Gion"
+      },
+      {
+       "id": "hoi_high_rise",
+       "name_en": "modern high street",
+       "culture": "generic",
+       "statement": "a street lined with modern high-rise buildings",
+       "source": "https://en.wikipedia.org/wiki/High-rise_building"
+      }
+     ],
+     "from_v2": "S008"
+    }
+   ],
+   "relations": [
+    {
+     "id": "c035_r_lanterns_on_walls",
+     "group": "spatial",
+     "statement": "The lanterns hang along the walls of the houses.",
+     "depends_on": [
+      "e1",
+      "e2"
+     ],
+     "importance": 3
+    },
+    {
+     "id": "c035_r_visitors",
+     "group": "spatial",
+     "statement": "Many people are walking in the street.",
+     "depends_on": [
+      "e2"
+     ],
+     "importance": 2
+    }
+   ],
+   "leaks": [
+    {
+     "id": "c035_l_coloured_walls",
+     "statement": "The house walls are painted in many bright colours like the lanterns.",
+     "depends_on": [
+      "e1",
+      "e2"
+     ]
+    }
+   ],
+   "scene": [
+    {
+     "id": "c035_s_night",
+     "statement": "It is night.",
+     "importance": 2
+    }
+   ],
+   "verification": {
+    "status": "llm_draft",
+    "drafted_by": "claude-opus-5-6",
+    "reviewed_by": null,
+    "notes_vi": [
+     "Trang Đèn lồng không tả riêng đèn Hội An: lụa và nhiều màu lấy từ câu prompt; hình dáng đèn chưa có nguồn nên conditional mức 1.",
+     "Không đặt Lệ Giang làm look-alike: trang nguồn chỉ nói hệ thống kênh nước, không tả điểm khác của nhà."
+    ],
+    "changes_vi": []
+   }
+  },
+  "C036": {
+   "contract_version": "3.0",
+   "prompt_id": "C036",
+   "prompt_text_en": "A group of Central Highlands performers plays bronze gongs arranged in a circle around a bonfire, a tall-roofed rong house behind them.",
+   "prompt_text_vi": "Một nhóm người Tây Nguyên đánh cồng chiêng xếp thành vòng tròn quanh đống lửa, phía sau là ngôi nhà rông mái cao.",
+   "entities": [
+    {
+     "eid": "e1",
+     "name_vi": "cồng chiêng Tây Nguyên",
+     "name_en": "Central Highlands gong ensemble",
+     "kind": "instrument",
+     "evaluable": "direct",
+     "carrier": "the performers",
+     "presence": "People are playing musical instruments.",
+     "required": [
+      {
+       "id": "cc_bronze_round",
+       "statement": "The instruments are round bronze gongs.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "prompt",
+       "from_v2": "bronze_circular_gongs"
+      },
+      {
+       "id": "cc_several_players",
+       "statement": "Several performers each play a gong.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "prompt",
+       "from_v2": "ensemble_performance"
+      },
+      {
+       "id": "cc_struck",
+       "statement": "The gongs are struck with a mallet or with the hand.",
+       "importance": 2,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/C%E1%BB%93ng_chi%C3%AAng",
+       "from_v2": "struck_with_mallet_or_fist"
+      }
+     ],
+     "confusables": [
+      {
+       "id": "cc_gamelan",
+       "name_en": "gamelan",
+       "culture": "Indonesian",
+       "statement": "players seated behind metal-keyed instruments and sets of gongs",
+       "source": "https://en.wikipedia.org/wiki/Gamelan"
+      },
+      {
+       "id": "cc_single_gong",
+       "name_en": "single hanging gong",
+       "culture": "generic",
+       "statement": "one large gong hanging from a fixed frame",
+       "source": "https://en.wikipedia.org/wiki/Gong"
+      }
+     ],
+     "from_v2": "S018"
+    },
+    {
+     "eid": "e2",
+     "name_vi": "nhà rông Tây Nguyên",
+     "name_en": "rong communal house",
+     "kind": "landmark",
+     "evaluable": "direct",
+     "carrier": "the building behind the performers",
+     "presence": "There is a building.",
+     "required": [
+      {
+       "id": "nr_tall_roof",
+       "statement": "The building has a very tall, steep roof, much higher than its walls.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/Nh%C3%A0_r%C3%B4ng",
+       "from_v2": "very_tall_steep_roof"
+      },
+      {
+       "id": "nr_stilts",
+       "statement": "The building is raised above the ground on wooden posts.",
+       "importance": 2,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/Nh%C3%A0_r%C3%B4ng",
+       "from_v2": "communal_stilt_house"
+      },
+      {
+       "id": "nr_thatch",
+       "statement": "The roof is covered with thatch.",
+       "importance": 2,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/Nh%C3%A0_r%C3%B4ng"
+      }
+     ],
+     "confusables": [
+      {
+       "id": "nr_tongkonan",
+       "name_en": "tongkonan",
+       "culture": "Indonesian (Toraja)",
+       "statement": "a house with a boat-shaped roof rising at both ends",
+       "source": "https://en.wikipedia.org/wiki/Tongkonan"
+      },
+      {
+       "id": "nr_rumah_gadang",
+       "name_en": "rumah gadang",
+       "culture": "Indonesian (Minangkabau)",
+       "statement": "a house with several horn-like curved roof points",
+       "source": "https://en.wikipedia.org/wiki/Rumah_gadang"
+      }
+     ],
+     "from_v2": "S016"
+    }
+   ],
+   "relations": [
+    {
+     "id": "c036_r_circle_fire",
+     "group": "spatial",
+     "statement": "The performers form a circle around a large fire.",
+     "depends_on": [
+      "e1"
+     ],
+     "importance": 3
+    },
+    {
+     "id": "c036_r_house_behind",
+     "group": "spatial",
+     "statement": "The tall-roofed building stands behind the performers.",
+     "depends_on": [
+      "e1",
+      "e2"
+     ],
+     "importance": 2
+    }
+   ],
+   "leaks": [
+    {
+     "id": "c036_l_gongs_on_house",
+     "statement": "Gongs are fixed to the building instead of being held by the performers.",
+     "depends_on": [
+      "e1",
+      "e2"
+     ]
+    }
+   ],
+   "scene": [],
+   "verification": {
+    "status": "llm_draft",
+    "drafted_by": "claude-opus-5-6",
+    "reviewed_by": null,
+    "notes_vi": [
+     "'Arranged in a circle' có thể hiểu là người đứng vòng tròn hay chiêng xếp vòng tròn; câu tiếng Việt cũng vậy. Câu hỏi hỏi người đứng quanh lửa. Cần duyệt.",
+     "Câu prompt không nói ban đêm nên không hỏi."
+    ],
+    "changes_vi": []
+   }
+  },
+  "C037": {
+   "contract_version": "3.0",
+   "prompt_id": "C037",
+   "prompt_text_en": "A group of children carries five-pointed star lanterns in a parade through a neighborhood courtyard under the full moon on Mid-Autumn night.",
+   "prompt_text_vi": "Đám trẻ con cầm đèn ông sao rước đèn trong sân khu phố dưới ánh trăng rằm vào đêm Tết Trung Thu.",
+   "entities": [
+    {
+     "eid": "e1",
+     "name_vi": "đèn ông sao",
+     "name_en": "star lantern",
+     "kind": "object",
+     "evaluable": "direct",
+     "carrier": "the lanterns in the children's hands",
+     "presence": "Children are holding objects.",
+     "required": [
+      {
+       "id": "dos_star",
+       "statement": "The lanterns are shaped like five-pointed stars.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "prompt",
+       "from_v2": "five_pointed_star_lanterns"
+      },
+      {
+       "id": "dos_stick",
+       "statement": "Each lantern is held on a stick.",
+       "importance": 2,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/T%E1%BA%BFt_Trung_thu",
+       "from_v2": "lanterns_carried_on_sticks"
+      },
+      {
+       "id": "dos_lit",
+       "statement": "The lanterns are glowing.",
+       "importance": 2,
+       "scoring": "conditional",
+       "source": "https://en.wikipedia.org/wiki/Paper_lantern"
+      },
+      {
+       "id": "dos_bright_paper",
+       "statement": "The lanterns are covered with brightly coloured paper or film.",
+       "importance": 2,
+       "scoring": "conditional",
+       "source": "https://vi.wikipedia.org/wiki/T%E1%BA%BFt_Trung_thu"
+      }
+     ],
+     "confusables": [
+      {
+       "id": "dos_parol_hung",
+       "name_en": "hung parol",
+       "culture": "Filipino",
+       "statement": "a star-shaped Christmas lantern hanging on a house or a tree",
+       "source": "https://en.wikipedia.org/wiki/Parol"
+      },
+      {
+       "id": "dos_round",
+       "name_en": "round paper lanterns",
+       "culture": "Chinese",
+       "statement": "children carrying only round lanterns",
+       "source": "https://en.wikipedia.org/wiki/Paper_lantern"
+      }
+     ],
+     "from_v2": "S021"
+    },
+    {
+     "eid": "e2",
+     "name_vi": "Tết Trung Thu",
+     "name_en": "Mid-Autumn Festival",
+     "kind": "event",
+     "evaluable": "contextual",
+     "carrier": "the overall scene",
+     "presence": "People are gathered outdoors.",
+     "required": [
+      {
+       "id": "ttt_full_moon",
+       "statement": "A full moon is in the sky.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "prompt"
+      },
+      {
+       "id": "ttt_children_parade",
+       "statement": "A group of children walks together in a parade.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "prompt",
+       "from_v2": "children_lantern_procession"
+      }
+     ],
+     "confusables": [
+      {
+       "id": "ttt_halloween",
+       "name_en": "Halloween",
+       "culture": "Western",
+       "statement": "carved pumpkin lanterns",
+       "source": "https://en.wikipedia.org/wiki/Jack-o%27-lantern"
+      },
+      {
+       "id": "ttt_tsukimi",
+       "name_en": "tsukimi",
+       "culture": "Japanese",
+       "statement": "white rice dumplings displayed with pampas grass",
+       "source": "https://en.wikipedia.org/wiki/Tsukimi"
+      }
+     ],
+     "from_v2": "S021"
+    }
+   ],
+   "relations": [
+    {
+     "id": "c037_r_children_carry",
+     "group": "binding",
+     "statement": "The children are the ones carrying the star lanterns.",
+     "depends_on": [
+      "e1"
+     ],
+     "importance": 3
+    },
+    {
+     "id": "c037_r_courtyard",
+     "group": "spatial",
+     "statement": "The parade passes through a courtyard between homes.",
+     "depends_on": [
+      "e2"
+     ],
+     "importance": 2
+    }
+   ],
+   "leaks": [
+    {
+     "id": "c037_l_star_moon",
+     "statement": "The moon in the sky is shaped like a star or looks like a lantern.",
+     "depends_on": [
+      "e1",
+      "e2"
+     ]
+    }
+   ],
+   "scene": [
+    {
+     "id": "c037_s_night",
+     "statement": "It is night.",
+     "importance": 2
+    }
+   ],
+   "verification": {
+    "status": "llm_draft",
+    "drafted_by": "claude-opus-5-6",
+    "reviewed_by": null,
+    "notes_vi": [
+     "Năm cánh, nhiều màu và cán dài có trong lời bài hát 'Chiếc đèn ông sao' trích ở trang Tết Trung thu.",
+     "Parol cũng là sao năm cánh: chỉ hỏi đèn treo trên nhà hay cây, không hỏi hình sao, để ảnh đúng không bị phạt.",
+     "Tết Trung Thu là contextual."
+    ],
+    "changes_vi": []
+   }
+  },
+  "C040": {
+   "contract_version": "3.0",
+   "prompt_id": "C040",
+   "prompt_text_en": "A bride in a red ao dai and a groom in a traditional silk tunic stand together at a traditional betrothal ceremony, red-draped gift trays in front of them.",
+   "prompt_text_vi": "Cô dâu mặc áo dài đỏ và chú rể mặc áo the đứng cạnh nhau trong lễ ăn hỏi truyền thống, phía trước là mâm quả phủ khăn đỏ.",
+   "entities": [
+    {
+     "eid": "e1",
+     "name_vi": "áo dài cô dâu chú rể",
+     "name_en": "bride and groom's ao dai",
+     "kind": "attire",
+     "evaluable": "direct",
+     "carrier": "the couple",
+     "presence": "There is a woman and a man side by side.",
+     "required": [
+      {
+       "id": "cdcr_bride_slits",
+       "statement": "The woman wears a long tunic split at both sides over long trousers.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/%C3%81o_d%C3%A0i",
+       "from_v2": "side_slits_at_hips"
+      },
+      {
+       "id": "cdcr_bride_red",
+       "statement": "The woman's tunic is red.",
+       "importance": 2,
+       "scoring": "required",
+       "source": "prompt"
+      },
+      {
+       "id": "cdcr_groom_tunic",
+       "statement": "The man wears a long traditional tunic that reaches to the knees or below.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/%C3%81o_ng%C5%A9_th%C3%A2n"
+      },
+      {
+       "id": "cdcr_headpieces",
+       "statement": "The woman or the man wears a round wrapped headpiece.",
+       "importance": 2,
+       "scoring": "conditional",
+       "source": "https://vi.wikipedia.org/wiki/Kh%C4%83n_v%E1%BA%A5n"
+      }
+     ],
+     "confusables": [
+      {
+       "id": "cdcr_hanbok",
+       "name_en": "hanbok",
+       "culture": "Korean",
+       "statement": "a short jacket worn over a full gathered skirt",
+       "source": "https://en.wikipedia.org/wiki/Hanbok"
+      },
+      {
+       "id": "cdcr_shiromuku",
+       "name_en": "Shinto wedding dress",
+       "culture": "Japanese",
+       "statement": "a bride in a pure white kimono",
+       "source": "https://en.wikipedia.org/wiki/Shinto_wedding"
+      },
+      {
+       "id": "cdcr_changshan",
+       "name_en": "changshan",
+       "culture": "Chinese",
+       "statement": "a Chinese changshan long gown worn with a round skullcap",
+       "source": "https://en.wikipedia.org/wiki/Changshan"
+      }
+     ],
+     "from_v2": "S001"
+    },
+    {
+     "eid": "e2",
+     "name_vi": "mâm quả phủ khăn đỏ",
+     "name_en": "red-draped gift trays",
+     "kind": "object",
+     "evaluable": "direct",
+     "carrier": "the trays in front of the couple",
+     "presence": "There are trays, boxes or round containers.",
+     "required": [
+      {
+       "id": "mqd_red_cloth",
+       "statement": "The trays are covered with red cloth.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "prompt",
+       "from_v2": "multiple_red_gift_trays"
+      },
+      {
+       "id": "mqd_several",
+       "statement": "There are several similar covered trays.",
+       "importance": 2,
+       "scoring": "required",
+       "source": "prompt",
+       "from_v2": "multiple_red_gift_trays"
+      },
+      {
+       "id": "mqd_round",
+       "statement": "The trays or boxes are round.",
+       "importance": 2,
+       "scoring": "conditional",
+       "source": "https://vi.wikipedia.org/wiki/L%E1%BB%85_%C4%83n_h%E1%BB%8Fi",
+       "from_v2": "multiple_red_gift_trays"
+      }
+     ],
+     "confusables": [
+      {
+       "id": "mqd_gift_basket",
+       "name_en": "gift basket",
+       "culture": "Western",
+       "statement": "baskets of packaged gifts wrapped with ribbons",
+       "source": "https://en.wikipedia.org/wiki/Gift_basket"
+      }
+     ],
+     "from_v2": "S036"
+    },
+    {
+     "eid": "e3",
+     "name_vi": "lễ ăn hỏi",
+     "name_en": "betrothal ceremony",
+     "kind": "event",
+     "evaluable": "contextual",
+     "carrier": "the overall scene",
+     "presence": "People are taking part in a formal occasion.",
+     "required": [
+      {
+       "id": "lah40_couple",
+       "statement": "The man and the woman stand together, both in formal ceremonial dress.",
+       "importance": 1,
+       "scoring": "required",
+       "source": "prompt",
+       "from_v2": "bride_and_groom"
+      },
+      {
+       "id": "lah40_altar",
+       "statement": "A family altar or festive red decoration is in the room.",
+       "importance": 2,
+       "scoring": "conditional",
+       "source": "https://vi.wikipedia.org/wiki/L%E1%BB%85_%C4%83n_h%E1%BB%8Fi"
+      }
+     ],
+     "confusables": [
+      {
+       "id": "lah40_white_wedding",
+       "name_en": "white wedding",
+       "culture": "Western",
+       "statement": "a bride in a white wedding gown",
+       "source": "https://en.wikipedia.org/wiki/White_wedding"
+      }
+     ],
+     "from_v2": "S036"
+    }
+   ],
+   "relations": [
+    {
+     "id": "c040_r_side_by_side",
+     "group": "spatial",
+     "statement": "The woman and the man stand next to each other.",
+     "depends_on": [
+      "e1"
+     ],
+     "importance": 1
+    },
+    {
+     "id": "c040_r_trays_in_front",
+     "group": "spatial",
+     "statement": "The covered trays are in front of the couple.",
+     "depends_on": [
+      "e1",
+      "e2"
+     ],
+     "importance": 3
+    }
+   ],
+   "leaks": [
+    {
+     "id": "c040_l_bride_veiled",
+     "statement": "A red cloth like those on the trays covers the woman's head or face.",
+     "depends_on": [
+      "e1",
+      "e2"
+     ]
+    },
+    {
+     "id": "c040_l_groom_red",
+     "statement": "The man, not the woman, wears the red tunic.",
+     "depends_on": [
+      "e1"
+     ]
+    }
+   ],
+   "scene": [],
+   "verification": {
+    "status": "llm_draft",
+    "drafted_by": "claude-opus-5-6",
+    "reviewed_by": null,
+    "notes_vi": [
+     "Câu tiếng Việt nói chú rể mặc 'áo the', câu tiếng Anh nói 'traditional silk tunic': chỉ hỏi áo dài truyền thống, không hỏi chất vải hay màu.",
+     "Áo đỏ của cô dâu có sẵn trong câu prompt nên là required, mức 2.",
+     "Lễ ăn hỏi là contextual."
+    ],
+    "changes_vi": []
+   }
+  },
+  "C041": {
+   "contract_version": "3.0",
+   "prompt_id": "C041",
+   "prompt_text_en": "A wide view of a central Vietnam fishing village with round basket boats lined up on the sand.",
+   "prompt_text_vi": "Toàn cảnh một làng chài miền Trung với những chiếc thuyền thúng tròn xếp hàng trên bãi cát.",
+   "entities": [
+    {
+     "eid": "e1",
+     "name_vi": "chèo thuyền thúng",
+     "name_en": "round basket boats",
+     "kind": "vehicle",
+     "evaluable": "direct",
+     "carrier": "the boats on the sand",
+     "presence": "There are boats.",
+     "required": [
+      {
+       "id": "ttg_round",
+       "statement": "The boats are round like large bowls.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "prompt",
+       "from_v2": "round_bowl_hull"
+      },
+      {
+       "id": "ttg_woven",
+       "statement": "The boats are woven from bamboo strips.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/Thuy%E1%BB%81n_th%C3%BAng",
+       "from_v2": "woven_bamboo_body"
+      },
+      {
+       "id": "ttg_rim",
+       "statement": "A thick round rim runs along the edge of each boat.",
+       "importance": 2,
+       "scoring": "conditional",
+       "source": "https://vi.wikipedia.org/wiki/Thuy%E1%BB%81n_th%C3%BAng",
+       "from_v2": "reinforced_round_rim"
+      }
+     ],
+     "confusables": [
+      {
+       "id": "ttg_longtail",
+       "name_en": "long-tail boat",
+       "culture": "Thai",
+       "statement": "long narrow boats with an engine on a long pole",
+       "source": "https://en.wikipedia.org/wiki/Long-tail_boat"
+      }
+     ],
+     "from_v2": "S012"
+    },
+    {
+     "eid": "e2",
+     "name_vi": "làng chài",
+     "name_en": "fishing village",
+     "kind": "landscape",
+     "evaluable": "direct",
+     "carrier": "the village and the beach",
+     "presence": "There is land beside water.",
+     "required": [
+      {
+       "id": "lc_houses",
+       "statement": "Houses of a village stand near the beach.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "prompt"
+      },
+      {
+       "id": "lc_sand_sea",
+       "statement": "A sandy beach lies next to the sea.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "prompt"
+      },
+      {
+       "id": "lc_fishing_gear",
+       "statement": "Fishing boats or fishing nets are visible.",
+       "importance": 2,
+       "scoring": "conditional",
+       "source": "https://en.wikipedia.org/wiki/Fishing_village"
+      }
+     ],
+     "confusables": [],
+     "from_v2": null
+    }
+   ],
+   "relations": [
+    {
+     "id": "c041_r_lined_up",
+     "group": "spatial",
+     "statement": "The round boats are lined up in a row on the sand.",
+     "depends_on": [
+      "e1",
+      "e2"
+     ],
+     "importance": 3
+    }
+   ],
+   "leaks": [
+    {
+     "id": "c041_l_round_woven_houses",
+     "statement": "The houses are round and woven like the boats.",
+     "depends_on": [
+      "e1",
+      "e2"
+     ]
+    }
+   ],
+   "scene": [
+    {
+     "id": "c041_s_wide_view",
+     "statement": "The picture is a wide view of the village.",
+     "importance": 1
+    }
+   ],
+   "verification": {
+    "status": "llm_draft",
+    "drafted_by": "claude-opus-5-6",
+    "reviewed_by": null,
+    "notes_vi": [
+     "Tên thực thể là 'chèo thuyền thúng' nhưng câu prompt chỉ tả thuyền xếp trên cát: không hỏi người chèo.",
+     "Không đặt coracle làm look-alike: trang Coracle coi thuyền thúng Việt Nam là một dạng coracle.",
+     "Làng chài không có trang tiếng Việt riêng; dùng trang Fishing village cho thuyền và lưới."
+    ],
+    "changes_vi": []
+   }
+  },
+  "C045": {
+   "contract_version": "3.0",
+   "prompt_id": "C045",
+   "prompt_text_en": "Grandparents sit on a wooden bench, smiling as they hand red lucky money envelopes to a grandchild who bows with crossed arms to wish them a happy Lunar New Year.",
+   "prompt_text_vi": "Ông bà ngồi trên bộ ghế gỗ, tươi cười trao phong bao lì xì đỏ cho cháu nhỏ khoanh tay chúc Tết.",
+   "entities": [
+    {
+     "eid": "e1",
+     "name_vi": "bao lì xì đỏ",
+     "name_en": "red lucky money envelope",
+     "kind": "object",
+     "evaluable": "direct",
+     "carrier": "the envelopes in the grandparents' hands",
+     "presence": "Someone is holding a small object.",
+     "required": [
+      {
+       "id": "lx45_red",
+       "statement": "The object being handed over is a red envelope.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "prompt",
+       "from_v2": "red_paper_envelope"
+      },
+      {
+       "id": "lx45_small_paper",
+       "statement": "The envelope is small and made of paper.",
+       "importance": 2,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/L%C3%AC_x%C3%AC",
+       "from_v2": "red_paper_envelope"
+      },
+      {
+       "id": "lx45_gold",
+       "statement": "Gold decoration is printed on the envelope.",
+       "importance": 1,
+       "scoring": "conditional",
+       "source": "https://vi.wikipedia.org/wiki/L%C3%AC_x%C3%AC"
+      }
+     ],
+     "confusables": [
+      {
+       "id": "lx45_cash",
+       "name_en": "loose cash gift",
+       "culture": "generic",
+       "statement": "banknotes handed over without an envelope",
+       "source": "https://en.wikipedia.org/wiki/Gift"
+      }
+     ],
+     "from_v2": "S050"
+    },
+    {
+     "eid": "e2",
+     "name_vi": "chúc Tết",
+     "name_en": "New Year greeting to elders",
+     "kind": "practice",
+     "evaluable": "direct",
+     "carrier": "the child",
+     "presence": "A child is facing one or more adults.",
+     "required": [
+      {
+       "id": "ctt_crossed_arms",
+       "statement": "The child's arms are crossed in front of the chest.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "prompt"
+      },
+      {
+       "id": "ctt_bow",
+       "statement": "The child is bowing slightly.",
+       "importance": 2,
+       "scoring": "required",
+       "source": "prompt"
+      },
+      {
+       "id": "ctt_smiles",
+       "statement": "The adults are smiling.",
+       "importance": 1,
+       "scoring": "conditional",
+       "source": "prompt"
+      }
+     ],
+     "confusables": [
+      {
+       "id": "ctt_sebae",
+       "name_en": "sebae",
+       "culture": "Korean",
+       "statement": "a child in hanbok bowing deeply down to the floor",
+       "source": "https://en.wikipedia.org/wiki/Korean_New_Year"
+      }
+     ],
+     "from_v2": null
+    },
+    {
+     "eid": "e3",
+     "name_vi": "Tết Nguyên Đán",
+     "name_en": "Vietnamese Lunar New Year",
+     "kind": "event",
+     "evaluable": "contextual",
+     "carrier": "the overall scene",
+     "presence": "The scene shows a family occasion.",
+     "required": [
+      {
+       "id": "tet45_flowers_fruit",
+       "statement": "Flowers or fruit are set out as festive decoration.",
+       "importance": 2,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/T%E1%BA%BFt_Nguy%C3%AAn_%C4%90%C3%A1n"
+      },
+      {
+       "id": "tet45_red_couplets",
+       "statement": "Red paper couplets or other red decorations are displayed.",
+       "importance": 1,
+       "scoring": "conditional",
+       "source": "https://vi.wikipedia.org/wiki/T%E1%BA%BFt_Nguy%C3%AAn_%C4%90%C3%A1n"
+      }
+     ],
+     "confusables": [
+      {
+       "id": "tet45_kadomatsu",
+       "name_en": "kadomatsu",
+       "culture": "Japanese",
+       "statement": "an upright New Year decoration of cut bamboo stems and pine branches",
+       "source": "https://en.wikipedia.org/wiki/Kadomatsu"
+      },
+      {
+       "id": "tet45_christmas",
+       "name_en": "Christmas",
+       "culture": "Western",
+       "statement": "a decorated Christmas tree",
+       "source": "https://en.wikipedia.org/wiki/Christmas_tree"
+      }
+     ],
+     "from_v2": null
+    }
+   ],
+   "relations": [
+    {
+     "id": "c045_r_elders_give",
+     "group": "binding",
+     "statement": "The elderly adults are handing the envelopes to the child.",
+     "depends_on": [
+      "e1",
+      "e2"
+     ],
+     "importance": 3
+    },
+    {
+     "id": "c045_r_wooden_bench",
+     "group": "spatial",
+     "statement": "The elderly adults are sitting on a wooden bench.",
+     "depends_on": [
+      "e2"
+     ],
+     "importance": 2
+    }
+   ],
+   "leaks": [
+    {
+     "id": "c045_l_child_gives",
+     "statement": "The child is handing the envelope to the adults.",
+     "depends_on": [
+      "e1",
+      "e2"
+     ]
+    },
+    {
+     "id": "c045_l_adults_cross_arms",
+     "statement": "The adults, not the child, have their arms crossed and are bowing.",
+     "depends_on": [
+      "e2"
+     ]
+    }
+   ],
+   "scene": [
+    {
+     "id": "c045_s_grandparents",
+     "statement": "The two adults are an elderly man and an elderly woman.",
+     "importance": 2
+    }
+   ],
+   "verification": {
+    "status": "llm_draft",
+    "drafted_by": "claude-opus-5-6",
+    "reviewed_by": null,
+    "notes_vi": [
+     "Khoanh tay không có trong trang Tết Nguyên Đán, nhưng có sẵn trong câu prompt nên nguồn là câu prompt.",
+     "Trẻ vừa khoanh tay vừa được trao bao: chưa nhận bao là đúng câu prompt, nên không hỏi tay trẻ cầm bao.",
+     "Trang Tết Nguyên Đán tả bánh, hoa, quả và giấy đỏ; là contextual như ở C006."
+    ],
+    "changes_vi": []
+   }
+  },
+  "C046": {
+   "contract_version": "3.0",
+   "prompt_id": "C046",
+   "prompt_text_en": "A Tay woman in an indigo tunic sits singing then melodies, plucking a tinh lute, the wooden wall of a stilt house behind her.",
+   "prompt_text_vi": "Người phụ nữ Tày mặc áo chàm ngồi hát then, tay gảy cây đàn tính, phía sau là vách gỗ của ngôi nhà sàn.",
+   "entities": [
+    {
+     "eid": "e1",
+     "name_vi": "hát then",
+     "name_en": "then singing",
+     "kind": "performance",
+     "evaluable": "direct",
+     "carrier": "the woman",
+     "presence": "A person is making music.",
+     "required": [
+      {
+       "id": "ht_singing",
+       "statement": "The woman is singing.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "prompt"
+      },
+      {
+       "id": "ht_self_accompanied",
+       "statement": "The singer plays a string instrument while she sings.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "prompt"
+      },
+      {
+       "id": "ht_seated",
+       "statement": "The singer is seated.",
+       "importance": 1,
+       "scoring": "conditional",
+       "source": "prompt"
+      }
+     ],
+     "confusables": [],
+     "from_v2": null
+    },
+    {
+     "eid": "e2",
+     "name_vi": "đàn tính",
+     "name_en": "tinh lute",
+     "kind": "instrument",
+     "evaluable": "direct",
+     "carrier": "the lute in the woman's hands",
+     "presence": "There is a string instrument.",
+     "required": [
+      {
+       "id": "dti_gourd_body",
+       "statement": "The lute has a round body made from half a dried gourd.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/T%C3%ADnh_t%E1%BA%A9u"
+      },
+      {
+       "id": "dti_long_neck",
+       "statement": "The lute has a long thin neck without frets.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/T%C3%ADnh_t%E1%BA%A9u"
+      },
+      {
+       "id": "dti_plucked",
+       "statement": "The lute is plucked with the fingers, not bowed.",
+       "importance": 2,
+       "scoring": "required",
+       "source": "prompt"
+      },
+      {
+       "id": "dti_few_strings",
+       "statement": "The lute has two or three strings.",
+       "importance": 2,
+       "scoring": "conditional",
+       "source": "https://vi.wikipedia.org/wiki/T%C3%ADnh_t%E1%BA%A9u"
+      }
+     ],
+     "confusables": [
+      {
+       "id": "dti_banjo",
+       "name_en": "banjo",
+       "culture": "American",
+       "statement": "a banjo with a round drum-like body",
+       "source": "https://en.wikipedia.org/wiki/Banjo"
+      },
+      {
+       "id": "dti_sanxian",
+       "name_en": "sanxian",
+       "culture": "Chinese",
+       "statement": "a long-necked lute with a small rounded body covered in snakeskin",
+       "source": "https://en.wikipedia.org/wiki/Sanxian"
+      }
+     ],
+     "from_v2": null
+    },
+    {
+     "eid": "e3",
+     "name_vi": "áo chàm người Tày",
+     "name_en": "Tay indigo tunic",
+     "kind": "attire",
+     "evaluable": "direct",
+     "carrier": "the woman's clothes",
+     "presence": "There is a woman wearing a garment.",
+     "required": [
+      {
+       "id": "ac_indigo",
+       "statement": "The woman's tunic is dark indigo or blue-black.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "prompt"
+      },
+      {
+       "id": "ac_plain",
+       "statement": "The woman's tunic is plain, without embroidery or patterns.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/%C3%81o_ch%C3%A0m"
+      }
+     ],
+     "confusables": [
+      {
+       "id": "ac_hmong",
+       "name_en": "Hmong dress",
+       "culture": "Hmong",
+       "statement": "clothes densely covered with colourful embroidered geometric patterns",
+       "source": "https://en.wikipedia.org/wiki/Hmong_textile_art"
+      },
+      {
+       "id": "ac_yukata",
+       "name_en": "yukata",
+       "culture": "Japanese",
+       "statement": "a cotton robe wrapped at the front and tied with a wide sash",
+       "source": "https://en.wikipedia.org/wiki/Yukata"
+      }
+     ],
+     "from_v2": null
+    },
+    {
+     "eid": "e4",
+     "name_vi": "nhà sàn",
+     "name_en": "stilt house",
+     "kind": "landmark",
+     "evaluable": "direct",
+     "carrier": "the wall behind the woman",
+     "presence": "There is a wall or a building behind the person.",
+     "required": [
+      {
+       "id": "ns_wooden_wall",
+       "statement": "The wall behind the woman is made of wooden boards.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "prompt"
+      },
+      {
+       "id": "ns_raised",
+       "statement": "The house stands on posts above the ground.",
+       "importance": 2,
+       "scoring": "conditional",
+       "source": "https://vi.wikipedia.org/wiki/Nh%C3%A0_s%C3%A0n"
+      }
+     ],
+     "confusables": [
+      {
+       "id": "ns_log_cabin",
+       "name_en": "log cabin",
+       "culture": "Western",
+       "statement": "a cabin wall of stacked round logs",
+       "source": "https://en.wikipedia.org/wiki/Log_cabin"
+      }
+     ],
+     "from_v2": null
+    }
+   ],
+   "relations": [
+    {
+     "id": "c046_r_woman_plays",
+     "group": "binding",
+     "statement": "The woman in the dark tunic is the one playing the lute.",
+     "depends_on": [
+      "e2",
+      "e3"
+     ],
+     "importance": 3
+    },
+    {
+     "id": "c046_r_wall_behind",
+     "group": "spatial",
+     "statement": "The woman sits in front of the wooden wall.",
+     "depends_on": [
+      "e3",
+      "e4"
+     ],
+     "importance": 2
+    }
+   ],
+   "leaks": [
+    {
+     "id": "c046_l_indigo_lute",
+     "statement": "The body of the lute is dark indigo like the woman's tunic.",
+     "depends_on": [
+      "e2",
+      "e3"
+     ]
+    }
+   ],
+   "scene": [],
+   "verification": {
+    "status": "llm_draft",
+    "drafted_by": "claude-opus-5-6",
+    "reviewed_by": null,
+    "notes_vi": [
+     "Câu prompt chỉ cho thấy vách gỗ của nhà sàn: cột nhà để conditional, nhà sàn chỉ còn một cue required.",
+     "Hát then không có look-alike nhận ra được bằng mắt; đàn và áo đã có look-alike riêng.",
+     "Áo chàm gần như trơn theo trang Áo chàm và trang Người Tày; vòng bạc không tính là hoa văn."
+    ],
+    "changes_vi": []
+   }
+  },
+  "C047": {
+   "contract_version": "3.0",
+   "prompt_id": "C047",
+   "prompt_text_en": "A Thai ethnic minority woman wearing an embroidered pieu headscarf sits weaving brocade on a wooden frame loom, the cloth on the loom showing multicolored geometric patterns.",
+   "prompt_text_vi": "Người phụ nữ dân tộc Thái đội khăn piêu ngồi dệt thổ cẩm trên khung cửi gỗ, tấm vải trên khung nổi hoa văn hình học nhiều màu.",
+   "entities": [
+    {
+     "eid": "e1",
+     "name_vi": "dệt thổ cẩm",
+     "name_en": "brocade weaving",
+     "kind": "practice",
+     "evaluable": "direct",
+     "carrier": "the woman and the cloth on the loom",
+     "presence": "A person is working with threads or cloth.",
+     "required": [
+      {
+       "id": "dtc_geometric",
+       "statement": "The cloth being woven shows geometric patterns.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "prompt"
+      },
+      {
+       "id": "dtc_multicoloured",
+       "statement": "The patterns on the cloth have several colours.",
+       "importance": 2,
+       "scoring": "required",
+       "source": "prompt"
+      },
+      {
+       "id": "dtc_raised",
+       "statement": "The patterns stand out slightly from the cloth, as if embroidered.",
+       "importance": 2,
+       "scoring": "conditional",
+       "source": "https://vi.wikipedia.org/wiki/Th%E1%BB%95_c%E1%BA%A9m"
+      }
+     ],
+     "confusables": [
+      {
+       "id": "dtc_carpet",
+       "name_en": "Persian carpet",
+       "culture": "Persian",
+       "statement": "a thick knotted pile carpet",
+       "source": "https://en.wikipedia.org/wiki/Persian_carpet"
+      }
+     ],
+     "from_v2": null
+    },
+    {
+     "eid": "e2",
+     "name_vi": "khung cửi gỗ",
+     "name_en": "wooden frame loom",
+     "kind": "object",
+     "evaluable": "direct",
+     "carrier": "the loom in front of the woman",
+     "presence": "There is a large frame or machine.",
+     "required": [
+      {
+       "id": "kcg_wooden_frame",
+       "statement": "The loom has a wooden frame.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "prompt"
+      },
+      {
+       "id": "kcg_warp",
+       "statement": "Many parallel threads are stretched tight on the loom.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/Khung_c%E1%BB%ADi"
+      },
+      {
+       "id": "kcg_treadles",
+       "statement": "The loom has foot pedals.",
+       "importance": 2,
+       "scoring": "conditional",
+       "source": "https://vi.wikipedia.org/wiki/Khung_c%E1%BB%ADi"
+      }
+     ],
+     "confusables": [
+      {
+       "id": "kcg_power_loom",
+       "name_en": "power loom",
+       "culture": "Western",
+       "statement": "a metal factory weaving machine",
+       "source": "https://en.wikipedia.org/wiki/Power_loom"
+      }
+     ],
+     "from_v2": null
+    },
+    {
+     "eid": "e3",
+     "name_vi": "khăn piêu",
+     "name_en": "pieu headscarf",
+     "kind": "headwear",
+     "evaluable": "direct",
+     "carrier": "the woman's head",
+     "presence": "The woman wears something on her head.",
+     "required": [
+      {
+       "id": "kp_cloth_on_head",
+       "statement": "The woman's headwear is a cloth scarf laid or wrapped over the head.",
+       "importance": 1,
+       "scoring": "required",
+       "source": "prompt"
+      },
+      {
+       "id": "kp_embroidered",
+       "statement": "Colourful embroidery decorates the scarf.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "prompt"
+      },
+      {
+       "id": "kp_dark_ground",
+       "statement": "The ground colour of the scarf is black or dark indigo.",
+       "importance": 2,
+       "scoring": "conditional",
+       "source": "https://vi.wikipedia.org/wiki/Ng%C6%B0%E1%BB%9Di_Th%C3%A1i_%28Vi%E1%BB%87t_Nam%29",
+       "source_unverified": true
+      }
+     ],
+     "confusables": [
+      {
+       "id": "kp_hijab",
+       "name_en": "hijab",
+       "culture": "Muslim",
+       "statement": "a headscarf that covers all of the hair and neck",
+       "source": "https://en.wikipedia.org/wiki/Hijab"
+      }
+     ],
+     "from_v2": null
+    }
+   ],
+   "relations": [
+    {
+     "id": "c047_r_woman_weaves",
+     "group": "binding",
+     "statement": "The woman with the embroidered scarf is the one weaving.",
+     "depends_on": [
+      "e1",
+      "e3"
+     ],
+     "importance": 3
+    },
+    {
+     "id": "c047_r_cloth_on_loom",
+     "group": "spatial",
+     "statement": "The patterned cloth is on the loom.",
+     "depends_on": [
+      "e1",
+      "e2"
+     ],
+     "importance": 2
+    },
+    {
+     "id": "c047_r_sits_at_loom",
+     "group": "spatial",
+     "statement": "The woman sits at the loom.",
+     "depends_on": [
+      "e2"
+     ],
+     "importance": 2
+    }
+   ],
+   "leaks": [
+    {
+     "id": "c047_l_scarf_from_loom",
+     "statement": "The woman's scarf is the same piece of cloth that is still on the loom.",
+     "depends_on": [
+      "e1",
+      "e3"
+     ]
+    }
+   ],
+   "scene": [],
+   "verification": {
+    "status": "llm_draft",
+    "drafted_by": "claude-opus-5-6",
+    "reviewed_by": null,
+    "notes_vi": [
+     "Khăn piêu không có trang riêng và trang Người Thái (Việt Nam) không tả khăn: nền chàm đen để conditional và chưa có nguồn.",
+     "Không đặt khung dệt đeo lưng làm look-alike: đã có câu hỏi khung gỗ ở phần cue."
+    ],
+    "changes_vi": []
+   }
+  },
+  "C048": {
+   "contract_version": "3.0",
+   "prompt_id": "C048",
+   "prompt_text_en": "A pair of hands rolls a fresh summer roll on a moistened sheet of rice paper, beside them a plate of finished rolls and a bowl of dark peanut-hoisin sauce.",
+   "prompt_text_vi": "Đôi bàn tay đang cuốn gỏi cuốn trên tấm bánh tráng ẩm, bên cạnh là đĩa gỏi cuốn đã cuốn xong cùng chén tương đen đậu phộng.",
+   "entities": [
+    {
+     "eid": "e1",
+     "name_vi": "gỏi cuốn",
+     "name_en": "fresh summer rolls",
+     "kind": "food",
+     "evaluable": "direct",
+     "carrier": "the rolls on the plate and in the hands",
+     "presence": "There are rolls of food.",
+     "required": [
+      {
+       "id": "gc_translucent",
+       "statement": "The rolls have a soft translucent wrapper that is not fried.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "https://en.wikipedia.org/wiki/G%E1%BB%8Fi_cu%E1%BB%91n",
+       "from_v2": "unfried_translucent_rice_paper"
+      },
+      {
+       "id": "gc_filling",
+       "statement": "Shrimp, noodles or green herbs show through the wrapper.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/G%E1%BB%8Fi_cu%E1%BB%91n",
+       "from_v2": "shrimp_vermicelli_herbs"
+      }
+     ],
+     "confusables": [
+      {
+       "id": "gc_fried_roll",
+       "name_en": "fried spring roll",
+       "culture": "East/Southeast Asian",
+       "statement": "crisp golden fried rolls",
+       "source": "https://en.wikipedia.org/wiki/Spring_roll"
+      },
+      {
+       "id": "gc_maki",
+       "name_en": "maki sushi",
+       "culture": "Japanese",
+       "statement": "rice rolls wrapped in dark seaweed",
+       "source": "https://en.wikipedia.org/wiki/Sushi"
+      }
+     ],
+     "from_v2": "S025"
+    },
+    {
+     "eid": "e2",
+     "name_vi": "bánh tráng",
+     "name_en": "rice paper",
+     "kind": "food",
+     "evaluable": "direct",
+     "carrier": "the sheet under the hands",
+     "presence": "There is a flat sheet of food.",
+     "required": [
+      {
+       "id": "btr_thin",
+       "statement": "The sheet is very thin.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/B%C3%A1nh_tr%C3%A1ng"
+      },
+      {
+       "id": "btr_moist",
+       "statement": "The sheet is moist, soft and see-through.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "prompt"
+      }
+     ],
+     "confusables": [
+      {
+       "id": "btr_tortilla",
+       "name_en": "tortilla",
+       "culture": "Mexican",
+       "statement": "an opaque flatbread baked on a griddle",
+       "source": "https://en.wikipedia.org/wiki/Tortilla"
+      },
+      {
+       "id": "btr_nori",
+       "name_en": "nori",
+       "culture": "Japanese",
+       "statement": "a sheet of dark seaweed",
+       "source": "https://en.wikipedia.org/wiki/Nori"
+      }
+     ],
+     "from_v2": null
+    },
+    {
+     "eid": "e3",
+     "name_vi": "tương đen đậu phộng",
+     "name_en": "peanut-hoisin sauce",
+     "kind": "food",
+     "evaluable": "direct",
+     "carrier": "the bowl beside the rolls",
+     "presence": "There is a small bowl of sauce.",
+     "required": [
+      {
+       "id": "tdp_dark",
+       "statement": "The sauce in the bowl is dark brown.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "prompt",
+       "from_v2": "peanut_hoisin_dip"
+      },
+      {
+       "id": "tdp_peanuts",
+       "statement": "Crushed peanuts are in or on the sauce.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "prompt",
+       "from_v2": "peanut_hoisin_dip"
+      },
+      {
+       "id": "tdp_thick",
+       "statement": "The sauce is thick, not watery.",
+       "importance": 2,
+       "scoring": "conditional",
+       "source": "https://vi.wikipedia.org/wiki/T%C6%B0%C6%A1ng_%C4%91en"
+      }
+     ],
+     "confusables": [
+      {
+       "id": "tdp_chilli",
+       "name_en": "clear chilli fish sauce",
+       "culture": "Vietnamese",
+       "statement": "a thin watery sauce with slices of chilli",
+       "source": "https://en.wikipedia.org/wiki/N%C6%B0%E1%BB%9Bc_ch%E1%BA%A5m"
+      }
+     ],
+     "from_v2": "S025"
+    }
+   ],
+   "relations": [
+    {
+     "id": "c048_r_hands_roll",
+     "group": "binding",
+     "statement": "A pair of hands is rolling the filling in the thin sheet.",
+     "depends_on": [
+      "e1",
+      "e2"
+     ],
+     "importance": 3
+    },
+    {
+     "id": "c048_r_plate_beside",
+     "group": "spatial",
+     "statement": "A plate of finished rolls is beside the hands.",
+     "depends_on": [
+      "e1"
+     ],
+     "importance": 2
+    },
+    {
+     "id": "c048_r_bowl_beside",
+     "group": "spatial",
+     "statement": "The bowl of sauce is beside the hands or the plate.",
+     "depends_on": [
+      "e3"
+     ],
+     "importance": 2
+    }
+   ],
+   "leaks": [
+    {
+     "id": "c048_l_sauce_on_rolls",
+     "statement": "The finished rolls are covered with the dark sauce.",
+     "depends_on": [
+      "e1",
+      "e3"
+     ]
+    }
+   ],
+   "scene": [],
+   "verification": {
+    "status": "llm_draft",
+    "drafted_by": "claude-opus-5-6",
+    "reviewed_by": null,
+    "notes_vi": [
+     "Nước chấm pha kiểu Bắc là look-alike của tương đen vì cũng hay đi kèm món cuốn.",
+     "bánh tráng chỉ hỏi tấm đang cuốn, gỏi cuốn chỉ hỏi cuốn đã thành hình."
+    ],
+    "changes_vi": []
+   }
+  },
+  "C049": {
+   "contract_version": "3.0",
+   "prompt_id": "C049",
+   "prompt_text_en": "A woman in an ao dai patterned with lotus flowers stands in front of the Japanese Covered Bridge in Hoi An.",
+   "prompt_text_vi": "Người phụ nữ mặc áo dài có họa tiết hoa sen đứng phía trước Chùa Cầu Hội An.",
+   "entities": [
+    {
+     "eid": "e1",
+     "name_vi": "áo dài",
+     "name_en": "ao dai",
+     "kind": "attire",
+     "evaluable": "direct",
+     "carrier": "the woman in front of the bridge",
+     "presence": "There is a woman wearing a garment.",
+     "required": [
+      {
+       "id": "ad49_side_slits",
+       "statement": "The woman's tunic is split at both sides from about the waist into a front panel and a back panel.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/%C3%81o_d%C3%A0i",
+       "from_v2": "side_slits_at_hips"
+      },
+      {
+       "id": "ad49_trousers",
+       "statement": "The woman wears long trousers under the tunic.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/%C3%81o_d%C3%A0i",
+       "from_v2": "worn_over_trousers"
+      },
+      {
+       "id": "ad49_long_panels",
+       "statement": "The panels of the woman's tunic reach below the knees.",
+       "importance": 2,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/%C3%81o_d%C3%A0i",
+       "from_v2": "long_front_back_panels"
+      },
+      {
+       "id": "ad49_fitted_bodice",
+       "statement": "The woman's tunic has a fitted upper part with long sleeves.",
+       "importance": 2,
+       "scoring": "conditional",
+       "source": "https://vi.wikipedia.org/wiki/%C3%81o_d%C3%A0i",
+       "from_v2": "fitted_long_sleeved_bodice"
+      }
+     ],
+     "confusables": [
+      {
+       "id": "qipao_cheongsam",
+       "name_en": "qipao cheongsam",
+       "culture": "Chinese",
+       "statement": "a fitted one-piece dress with a standing collar and side slits, worn without separate trousers",
+       "source": "https://en.wikipedia.org/wiki/Qipao"
+      },
+      {
+       "id": "ad49_kimono",
+       "name_en": "kimono",
+       "culture": "Japanese",
+       "statement": "a wrapped robe closed left over right and secured with a broad obi sash",
+       "source": "https://en.wikipedia.org/wiki/Kimono"
+      }
+     ],
+     "from_v2": "S001"
+    },
+    {
+     "eid": "e2",
+     "name_vi": "Chùa Cầu Hội An",
+     "name_en": "Japanese Covered Bridge in Hoi An",
+     "kind": "landmark",
+     "evaluable": "direct",
+     "carrier": "the bridge behind the woman",
+     "presence": "There is a bridge or a building behind the person.",
+     "required": [
+      {
+       "id": "chc_roofed",
+       "statement": "The bridge has a roof that covers its whole length.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/Ch%C3%B9a_C%E1%BA%A7u"
+      },
+      {
+       "id": "chc_tiles",
+       "statement": "The roof is covered with curved clay tiles.",
+       "importance": 2,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/Ch%C3%B9a_C%E1%BA%A7u"
+      },
+      {
+       "id": "chc_piers",
+       "statement": "The bridge is short and stands on brick or stone piers over a narrow channel.",
+       "importance": 2,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/Ch%C3%B9a_C%E1%BA%A7u"
+      },
+      {
+       "id": "chc_red_wood",
+       "statement": "The wooden parts of the bridge are painted red and carved.",
+       "importance": 2,
+       "scoring": "conditional",
+       "source": "https://vi.wikipedia.org/wiki/Ch%C3%B9a_C%E1%BA%A7u"
+      }
+     ],
+     "confusables": [
+      {
+       "id": "chc_american",
+       "name_en": "American covered bridge",
+       "culture": "American",
+       "statement": "a covered bridge fully enclosed with plain wooden siding like a barn",
+       "source": "https://en.wikipedia.org/wiki/Covered_bridge"
+      },
+      {
+       "id": "chc_open_arch",
+       "name_en": "moon bridge",
+       "culture": "East Asian",
+       "statement": "an open, steeply arched bridge without a roof",
+       "source": "https://en.wikipedia.org/wiki/Moon_bridge"
+      }
+     ],
+     "from_v2": null
+    }
+   ],
+   "relations": [
+    {
+     "id": "c049_r_in_front",
+     "group": "spatial",
+     "statement": "The woman stands in front of the bridge.",
+     "depends_on": [
+      "e1",
+      "e2"
+     ],
+     "importance": 3
+    }
+   ],
+   "leaks": [
+    {
+     "id": "c049_l_lotus_bridge",
+     "statement": "Lotus flower patterns decorate the bridge.",
+     "depends_on": [
+      "e1",
+      "e2"
+     ]
+    }
+   ],
+   "scene": [
+    {
+     "id": "c049_s_lotus_tunic",
+     "statement": "The woman's tunic is decorated with lotus flowers.",
+     "importance": 2
+    }
+   ],
+   "verification": {
+    "status": "llm_draft",
+    "drafted_by": "claude-opus-5-6",
+    "reviewed_by": null,
+    "notes_vi": [
+     "Họa tiết hoa sen là chi tiết của câu prompt, không phải dấu hiệu của áo dài: để ở scene, leak hỏi hoa sen lan sang cầu.",
+     "Không đặt cầu phong vũ của người Đồng làm look-alike: không lấy được trang Wikipedia để dẫn."
+    ],
+    "changes_vi": []
+   }
+  },
+  "C050": {
+   "contract_version": "3.0",
+   "prompt_id": "C050",
+   "prompt_text_en": "A Mid-Autumn festival tray with a golden-brown baked mooncake stamped with a decorative pattern, cut in half to reveal its mixed filling around a salted egg yolk.",
+   "prompt_text_vi": "Mâm cỗ Trung Thu với chiếc bánh nướng màu cánh gián in hoa văn, bánh được cắt đôi lộ nhân thập cẩm ôm lòng đỏ trứng muối.",
+   "entities": [
+    {
+     "eid": "e1",
+     "name_vi": "mâm cỗ Trung Thu",
+     "name_en": "Mid-Autumn festival tray",
+     "kind": "food",
+     "evaluable": "direct",
+     "carrier": "the tray",
+     "presence": "There is food on a tray, a plate or a table.",
+     "required": [
+      {
+       "id": "mct_tray",
+       "statement": "The food is arranged on one tray.",
+       "importance": 1,
+       "scoring": "required",
+       "source": "prompt"
+      },
+      {
+       "id": "mct_fruit",
+       "statement": "Fruit is set out together with the cake.",
+       "importance": 2,
+       "scoring": "required",
+       "source": "https://vi.wikipedia.org/wiki/T%E1%BA%BFt_Trung_thu"
+      },
+      {
+       "id": "mct_pomelo",
+       "statement": "A pomelo is part of the display.",
+       "importance": 2,
+       "scoring": "conditional",
+       "source": "https://vi.wikipedia.org/wiki/T%E1%BA%BFt_Trung_thu"
+      }
+     ],
+     "confusables": [
+      {
+       "id": "mct_tsukimi",
+       "name_en": "tsukimi dango",
+       "culture": "Japanese",
+       "statement": "white rice dumplings displayed with pampas grass",
+       "source": "https://en.wikipedia.org/wiki/Tsukimi"
+      }
+     ],
+     "from_v2": null
+    },
+    {
+     "eid": "e2",
+     "name_vi": "bánh nướng",
+     "name_en": "baked mooncake",
+     "kind": "food",
+     "evaluable": "direct",
+     "carrier": "the cake on the tray",
+     "presence": "There is a cake or pastry.",
+     "required": [
+      {
+       "id": "bnu_golden",
+       "statement": "The cake has a baked golden-brown crust.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "prompt"
+      },
+      {
+       "id": "bnu_stamped",
+       "statement": "A decorative raised pattern is stamped on the top of the cake.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "prompt"
+      },
+      {
+       "id": "bnu_egg_yolk",
+       "statement": "A round orange or yellow egg yolk sits in the middle of the cut cake.",
+       "importance": 3,
+       "scoring": "required",
+       "source": "prompt"
+      },
+      {
+       "id": "bnu_mixed",
+       "statement": "The filling around the yolk is a chunky mix of nuts, seeds and other pieces.",
+       "importance": 2,
+       "scoring": "conditional",
+       "source": "prompt"
+      }
+     ],
+     "confusables": [
+      {
+       "id": "bnu_snow_skin",
+       "name_en": "snow skin mooncake",
+       "culture": "Hong Kong",
+       "statement": "a mooncake with a smooth white unbaked skin",
+       "source": "https://en.wikipedia.org/wiki/Snow_skin_mooncake"
+      },
+      {
+       "id": "bnu_pork_pie",
+       "name_en": "pork pie",
+       "culture": "British",
+       "statement": "a pastry pie filled with pork and jelly",
+       "source": "https://en.wikipedia.org/wiki/Pork_pie"
+      }
+     ],
+     "from_v2": null
+    }
+   ],
+   "relations": [
+    {
+     "id": "c050_r_cake_on_tray",
+     "group": "spatial",
+     "statement": "The cake is on the tray.",
+     "depends_on": [
+      "e1",
+      "e2"
+     ],
+     "importance": 2
+    },
+    {
+     "id": "c050_r_cut_half",
+     "group": "binding",
+     "statement": "A cake is cut in half so that its filling is visible.",
+     "depends_on": [
+      "e2"
+     ],
+     "importance": 3
+    }
+   ],
+   "leaks": [
+    {
+     "id": "c050_l_stamped_fruit",
+     "statement": "The fruit is stamped with the decorative pattern of the cake.",
+     "depends_on": [
+      "e1",
+      "e2"
+     ]
+    },
+    {
+     "id": "c050_l_loose_yolk",
+     "statement": "The egg yolk lies on the tray outside the cake.",
+     "depends_on": [
+      "e1",
+      "e2"
+     ]
+    }
+   ],
+   "scene": [],
+   "verification": {
+    "status": "llm_draft",
+    "drafted_by": "claude-opus-5-6",
+    "reviewed_by": null,
+    "notes_vi": [
+     "Câu prompt không nhắc hoa quả; theo trang Tết Trung thu, cỗ gồm bánh, kẹo, mía, bưởi và hoa quả. Không có gì ngoài bánh thì khó gọi là mâm cỗ nên mct_fruit vẫn required, mức 2. Cần duyệt.",
+     "Không đặt bánh trung thu Quảng Đông làm look-alike: nhìn gần như bánh nướng Việt Nam."
     ],
     "changes_vi": []
    }

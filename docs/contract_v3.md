@@ -7,9 +7,12 @@ Chỉ dùng để **đánh giá**, không dùng lúc inference. Phải duyệt v
 C008 và C019 được viết lại còn 4 thực thể ngày 2027-01-01. File đóng băng ở trên giữ câu cũ (dùng cho P1-pilot); contract nháp cho câu mới ở
 `data/multi/contracts_v3_c008_c019_draft.json` (`scripts/build_contracts_v3_revised.py`), chưa duyệt.
 
-35 prompt còn lại: `data/multi/contracts_v3_test35_draft.json` (`scripts/build_contracts_v3_test35.py`, đang soạn; prompt chưa có nằm trong `missing`).
+35 prompt còn lại: `data/multi/contracts_v3_test35_draft.json` (`scripts/build_contracts_v3_test35.py`), đủ 35 bản nháp, chờ người duyệt.
 Trang duyệt chung với C008 và C019: `python -X utf8 scripts/review_contracts_html.py --split test35`. Trang Wikipedia cho Curator được chốt theo tên thực thể
 trước khi viết contract (`data/multi/wiki_pages_test35.json`). Thống kê các file contract: `scripts/contract_stats.py`.
+Ghép review vào bản nháp: `python -X utf8 scripts/merge_review_test35.py` → `contracts_v3_test35.json` và `contracts_v3_c008_c019.json` (chưa đóng băng).
+Bản nháp có thể đổi trong lúc duyệt: trang giữ tiến độ trong trình duyệt và nêu mục nào đổi sau khi duyệt; prompt có mục đổi mà chưa bấm "Đã xem thay đổi"
+thì lệnh ghép ghi là `llm_draft`. Mốc so cho tiến độ lưu từ bản trang đầu tiên: `contracts_v3_test35_review_base.json`.
 
 ## Khác v2
 v2 có một thực thể cho mỗi prompt. v3 tách prompt thành nhiều thực thể, mỗi thực thể có cue riêng, rồi thêm
@@ -61,6 +64,7 @@ Mọi URL nguồn (108) đã kiểm tra là tồn tại trên Wikipedia. Nội d
   hoặc nguồn chỉ là trang thay thế). Danh sách nằm trong `UNVERIFIED` của `scripts/build_contracts_v3.py`, cộng các thay
   đổi trong file review. Danh sách này gồm các trường hợp đã biết lúc soạn và duyệt, **chưa phải** một lần kiểm toàn bộ cue.
 - Cue do người duyệt thêm mà không ghi nguồn tự động bị đánh dấu `source_unverified`.
+- `source: "prompt"` (test35): đặc điểm có sẵn trong câu prompt, không cần trang nguồn và không tính là chưa kiểm chứng.
 
 Metric chính (E-VCFS, ESR, AllEnt) vẫn tính mọi cue `required`. Bản `*-sv` tính lại chỉ với cue có nguồn;
 thực thể không còn cue `required` nào có nguồn bị loại khỏi bản `*-sv` (không tính 0).
