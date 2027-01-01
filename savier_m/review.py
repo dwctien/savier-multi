@@ -95,3 +95,48 @@ def apply_review(contracts: dict[str, dict], review: dict) -> dict[str, dict]:
         if r.get("note"):
             v["review_note"] = r["note"]
     return out
+
+
+# ---- drafts that change while the review is going on (test35 page) -------------------------------------------------
+def signature(c: dict) -> dict[str, list]:
+    """What the reviewer saw of one contract: item id -> [kind, statement, *other scored or cited fields]. Drafting notes are left out."""
+    sig = {"prompt": ["prompt", c["prompt_text_vi"], c["prompt_text_en"]]}
+    for e in c["entities"]:
+        sig[f"{e['eid']}.presence"] = ["presence", e["presence"], e["evaluable"]]
+    for iid, (typ, _, x) in _index(c).items():
+        sig[iid] = [typ, x["statement"], x.get("importance"), x.get("scoring") or x.get("group"), x.get("source", ""), bool(x.get("source_unverified"))]
+    return sig
+
+
+def changed_items(seen: dict[str, list], now: dict[str, list]) -> dict[str, str]:
+    """item id -> added | removed | changed, between what was reviewed and the current draft."""
+    out = {i: "added" if i not in seen else "changed" for i in now if seen.get(i) != now[i]}
+    return {**out, **{i: "removed" for i in seen if i not in now}}
+
+
+def reconcile(contracts: dict[str, dict], review: dict, base: dict[str, dict]) -> tuple[dict, dict[str, dict]]:
+    """Fit a review to drafts that may have changed since. Returns (review for apply_review, report per prompt).
+
+    `seen` in the review is the signature the reviewer worked on; reviews from the first version of the page have none and
+    fall back to `base`. Edits of items the draft no longer has are dropped and reported. A prompt ticked "verified" whose
+    content changed afterwards goes back to llm_draft until the reviewer confirms the change on the page.
+    """
+    review, report = copy.deepcopy(review), {}
+    for pid, r in review.get("prompts", {}).items():
+        if pid not in contracts:
+            raise ValueError(f"review names unknown prompt {pid}")
+        now, seen = signature(contracts[pid]), r.get("seen") or base.get(pid)
+        touched = r.get("status") == "verified" or any(r.get(k) for k in ("edits", "added", "presence", "note"))
+        if not touched:
+            continue
+        if seen is None:
+            raise ValueError(f"{pid}: reviewed, but the review does not say which draft it was made on")
+        changed = changed_items(seen, now)
+        dropped = [i for i in r.get("edits", {}) if i not in now and i in seen]
+        r["edits"] = {i: e for i, e in r.get("edits", {}).items() if i not in dropped}
+        was = r.get("status", "llm_draft")
+        if changed and was == "verified":
+            r["status"] = "llm_draft"
+        if changed or dropped:
+            report[pid] = {"status_on_page": was, "changed": changed, "dropped_edits": dropped}
+    return review, report

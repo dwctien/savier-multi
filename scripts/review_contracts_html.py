@@ -5,7 +5,9 @@
 
 Open the page in Chrome/Edge, review, then "Tải review JSON" and save it as
 data/multi/contracts_v3_dev15_review.json. `python -X utf8 scripts/build_contracts_v3.py` applies it.
-The test35 page lists the prompts with unverified sources first and exports contracts_v3_test35_review.json.
+The test35 page lists the prompts with unverified sources first and exports contracts_v3_test35_review.json; merge it with
+scripts/merge_review_test35.py. Its drafts may change while the review is going on: the page stores what the reviewer saw of each
+prompt, keeps ticks, edits and notes when it is rebuilt, and marks every item whose content is different now.
 The page deliberately shows no reference images: cues must come from sources and cultural knowledge.
 """
 from __future__ import annotations
@@ -13,16 +15,21 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from savier_m.review import signature  # noqa: E402
+
 M = ROOT / "data/multi"
 # drafts shown on the page, file exported by it, page, browser storage key (one per page, so saved progress never mixes)
 SPLITS = {
     "dev15": dict(drafts=["contracts_v3_dev15_draft.json"], review="contracts_v3_dev15_review.json", out="review_contracts_v3.html",
-                  key="savier_multi_contract_v3_review_v1", title="dev15", weak=["C005", "C010", "C019", "C021", "C043", "C044"]),
+                  key="savier_multi_contract_v3_review_v1", title="dev15", base=None, weak=["C005", "C010", "C019", "C021", "C043", "C044"]),
     "test35": dict(drafts=["contracts_v3_c008_c019_draft.json", "contracts_v3_test35_draft.json"], review="contracts_v3_test35_review.json",
-                   out="review_contracts_v3_test35.html", key="savier_multi_contract_v3_review_test35_v1", title="test35 + C008, C019", weak=None),
+                   out="review_contracts_v3_test35.html", key="savier_multi_contract_v3_review_test35_v1", title="test35 + C008, C019",
+                   base="contracts_v3_test35_review_base.json", weak=None),
 }
 
 HTML = r"""<!doctype html>
@@ -60,6 +67,7 @@ textarea{width:100%;min-height:34px;padding:4px 6px;border:1px solid var(--line)
 .del{font-size:12px;color:var(--del);display:flex;gap:3px;align-items:center;white-space:nowrap}
 .unv{display:flex;gap:3px;align-items:center;font-size:11px;color:var(--warn);margin-top:4px;line-height:1.1}
 .deps{font-size:12px;color:var(--mute)}
+.diff{background:#fdeceb;border:1px solid var(--del);border-radius:6px;padding:6px 10px;margin:8px 0;font-size:13px}.diff del{color:var(--mute)}.row.drift{outline:2px solid var(--del)}
 .note-box textarea{min-height:50px}
 #toast{position:fixed;bottom:16px;right:16px;background:var(--ink);color:#fff;padding:8px 12px;border-radius:6px;display:none;z-index:11}
 @media (max-width:700px){.row{grid-template-columns:1fr 1fr}.row textarea{grid-column:1/-1}}
@@ -68,7 +76,7 @@ textarea{width:100%;min-height:34px;padding:4px 6px;border:1px solid var(--line)
  <h1>Duyệt contract v3 · __TITLE__</h1>
  <label>Người duyệt <input type="text" id="reviewer" placeholder="tên của bạn" size="14"></label>
  <span class="prog" id="prog"></span>
- <select id="filter"><option value="all">Tất cả</option><option value="todo">Chưa duyệt</option><option value="weak">Nguồn yếu</option></select>
+ <select id="filter"><option value="all">Tất cả</option><option value="todo">Chưa duyệt</option><option value="weak">Nguồn yếu</option>__DRIFT_OPTION__</select>
  <button class="primary" id="exp">Tải review JSON</button>
  <label style="display:inline-flex"><input type="file" id="imp" accept=".json" style="display:none"><span style="border:1px solid var(--line);border-radius:6px;padding:4px 9px;cursor:pointer">Nạp review JSON</span></label>
 </header>
@@ -89,22 +97,52 @@ textarea{width:100%;min-height:34px;padding:4px 6px;border:1px solid var(--line)
 <div id="list"></div>
 </main><div id="toast"></div>
 <script>
-const DATA = __DATA__, WEAK = __WEAK__, PREV = __PREV__, PREV_SIG = __PREV_SIG__;
+const DATA = __DATA__, WEAK = __WEAK__, PREV = __PREV__, PREV_SIG = __PREV_SIG__, SIG = __SIG__, BASE = __BASE__;  // SIG, BASE: null when the drafts do not change
 const KEY = "__KEY__";
 let st = null;
 try { st = JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) { st = null; }
 // the review file on disk wins whenever it changed since this browser last loaded it (e.g. edited outside the page)
 let reloaded = false;
+// drafts that change under review: progress in this browser wins, the file is only loaded into an empty page
+const hasWork = (p) => !!p && (p.status === "verified" || !!p.note || ["presence","edits"].some(k => Object.keys(p[k] || {}).length) || (p.added || []).length > 0);
+const keepLocal = !!(SIG && st && (st.reviewer || Object.values(st.prompts || {}).some(hasWork)));
+if (keepLocal) st._sig = PREV_SIG;
 if (!st || (PREV && st._sig !== PREV_SIG)) { reloaded = !!(st && PREV); st = PREV ? fromReview(PREV) : { reviewer: "", prompts: {} }; st._sig = PREV_SIG; }
-const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
+const save = () => { stampSeen(); try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
 const P = (pid) => st.prompts[pid] || (st.prompts[pid] = { status: "llm_draft", note: "", presence: {}, edits: {}, added: [] });
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 function toast(t){const el=document.getElementById("toast");el.textContent=t;el.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(()=>el.style.display="none",2000);}
 
 function fromReview(r){
   const s = { reviewer: r.reviewer || "", prompts: {} };
-  for (const [pid, p] of Object.entries(r.prompts || {})) s.prompts[pid] = { status: p.status || "llm_draft", note: p.note || "", presence: p.presence || {}, edits: p.edits || {}, added: p.added || [] };
+  for (const [pid, p] of Object.entries(r.prompts || {})) s.prompts[pid] = { status: p.status || "llm_draft", note: p.note || "", presence: p.presence || {}, edits: p.edits || {}, added: p.added || [], ...(p.seen ? { seen: p.seen } : {}) };
   return s;
+}
+
+// what the reviewer saw of a prompt. Work loaded without a record was done on the first page (BASE); work done here is on SIG.
+function stampSeen(loading){
+  if (!SIG) return;
+  for (const pid of Object.keys(SIG)) {
+    const p = st.prompts[pid]; if (!p) continue;
+    if (!hasWork(p)) delete p.seen; else if (!p.seen) p.seen = (loading && BASE[pid]) || SIG[pid];
+  }
+}
+function confirmSeen(pid){ if (!SIG) return; const p = P(pid); p.seen = SIG[pid]; for (const i of Object.keys(p.edits)) if (!(i in SIG[pid])) delete p.edits[i]; }
+function drift(pid){
+  const p = st.prompts[pid]; if (!SIG || !p || !p.seen || !hasWork(p)) return {};
+  const d = {}, now = SIG[pid];
+  for (const i of Object.keys(now)) if (JSON.stringify(now[i]) !== JSON.stringify(p.seen[i])) d[i] = p.seen[i] ? "changed" : "added";
+  for (const i of Object.keys(p.seen)) if (!(i in now)) d[i] = "removed";
+  return d;
+}
+function driftBox(pid){
+  const p = P(pid), d = drift(pid), ids = Object.keys(d); if (!ids.length) return null;
+  const show = (x) => esc(x.slice(1).filter(v => v !== null && v !== false && v !== "").map(v => v === true ? "chưa có nguồn" : v).join(" · "));
+  const el = document.createElement("div"); el.className = "diff";
+  el.innerHTML = `<b>Nội dung đổi sau khi bạn đã ${p.status === "verified" ? "duyệt" : "sửa"} prompt này (${ids.length} mục):</b><ul>${ids.map(i =>
+    `<li><b>${esc(i)}</b> ${{changed:"đổi", added:"mới thêm", removed:"đã bỏ"}[d[i]]}${p.seen[i] ? `<br>trước: <del>${show(p.seen[i])}</del>` : ""}${SIG[pid][i] ? `<br>nay: ${show(SIG[pid][i])}` : ""}${d[i] === "removed" && p.edits[i] ? "<br>Sửa của bạn cho mục này không còn áp dụng." : ""}</li>`).join("")}</ul><button class="small">Đã xem thay đổi</button> Chưa bấm thì lệnh ghép coi prompt này là chưa duyệt.`;
+  el.querySelector("button").onclick = () => { confirmSeen(pid); save(); render(); };
+  return el;
 }
 
 function setEdit(pid, id, field, val, orig){
@@ -121,7 +159,7 @@ function changeLog(pid){
   const log = [];
   for (const [eid, t] of Object.entries(p.presence || {})) log.push(`Sửa câu tồn tại ${eid}: "${t}"`);
   for (const [id, e] of Object.entries(p.edits || {})) {
-    const o = items[id];
+    const o = items[id]; if (!o) continue;
     if (e.deleted) { log.push(`Xóa ${id}`); continue; }
     if ("statement" in e) log.push(`Sửa câu ${id}: "${e.statement}"`);
     if ("importance" in e) log.push(`Đổi mức ${id}: ${o.importance} → ${e.importance}`);
@@ -137,7 +175,7 @@ function exportObj(){
   for (const pid of Object.keys(DATA.contracts)) {
     const p = st.prompts[pid]; if (!p) continue;
     const added = (p.added || []).filter(a => a.statement && a.statement.trim());
-    prompts[pid] = { status: p.status, note: p.note || "", changes_vi: changeLog(pid), presence: p.presence, edits: p.edits, added };
+    prompts[pid] = { status: p.status, note: p.note || "", changes_vi: changeLog(pid), presence: p.presence, edits: p.edits, added, ...(p.seen ? { seen: p.seen } : {}) };
   }
   return { version: 1, reviewer: st.reviewer, exported_at: new Date().toISOString(), prompts };
 }
@@ -146,7 +184,7 @@ function updateProgress(){
   const pids = Object.keys(DATA.contracts);
   const v = pids.filter(pid => st.prompts[pid] && st.prompts[pid].status === "verified").length;
   const n = pids.reduce((s, pid) => s + changeLog(pid).length, 0);
-  document.getElementById("prog").textContent = `Đã duyệt ${v}/${pids.length} · ${n} thay đổi`;
+  document.getElementById("prog").textContent = `Đã duyệt ${v}/${pids.length} · ${n} thay đổi` + (SIG ? ` · ${pids.filter(x => Object.keys(drift(x)).length).length} prompt đổi nội dung sau khi duyệt` : "");
 }
 
 function sel(opts, val){ return `<select>${opts.map(o => `<option${String(o)===String(val)?" selected":""}>${o}</option>`).join("")}</select>`; }
@@ -154,14 +192,14 @@ function sel(opts, val){ return `<select>${opts.map(o => `<option${String(o)===S
 // one editable row; kind decides which controls appear
 function row(pid, item, kind, opts = {}){
   const p = P(pid), ed = p.edits[item.id] || {}, d = document.createElement("div");
-  d.className = "row";
+  d.className = "row" + (drift(pid)[item.id] ? " drift" : "");
   const stmt = ed.statement ?? item.statement;
   const imp = ed.importance ?? item.importance, sc = ed.scoring ?? item.scoring;
   const showImp = kind === "cue" || kind === "relation" || kind === "scene", showSc = kind === "cue";
   d.innerHTML = `<div><textarea>${esc(stmt)}</textarea><div class="meta">${esc(item.id)}${item.from_v2 ? ' <span class="tag v2">v2</span>' : ""}${opts.meta ? " · " + opts.meta : ""}</div></div>
     <div>${showImp ? `<div class="meta">mức</div>${sel([1,2,3], imp)}` : ""}</div>
     <div>${showSc ? `<div class="meta">loại</div>${sel(["required","conditional"], sc)}` : ""}</div>
-    <div class="src">${item.source ? `<a href="${esc(item.source)}" target="_blank" rel="noopener">nguồn ↗</a>` : ""}${kind === "cue" ? `<label class="unv" title="Nguồn chưa xác nhận đặc điểm này"><input type="checkbox"${(ed.source_unverified ?? !!item.source_unverified) ? " checked" : ""}> chưa có nguồn</label>` : ""}</div>
+    <div class="src">${item.source === "prompt" ? '<span class="meta">nguồn: câu prompt</span>' : item.source ? `<a href="${esc(item.source)}" target="_blank" rel="noopener">nguồn ↗</a>` : ""}${kind === "cue" ? `<label class="unv" title="Nguồn chưa xác nhận đặc điểm này"><input type="checkbox"${(ed.source_unverified ?? !!item.source_unverified) ? " checked" : ""}> chưa có nguồn</label>` : ""}</div>
     <label class="del"><input type="checkbox"${ed.deleted ? " checked" : ""}> xóa</label>`;
   const ta = d.querySelector("textarea"), sels = d.querySelectorAll("select"), del = d.querySelector(".del input"), unv = d.querySelector(".unv input");
   if (unv) unv.onchange = () => { setEdit(pid, item.id, "source_unverified", unv.checked, !!item.source_unverified); paint(); };
@@ -225,6 +263,7 @@ function render(){
     const p = P(pid);
     if (flt === "todo" && p.status === "verified") continue;
     if (flt === "weak" && !WEAK.includes(pid)) continue;
+    if (flt === "drift" && !Object.keys(drift(pid)).length) continue;
     const card = document.createElement("div"); card.className = "card" + (p.status === "verified" ? " verified" : "");
     card.innerHTML = `<div class="head"><span class="pid">${pid}</span>${WEAK.includes(pid) ? '<span class="tag weak">nguồn yếu</span>' : ""}
       <span class="tag">${c.entities.length} thực thể</span>
@@ -233,8 +272,11 @@ function render(){
       <div class="notes"><b>Ghi chú của người soạn:</b><ul>${c.verification.notes_vi.map(n => `<li>${esc(n)}</li>`).join("")}</ul></div>`;
     card.querySelector(".verify input").onchange = (ev) => {
       if (ev.target.checked && !st.reviewer.trim()) { ev.target.checked = false; toast("Nhập tên người duyệt trước"); return; }
-      p.status = ev.target.checked ? "verified" : "llm_draft"; card.classList.toggle("verified", ev.target.checked); save(); updateProgress();
+      p.status = ev.target.checked ? "verified" : "llm_draft"; card.classList.toggle("verified", ev.target.checked);
+      if (ev.target.checked && Object.keys(drift(pid)).length) { confirmSeen(pid); save(); render(); return; }   // ticking = the current content was read
+      save(); updateProgress();
     };
+    const db = driftBox(pid); if (db) card.appendChild(db);
     card.appendChild(section("Thực thể"));
     for (const e of c.entities) {
       const box = document.createElement("div"); box.className = "ent";
@@ -275,6 +317,7 @@ function render(){
   updateProgress();
 }
 
+stampSeen(true); save();
 const rv = document.getElementById("reviewer"); rv.value = st.reviewer || "";
 rv.oninput = () => { st.reviewer = rv.value; save(); };
 document.getElementById("filter").onchange = render;
@@ -286,10 +329,11 @@ document.getElementById("exp").onclick = () => {
 };
 document.getElementById("imp").onchange = async (ev) => {
   const f = ev.target.files[0]; if (!f) return;
-  try { st = fromReview(JSON.parse(await f.text())); st._sig = PREV_SIG; save(); rv.value = st.reviewer; render(); toast("Đã nạp review"); }
+  try { st = fromReview(JSON.parse(await f.text())); st._sig = PREV_SIG; stampSeen(true); save(); rv.value = st.reviewer; render(); toast("Đã nạp review"); }
   catch (e) { toast("File JSON không hợp lệ"); }
 };
 render();
+if (keepLocal) toast("Đã giữ tiến độ duyệt trong trình duyệt này");
 if (reloaded) toast("Đã nạp bản review mới từ file __REVIEW__");
 </script></body></html>
 """
@@ -311,7 +355,11 @@ def page(split: str) -> str:
     review = M / cfg["review"]
     prev = json.loads(review.read_text(encoding="utf-8")) if review.exists() else None
     sig = hashlib.sha1(review.read_bytes()).hexdigest()[:12] if prev else ""
+    base = json.loads((M / cfg["base"]).read_text(encoding="utf-8"))["prompts"] if cfg["base"] else None
+    sigs = {p: signature(c) for p, c in contracts.items()} if base is not None else None
     return (HTML.replace("__TITLE__", cfg["title"]).replace("__KEY__", cfg["key"]).replace("__REVIEW__", cfg["review"])
+                .replace("__DRIFT_OPTION__", '<option value="drift">Đổi sau khi duyệt</option>' if sigs else "")
+                .replace("__SIG__", json.dumps(sigs, ensure_ascii=False)).replace("__BASE__", json.dumps(base, ensure_ascii=False))
                 .replace("__DATA__", json.dumps({"contracts": contracts}, ensure_ascii=False))
                 .replace("__WEAK__", json.dumps(weak))
                 .replace("__PREV__", json.dumps(prev, ensure_ascii=False))
