@@ -39,8 +39,8 @@ def test_draft_contracts():
         assert C.validate(c) == [] and c["verification"]["status"] == "llm_draft"
         assert [e["name_vi"] for e in c["entities"]] == PROMPTS[pid]["entities"] and c["prompt_text_en"] == PROMPTS[pid]["text_en"]
         new = {q["qid"]: q["text"] for q in C.questions(c) if q["kind"] != "presence"}
-        assert {k: v for k, v in new.items() if old.get(k) != v}.keys() <= {"c008_s_lake"}
-        assert not any(w in t.lower() for t in new.values() for w in ("boat", "festiv", "headband"))
+        assert {k: v for k, v in new.items() if old.get(k) != v}.keys() <= {"c008_s_boat_lake"}
+        assert not any(w in t.lower() for t in new.values() for w in ("dragon", "festiv", "headband"))
 
 
 def test_stale_expansions_are_refused(tmp_path):

@@ -44,23 +44,23 @@ Cả hai file dùng chung schema:
 **Tập complex** kiểm tra khả năng **bố cục nhiều khái niệm** cùng lúc, có ràng buộc về vị trí, thời điểm hoặc hoạt động giữa chúng. Tập này kế thừa từ tập simple: cùng chủ thể văn hoá nhưng thêm bối cảnh, thêm entity tương tác, hoặc thêm quy trình đang diễn ra.
 
 **Cập nhật 2027-01-01:** C008 (7 thực thể) và C019 (6 thực thể) được viết lại còn 4 thực thể; số trong bảng trên đã tính lại. Câu cũ ở
-`research/experiments/P1-pilot/inputs/`. Category của hai câu chưa đổi.
+`research/experiments/P1-pilot/inputs/`. C008 bỏ category Festival, C019 bỏ Clothing.
 
 ## Thống kê category
 
 | Category | simple | complex | Tổng lượt |
 |---|---:|---:|---:|
-| Clothing | 8 | 18 | 26 |
+| Clothing | 8 | 17 | 25 |
 | Everyday Life & Trades | 6 | 20 | 26 |
 | Arts & Music | 8 | 14 | 22 |
 | Food & Drink | 9 | 11 | 20 |
 | Architecture & Landmark | 6 | 13 | 19 |
 | Landscape | 4 | 10 | 14 |
 | Customs & Rituals | 5 | 7 | 12 |
-| Festival | 4 | 6 | 10 |
-| **Tổng** | **50** | **99** | **149** |
+| Festival | 4 | 5 | 9 |
+| **Tổng** | **50** | **97** | **147** |
 
-Tập simple mỗi prompt một category nên tổng bằng 50. Tập complex cho phép nhiều category nên tổng lượt gán (99) lớn hơn số prompt.
+Tập simple mỗi prompt một category nên tổng bằng 50. Tập complex cho phép nhiều category nên tổng lượt gán (97) lớn hơn số prompt.
 
 **Ý nghĩa 8 category:** *Clothing* trang phục · *Food & Drink* ẩm thực · *Arts & Music* nghệ thuật biểu diễn và mỹ thuật dân gian · *Everyday Life & Trades* sinh hoạt và nghề thủ công · *Architecture & Landmark* kiến trúc và di tích · *Landscape* cảnh quan · *Customs & Rituals* phong tục và nghi lễ · *Festival* lễ hội.
 

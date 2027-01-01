@@ -6,8 +6,8 @@
   "C008": {
    "contract_version": "3.0",
    "prompt_id": "C008",
-   "prompt_text_en": "Male singers in silk tunics and turbans and female singers in four-panel dresses with flat-brimmed quai thao hats sing responsive quan ho beside a lake.",
-   "prompt_text_vi": "Các liền anh mặc áo the khăn xếp và các liền chị mặc áo tứ thân, đội nón quai thao hát quan họ đối đáp bên hồ nước.",
+   "prompt_text_en": "Male singers in silk tunics and turbans and female singers in four-panel dresses with flat-brimmed quai thao hats sing responsive quan ho on a boat on a lake.",
+   "prompt_text_vi": "Các liền anh mặc áo the khăn xếp và các liền chị mặc áo tứ thân, đội nón quai thao hát quan họ đối đáp trên thuyền giữa hồ nước.",
    "entities": [
     {
      "eid": "e1",
@@ -276,8 +276,8 @@
    ],
    "scene": [
     {
-     "id": "c008_s_lake",
-     "statement": "The scene takes place beside a lake.",
+     "id": "c008_s_boat_lake",
+     "statement": "The singers are on a boat on a lake.",
      "importance": 2
     }
    ],
@@ -286,9 +286,9 @@
     "drafted_by": "claude-opus-5-6",
     "reviewed_by": null,
     "notes_vi": [
-     "Lấy từ contract C008 đã duyệt của câu cũ. Bỏ hội Lim, thuyền rồng và hai quan hệ về thuyền, vì câu mới không còn nhắc.",
+     "Lấy từ contract C008 đã duyệt của câu cũ. Bỏ hội Lim, thuyền rồng và hai quan hệ về thuyền rồng; thuyền trong câu mới chỉ là bối cảnh.",
      "Gộp áo the và khăn xếp thành một thực thể như C039: giữ đủ ba cue và hai confusable. Presence chỉ hỏi áo dài của nam.",
-     "Mục mới duy nhất: c008_s_lake (câu mới nói 'beside a lake'). Cần duyệt."
+     "Mục mới duy nhất: c008_s_boat_lake (câu mới nói 'on a boat on a lake'). Không hỏi thuyền rồng. Cần duyệt."
     ],
     "changes_vi": []
    }

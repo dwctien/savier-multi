@@ -1,7 +1,7 @@
 {
  "prompt_id": "C008",
  "status": "pending_rerun",
- "prompt_en": "Male singers in silk tunics and turbans and female singers in four-panel dresses with flat-brimmed quai thao hats sing responsive quan ho beside a lake.",
+ "prompt_en": "Male singers in silk tunics and turbans and female singers in four-panel dresses with flat-brimmed quai thao hats sing responsive quan ho on a boat on a lake.",
  "culture_nouns": [
   "hát quan họ",
   "áo tứ thân",
@@ -9,5 +9,5 @@
   "áo the khăn xếp"
  ],
  "refined_prompt": "",
- "note": "Câu đã viết lại ngày 2027-01-01; expansion cũ không còn khớp (bản cũ ở commit 601249a). Chờ chạy lại Culture-TRIP, không tự viết."
+ "note": "Câu đã viết lại ngày 2027-01-02; expansion cũ không còn khớp (bản cũ ở commit 601249a). Chờ chạy lại Culture-TRIP, không tự viết."
 }

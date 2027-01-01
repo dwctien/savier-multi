@@ -4,7 +4,7 @@
 
 Starts from the frozen dev15 contracts (which stay as they are and belong to the OLD wording, used by P1-pilot), drops what
 the new prompts no longer mention and merges `áo the` + `khăn xếp` into one entity, as C039 already has it. No cue is new.
-The only new item is one scene statement in C008 (the lake), because the old statements about it also named the boat.
+The only new item is one scene statement in C008 (the boat on the lake): the boat is setting now, not an entity.
 The result is an unreviewed draft: it goes through the review page like every other contract.
 """
 from __future__ import annotations
@@ -47,11 +47,11 @@ def c008(old: dict, prompt: dict) -> dict:
     tunic, cloth = c["entities"][3], c["entities"].pop(4)
     tunic.update(name_vi="áo the khăn xếp", name_en="men's long tunic and folded headcloth",
                  required=tunic["required"] + cloth["required"], confusables=tunic["confusables"] + cloth["confusables"])
-    c["scene"] = [{"id": "c008_s_lake", "statement": "The scene takes place beside a lake.", "importance": 2}]
+    c["scene"] = [{"id": "c008_s_boat_lake", "statement": "The singers are on a boat on a lake.", "importance": 2}]
     return finish(c, prompt, [
-        "Lấy từ contract C008 đã duyệt của câu cũ. Bỏ hội Lim, thuyền rồng và hai quan hệ về thuyền, vì câu mới không còn nhắc.",
+        "Lấy từ contract C008 đã duyệt của câu cũ. Bỏ hội Lim, thuyền rồng và hai quan hệ về thuyền rồng; thuyền trong câu mới chỉ là bối cảnh.",
         "Gộp áo the và khăn xếp thành một thực thể như C039: giữ đủ ba cue và hai confusable. Presence chỉ hỏi áo dài của nam.",
-        "Mục mới duy nhất: c008_s_lake (câu mới nói 'beside a lake'). Cần duyệt.",
+        "Mục mới duy nhất: c008_s_boat_lake (câu mới nói 'on a boat on a lake'). Không hỏi thuyền rồng. Cần duyệt.",
     ])
 
 
