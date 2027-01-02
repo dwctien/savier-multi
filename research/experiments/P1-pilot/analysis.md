@@ -7,6 +7,21 @@ Judge Qwen2.5-VL-7B **không đạt cổng**: khớp 126/160 = 0,79 (cần ≥ 0
 Nó vẫn là judge chính, vì số của bài hội nghị dùng nó. Mọi bảng dùng số của judge này phải ghi rõ là judge trượt cổng.
 Judge thứ hai (Qwen3-VL-8B) dùng để kiểm độ vững, không thay judge chính.
 
+Judge thứ hai, cùng 240 câu, cùng ảnh và cùng lời hỏi (`scripts/judge_second.py`): cũng **không đạt cổng**. Mỗi ô: tỉ lệ khớp với chấm tay / κ.
+
+| loại câu | n | Qwen2.5-VL-7B (chính) | Qwen3-VL-8B (thứ hai) |
+|---|---:|---:|---:|
+| cue | 100 | 0,76 / 0,49 | 0,73 / 0,40 |
+| relation | 60 | 0,83 / 0,67 | 0,80 / 0,60 |
+| presence | 40 | 0,72 / 0,38 | 0,80 / 0,57 |
+| confusable | 30 | 0,70 / 0,13 | 0,70 / 0,04 |
+| leak | 10 | 1,00 / – | 1,00 / – |
+| **cue + relation (cổng)** | 160 | **0,79 / 0,57** | **0,76 / 0,49** |
+
+Trên 160 câu của cổng: chỉ judge chính đúng 17 câu, chỉ judge thứ hai đúng 12 câu (McNemar chính xác p = 0,46), nên mẫu này không phân được judge nào tốt hơn.
+Judge chính sai kiểu YES thừa 21 câu, YES thiếu 13 câu; judge thứ hai 13 và 26. Hai judge khớp nhau 131/160 (κ 0,63); trong 131 câu đó, 109 câu đúng với chấm tay (0,83).
+Nhãn tay do một người chấm.
+
 ## Sai lệch so với protocol
 1. **Đi tiếp dù judge không đạt cổng.** Protocol đòi chấm tay thêm hoặc thử judge khác trước khi quyết nhánh theo số của judge. Hướng đi tiếp
    không còn chọn theo bảng quyết định của protocol.

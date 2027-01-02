@@ -69,5 +69,5 @@ Trạng thái: tất cả **chưa kiểm**. Pilot Phase 1 (dev15 × 2 generator 
 - SAVIER-naive trên complex đã đủ tốt chưa? Nếu có → nhánh dự phòng (journal = đánh giá mở rộng + RQ1).
 - ~~Chạy Mistral-24B thế nào trên A100 40 GB mà không đổi hành vi so với baseline?~~ Không chạy trên HPC: chạy trên 1 GPU 80 GB (vast.ai), xem log 18/11 và 25/11.
 - Judge Qwen2.5-VL-7B có đáng tin ở mức cue × thực thể không? Chấm tay 240 câu (một người): khớp 126/160 = 0,79, κ 0,57 trên câu cue và quan hệ, **trượt cổng 0,80**.
-  Vẫn là judge chính; còn chờ judge thứ hai (Qwen3-VL-8B). Bằng chứng: `experiments/P1-pilot/analysis.md`.
+  Vẫn là judge chính. Judge thứ hai (Qwen3-VL-8B) cùng 160 câu: 121/160 = 0,76, κ 0,49, **cũng trượt cổng**. Bằng chứng: `experiments/P1-pilot/analysis.md`.
 - Kết luận giữa các nhánh có đổi giữa metric chính và bản `*-sv` không?
