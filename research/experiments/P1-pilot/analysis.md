@@ -22,6 +22,16 @@ Trên 160 câu của cổng: chỉ judge chính đúng 17 câu, chỉ judge th�
 Judge chính sai kiểu YES thừa 21 câu, YES thiếu 13 câu; judge thứ hai 13 và 26. Hai judge khớp nhau 131/160 (κ 0,63); trong 131 câu đó, 109 câu đúng với chấm tay (0,83).
 Nhãn tay do một người chấm.
 
+### Phân tích thêm sau khi thấy kết quả (không đổi kết luận trượt cổng)
+Cổng so "YES" với "không phải YES", nên PARTIAL của người chấm tính là không phải YES. Người chấm dùng PARTIAL 53/240 câu, Qwen2.5-VL 6, Qwen3-VL 13.
+Trên 125 câu của cổng có nhãn tay dứt khoát (YES hoặc NO), judge chính khớp 106 (0,85) và judge thứ hai khớp 96 (0,77).
+Nhãn tay do một người chấm nên cũng có sai số; không sửa nhãn đã chấm, việc kiểm độc lập làm sau.
+
+## Judge thứ hai trên toàn bộ câu hỏi (quy tắc viết trước khi chạy, 2027-01-02)
+- Qwen2.5-VL-7B vẫn là judge chính; không đổi judge sau khi thấy kết quả.
+- Một kết luận giữa hai nhánh chỉ gọi là **"vững"** khi hai judge cùng chiều **và** KTC 95% của judge chính không chứa 0.
+- CCR giữ trong bảng với ghi chú độ tin cậy thấp (câu confusable: κ 0,13 và 0,04, n = 30); không rút kết luận từ nó.
+
 ## Sai lệch so với protocol
 1. **Đi tiếp dù judge không đạt cổng.** Protocol đòi chấm tay thêm hoặc thử judge khác trước khi quyết nhánh theo số của judge. Hướng đi tiếp
    không còn chọn theo bảng quyết định của protocol.
