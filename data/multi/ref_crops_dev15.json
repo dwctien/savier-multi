@@ -14,13 +14,14 @@
     1200
    ],
    "box": [
+    200,
     0,
-    0,
-    1600,
+    1400,
     1200
    ],
-   "square": false,
-   "ratio": 1.333,
+   "square": true,
+   "ratio": 1.0,
+   "by_reviewer": true,
    "entities": [
     "ông đồ",
     "thư pháp mực tàu"
@@ -46,6 +47,7 @@
    ],
    "square": false,
    "ratio": 1.355,
+   "by_reviewer": false,
    "entities": [
     "nhã nhạc cung đình Huế",
     "đàn nguyệt",
@@ -72,6 +74,7 @@
    ],
    "square": true,
    "ratio": 1.0,
+   "by_reviewer": false,
    "entities": [
     "hát quan họ",
     "áo tứ thân",
@@ -92,13 +95,14 @@
     374
    ],
    "box": [
-    51,
+    100,
     0,
-    598,
+    474,
     374
    ],
-   "square": false,
-   "ratio": 1.463,
+   "square": true,
+   "ratio": 1.0,
+   "by_reviewer": true,
    "entities": [
     "lễ hội Katê",
     "áo dài Chăm",
@@ -126,6 +130,7 @@
    ],
    "square": false,
    "ratio": 1.5,
+   "by_reviewer": false,
    "entities": [
     "bánh xèo",
     "bếp củi chảo gang"
@@ -151,6 +156,7 @@
    ],
    "square": true,
    "ratio": 1.0,
+   "by_reviewer": false,
    "entities": [
     "tranh Đông Hồ",
     "ván khắc gỗ",
@@ -177,6 +183,7 @@
    ],
    "square": false,
    "ratio": 1.506,
+   "by_reviewer": false,
    "entities": [
     "ca trù",
     "phách tre",
@@ -197,13 +204,14 @@
     1333
    ],
    "box": [
-    0,
+    667,
     0,
     2000,
     1333
    ],
-   "square": false,
-   "ratio": 1.5,
+   "square": true,
+   "ratio": 1.0,
+   "by_reviewer": true,
    "entities": [
     "nón lá",
     "Tràng An"
@@ -229,6 +237,7 @@
    ],
    "square": true,
    "ratio": 1.0,
+   "by_reviewer": false,
    "entities": [
     "xích lô",
     "Nhà thờ Lớn Hà Nội"
@@ -254,6 +263,7 @@
    ],
    "square": false,
    "ratio": 1.163,
+   "by_reviewer": false,
    "entities": [
     "phở bò",
     "rau thơm"
@@ -279,6 +289,7 @@
    ],
    "square": true,
    "ratio": 1.0,
+   "by_reviewer": false,
    "entities": [
     "áo dài",
     "đàn tranh"
@@ -304,6 +315,7 @@
    ],
    "square": false,
    "ratio": 1.056,
+   "by_reviewer": false,
    "entities": [
     "áo the khăn xếp",
     "bàn thờ gia tiên"
@@ -329,6 +341,7 @@
    ],
    "square": true,
    "ratio": 1.0,
+   "by_reviewer": false,
    "entities": [
     "Tháp Rùa",
     "hồ Hoàn Kiếm"
@@ -354,6 +367,7 @@
    ],
    "square": false,
    "ratio": 1.22,
+   "by_reviewer": false,
    "entities": [
     "vịnh Hạ Long",
     "thuyền buồm cánh dơi"
@@ -379,6 +393,7 @@
    ],
    "square": false,
    "ratio": 1.239,
+   "by_reviewer": false,
    "entities": [
     "múa lân",
     "ông Địa",

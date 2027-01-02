@@ -77,5 +77,13 @@ Ngưỡng 3 điểm nhỏ hơn nhiễu của 15 prompt (ở P1-pilot, KTC 95% c�
 - Ở FLUX, T-short và T-none phải có 0 action bị cắt.
 - Expansion mới của C008 và C019 không chạy được thì làm với 13 prompt còn lại và ghi vào sai lệch.
 
+## Diễn giải
+Cách hiểu các chỗ quy tắc ở trên chưa nói rõ, chốt trước khi sinh ảnh.
+- **Hòa và ngưỡng:** hòa ở đầu bảng thì lấy bản đứng trước trong bảng của vòng đó; hơn đúng 3 điểm vẫn tính là thắng.
+- **Thực thể yếu nhất (R-d):** thực thể có một cue điểm thấp nhất trên I0. Không có điểm cue nào thì dùng ảnh đầu.
+- **K:** đếm mọi thực thể trong danh sách của prompt, kể cả loại theo sự kiện.
+- **Expansion mới:** một trong hai bản (C008, C019) hỏng thì bỏ cả hai prompt.
+- **Hạn chế biết trước:** R-c chỉ có 1 ảnh ở 8/15 prompt, và ở đúng 8 prompt đó R-d trùng R-a. Vòng 2 chủ yếu so việc cắt và co ảnh.
+
 ## Khóa
 Commit code: –  ·  Ngày: –  ·  Người duyệt: –

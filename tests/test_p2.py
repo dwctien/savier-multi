@@ -179,8 +179,10 @@ def test_crops_cover_dev15_and_stay_inside_the_photo():
     for pid, c in crops.items():
         im, (x0, y0, x1, y1), (w, h), t = maps[pid]["images"], c["box"], c["size"], c["tight"]
         assert len(im[c["file"]]) == max(map(len, im.values())) and c["file"] == min(f for f in im if len(im[f]) == len(im[c["file"]]))
-        assert 0 <= x0 <= t[0] < t[2] <= x1 <= w and 0 <= y0 <= t[1] < t[3] <= y1 <= h and c["square"] == (x1 - x0 == y1 - y0)
+        assert 0 <= x0 < x1 <= w and 0 <= y0 < y1 <= h and c["square"] == (x1 - x0 == y1 - y0)
+        assert c["square"] if c["by_reviewer"] else x0 <= t[0] < t[2] <= x1 and y0 <= t[1] < t[3] <= y1      # khung người duyệt đặt được cắt vào khung sát
         assert set(c["entities"]) == set(im[c["file"]])
+    assert {p: c["box"] for p, c in crops.items() if c["by_reviewer"]} == {"C001": [200, 0, 1400, 1200], "C010": [100, 0, 474, 374], "C021": [667, 0, 2000, 1333]}
 
 
 def test_sdxl_with_more_than_two_images_and_square_guard(tmp_path):
