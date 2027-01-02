@@ -48,7 +48,7 @@ Ablation cho thấy **ảnh tham chiếu mang phần lớn mức tăng**; agent 
 2 thực thể: 19 prompt; 3: 20; 4: 11 (C008 và C019 viết lại còn 4 ngày 2027-01-01; câu cũ ở `research/experiments/P1-pilot/inputs/`). 136 thực thể khác nhau, 39 thực thể trùng với bộ simple
 (xuất hiện ở 34/50 prompt). Expansion Culture-TRIP dài hơn (median 207 từ vs 126) và có drift (đã thấy ở C008, C019 bản cũ). Expansion của C006 (viết lại 2027-01-02), C008, C019 đang chờ chạy lại, code từ chối dùng.
 Contract v3: dev15 (`data/multi/contracts_v3_dev15.json`, đã đóng băng, ứng với câu cũ của C008, C019); test35 và câu mới của C008, C019 (`contracts_v3_test35.json`, `contracts_v3_c008_c019.json`)
-**chưa đóng băng**, mức duyệt từng prompt ở `verification.review_level`.
+đóng băng 2027-01-02 (`contract_freeze_manifest.json`), nhưng mới 8/37 được người đọc đủ: xem `verification.review_level`.
 
 ## Quy ước nghiên cứu
 - Giữ nguyên hành vi pipeline gốc; mọi thay đổi đặt sau cờ/tham số mới hoặc module mới (ví dụ `savier_m/`), để còn so với baseline.

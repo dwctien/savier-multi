@@ -10,11 +10,19 @@ C008 và C019 được viết lại còn 4 thực thể ngày 2027-01-01. File �
 35 prompt còn lại: `data/multi/contracts_v3_test35_draft.json` (`scripts/build_contracts_v3_test35.py`), đủ 35 bản nháp.
 Trang duyệt chung với C008 và C019: `python -X utf8 scripts/review_contracts_html.py --split test35`. Trang Wikipedia cho Curator được chốt theo tên thực thể
 trước khi viết contract (`data/multi/wiki_pages_test35.json`). Thống kê các file contract: `scripts/contract_stats.py`.
-Ghép review vào bản nháp: `python -X utf8 scripts/merge_review_test35.py` → `contracts_v3_test35.json` và `contracts_v3_c008_c019.json` (chưa đóng băng).
+Ghép review vào bản nháp: `python -X utf8 scripts/merge_review_test35.py` → `contracts_v3_test35.json` và `contracts_v3_c008_c019.json`.
 Mức duyệt ghi ở `verification.review_level`: `full` (một người đọc đủ contract), `marked_items` (chỉ duyệt mục được đánh dấu), `none` (chưa có người đọc). Chỉ `full` mới được
 ghi `verified`; `validate --require-verified` vẫn đòi mọi contract phải `verified`. Bản tiếng Việt để đọc hai nhóm sau: `python -X utf8 scripts/export_contracts_vi.py`.
 Bản nháp có thể đổi trong lúc duyệt: trang giữ tiến độ trong trình duyệt và nêu mục nào đổi sau khi duyệt; prompt có mục đổi mà chưa bấm "Đã xem thay đổi"
 thì lệnh ghép ghi là `llm_draft`. Mốc so cho tiến độ lưu từ bản trang đầu tiên: `contracts_v3_test35_review_base.json`.
+
+## Đóng băng (2027-01-02)
+Bốn file `contracts_v3_test35.json`, `contracts_v3_c008_c019.json`, `contracts_v3_dev15.json` và `prompts_complex.json` đã đóng băng; sha256 ở `data/multi/contract_freeze_manifest.json`,
+kiểm bằng `python -X utf8 scripts/verify_contract_freeze.py` (và một test). Với C008 và C019, contract đang dùng là bản mới; bản trong file dev15 chỉ ứng với câu cũ của P1-pilot.
+
+**Đóng băng khác với đã được người đọc đủ.** Trong 37 contract mới: 8 đọc đủ (`verified`), 13 chỉ duyệt mục được đánh dấu, 16 chưa có người đọc. `validate --require-verified` vẫn từ chối, đúng như vậy.
+
+Sau mốc này chỉ sửa bằng **phiên bản mới** (file mới và manifest mới), có lý do ghi lại, và **trước khi sinh ảnh của test35**.
 
 ## Khác v2
 v2 có một thực thể cho mỗi prompt. v3 tách prompt thành nhiều thực thể, mỗi thực thể có cue riêng, rồi thêm
