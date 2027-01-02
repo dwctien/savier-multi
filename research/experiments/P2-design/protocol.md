@@ -1,6 +1,6 @@
 # P2-design — chọn thiết kế SAVIER-M trên dev15 (protocol)
 
-**Trạng thái: NHÁP.** Khóa trước khi sinh ảnh đầu tiên. Sau khi khóa, mọi thay đổi ghi ở "Sai lệch so với protocol" trong `analysis.md`.
+**Trạng thái: KHÓA** (2027-01-02, xem mục "Khóa"). Khóa trước khi sinh ảnh đầu tiên. Không sửa file này nữa; mọi thay đổi ghi ở "Sai lệch so với protocol" trong `analysis.md`.
 
 ## Câu hỏi
 1. Prompt cuối nên mang bao nhiêu phần mở rộng của Culture-TRIP: đủ, rút gọn, hay bỏ hẳn?
@@ -95,4 +95,4 @@ Cách hiểu các chỗ quy tắc ở trên chưa nói rõ, chốt trước khi 
 - **Đếm `_error`:** card dùng chung cho 5 unit của một prompt (3 seed SDXL, 2 seed FLUX), nên lỗi ở card tính là lỗi của cả 5 unit.
 
 ## Khóa
-Commit code: –  ·  Ngày: –  ·  Người duyệt: –
+Commit code: `ab35199` (sau đó chỉ file này đổi)  ·  Ngày: 2027-01-02  ·  Người duyệt: người phụ trách (dwctien)
