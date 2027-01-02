@@ -442,10 +442,11 @@
      "required": [
       {
        "id": "tc_small_two_headed",
-       "statement": "A small two-headed drum stands in front of the seated man.",
+       "statement": "A small two-headed drum stands in front of or beside the seated man.",
        "importance": 3,
        "scoring": "required",
-       "source": "https://en.wikipedia.org/wiki/Tr%E1%BB%91ng_ch%E1%BA%A7u"
+       "source": "https://en.wikipedia.org/wiki/Tr%E1%BB%91ng_ch%E1%BA%A7u",
+       "reviewed_edit": true
       },
       {
        "id": "tc_stick",
@@ -540,7 +541,7 @@
     ],
     "changes_vi": [],
     "review_level": "full",
-    "review_note": "Người duyệt đồng ý 2027-01-02: Trang Đàn đáy ghi thùng đàn bằng gỗ, hình thang cân. Hai cue trống chầu: nên đổi nguồn sang trang Trống chầu (en.wikipedia), có tả trống nhỏ hai mặt, đánh bằng que gỗ dài. Người duyệt đọc đủ 2027-01-02."
+    "review_note": "Người duyệt đồng ý 2027-01-02: Trang Đàn đáy ghi thùng đàn bằng gỗ, hình thang cân. Hai cue trống chầu: nên đổi nguồn sang trang Trống chầu (en.wikipedia), có tả trống nhỏ hai mặt, đánh bằng que gỗ dài. Người duyệt đọc đủ 2027-01-02. Người duyệt đồng ý 2027-01-02: trống đặt trước mặt hoặc bên cạnh người đánh (trang Trống chầu không nói vị trí)."
    }
   }
  }

@@ -1779,12 +1779,15 @@
   },
   "C019": {
    "status": "verified",
-   "note": "Người duyệt đồng ý 2027-01-02: Trang Đàn đáy ghi thùng đàn bằng gỗ, hình thang cân. Hai cue trống chầu: nên đổi nguồn sang trang Trống chầu (en.wikipedia), có tả trống nhỏ hai mặt, đánh bằng que gỗ dài. Người duyệt đọc đủ 2027-01-02.",
+   "note": "Người duyệt đồng ý 2027-01-02: Trang Đàn đáy ghi thùng đàn bằng gỗ, hình thang cân. Hai cue trống chầu: nên đổi nguồn sang trang Trống chầu (en.wikipedia), có tả trống nhỏ hai mặt, đánh bằng que gỗ dài. Người duyệt đọc đủ 2027-01-02. Người duyệt đồng ý 2027-01-02: trống đặt trước mặt hoặc bên cạnh người đánh (trang Trống chầu không nói vị trí).",
    "changes_vi": [],
    "presence": {},
    "edits": {
     "dd_trapezoid_body": {
      "source_unverified": false
+    },
+    "tc_small_two_headed": {
+     "statement": "A small two-headed drum stands in front of or beside the seated man."
     }
    },
    "added": [],
