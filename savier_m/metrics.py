@@ -6,6 +6,8 @@ Per image (answers y in {0, 0.5, 1} for every question of its contract):
   ESR        share of direct entities with E_e >= tau.            AllEnt = 1 if every direct entity passes.
   BIND       weighted mean of binding relations (who wears / holds / plays what), gated by presence.
   REL        weighted mean of spatial relations, gated by presence.
+  RFS        weighted mean of ALL relations (binding and spatial together), gated by presence like BIND and REL.
+  S          (E-VCFS + RFS) / 2, the selection measure of P2-design. None if either part is missing.
   LEAK       mean of leak checks (attribute shown on the wrong carrier), gated: no leak if a carrier is absent. Lower is better.
   CCR        weighted mean of confusable look-alikes over all entities. Lower is better.
   SCENE      weighted mean of non-cultural P0 facts.
@@ -62,14 +64,18 @@ def score_image(contract: dict, y: dict[str, float], tau: float = TAU) -> dict:
     pct = lambda v: None if v is None else 100 * v  # noqa: E731
     cond_all = [(y[r["id"]] * (0.0 if present[e["eid"]] == 0 else 1.0), r["importance"])
                 for e in contract["entities"] for r in e["required"] if r["scoring"] == "conditional"]
+    evcfs = pct(float(np.mean([v["E"] for v in direct]))) if direct else None
+    rfs = pct(_wmean(bind + spat))
     return {
         "entities": ent,
-        "E-VCFS": pct(float(np.mean([v["E"] for v in direct]))) if direct else None,
+        "E-VCFS": evcfs,
         "E-ctx": pct(float(np.mean([v["E"] for v in ctx]))) if ctx else None,
         "ESR": pct(float(np.mean([v["pass"] for v in direct]))) if direct else None,
         "AllEnt": pct(float(all(v["pass"] for v in direct))) if direct else None,
         "BIND": pct(_wmean(bind)),
         "REL": pct(_wmean(spat)),
+        "RFS": rfs,
+        "S": None if evcfs is None or rfs is None else (evcfs + rfs) / 2,
         "LEAK": pct(float(np.mean(leaks))) if leaks else None,
         "CCR": pct(_wmean(conf)),
         "SCENE": pct(_wmean(scene)),

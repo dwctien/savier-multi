@@ -31,7 +31,7 @@ Lượng tử hóa làm đổi hành vi so với baseline nên phải đặt sau
 ## Cấu trúc
 - `savier/` — pipeline gốc: `agents.py` (Curator/Observer/Refiner + machine checks + `build_P1`), `pipeline.py`
   (arms A / I0 / I1), `generators.py` (SDXL + IP-Adapter Plus, FLUX + XLabs IP-Adapter), `llm.py`, `wiki.py`.
-- `savier_m/` — phần mở rộng cho đa thực thể (staged, contracts v3, judge, metrics, review).
+- `savier_m/` — phần mở rộng cho đa thực thể (staged, contracts v3, judge, metrics, review; SAVIER-M: `agents_m`, `generators_m`, `p2` sinh, `p2_eval` chấm và chọn).
 - `scripts/` — `run_savier.py`, `run_staged.py`, `eval_metrics.py`, `eval_multi.py`, `fetch_wiki.py`, `ablation_table.py`, …
 - `data/` — `prompts_simple.json`, `contracts_v2.json` (50 prompt đơn, đã đóng băng), `culture_trip/` (S001–S050, C001–C050),
   `wiki_curated/`, `multi/` (prompts_complex.json, dev15, contract v3 dev15, map).

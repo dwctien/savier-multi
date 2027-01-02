@@ -1,0 +1,389 @@
+{
+ "note": "Khung cắt của R-b (P2-design), đặt bằng mắt, pixel trên ảnh gốc (trái, trên, phải, dưới). Tạo bởi scripts/make_ref_crops.py.",
+ "prompts": {
+  "C001": {
+   "file": "01.jpg",
+   "size": [
+    1600,
+    1200
+   ],
+   "tight": [
+    64,
+    264,
+    1568,
+    1200
+   ],
+   "box": [
+    0,
+    0,
+    1600,
+    1200
+   ],
+   "square": false,
+   "ratio": 1.333,
+   "entities": [
+    "ông đồ",
+    "thư pháp mực tàu"
+   ]
+  },
+  "C005": {
+   "file": "03.jpg",
+   "size": [
+    800,
+    533
+   ],
+   "tight": [
+    88,
+    69,
+    744,
+    533
+   ],
+   "box": [
+    55,
+    0,
+    777,
+    533
+   ],
+   "square": false,
+   "ratio": 1.355,
+   "entities": [
+    "nhã nhạc cung đình Huế",
+    "đàn nguyệt",
+    "trống bản"
+   ]
+  },
+  "C008": {
+   "file": "01.jpg",
+   "size": [
+    1260,
+    945
+   ],
+   "tight": [
+    479,
+    501,
+    844,
+    709
+   ],
+   "box": [
+    461,
+    404,
+    862,
+    805
+   ],
+   "square": true,
+   "ratio": 1.0,
+   "entities": [
+    "hát quan họ",
+    "áo tứ thân",
+    "nón quai thao",
+    "áo the khăn xếp"
+   ]
+  },
+  "C010": {
+   "file": "03.jpg",
+   "size": [
+    630,
+    374
+   ],
+   "tight": [
+    76,
+    0,
+    573,
+    374
+   ],
+   "box": [
+    51,
+    0,
+    598,
+    374
+   ],
+   "square": false,
+   "ratio": 1.463,
+   "entities": [
+    "lễ hội Katê",
+    "áo dài Chăm",
+    "khăn matra",
+    "tháp Po Klong Garai"
+   ]
+  },
+  "C012": {
+   "file": "01.webp",
+   "size": [
+    600,
+    400
+   ],
+   "tight": [
+    24,
+    8,
+    582,
+    392
+   ],
+   "box": [
+    0,
+    0,
+    600,
+    400
+   ],
+   "square": false,
+   "ratio": 1.5,
+   "entities": [
+    "bánh xèo",
+    "bếp củi chảo gang"
+   ]
+  },
+  "C013": {
+   "file": "03.jpg",
+   "size": [
+    400,
+    265
+   ],
+   "tight": [
+    124,
+    117,
+    364,
+    246
+   ],
+   "box": [
+    112,
+    1,
+    376,
+    265
+   ],
+   "square": true,
+   "ratio": 1.0,
+   "entities": [
+    "tranh Đông Hồ",
+    "ván khắc gỗ",
+    "giấy điệp"
+   ]
+  },
+  "C019": {
+   "file": "01.jpg",
+   "size": [
+    500,
+    332
+   ],
+   "tight": [
+    20,
+    0,
+    500,
+    305
+   ],
+   "box": [
+    0,
+    0,
+    500,
+    332
+   ],
+   "square": false,
+   "ratio": 1.506,
+   "entities": [
+    "ca trù",
+    "phách tre",
+    "đàn đáy",
+    "trống chầu quan viên"
+   ]
+  },
+  "C021": {
+   "file": "02.webp",
+   "size": [
+    2000,
+    1333
+   ],
+   "tight": [
+    0,
+    0,
+    2000,
+    1333
+   ],
+   "box": [
+    0,
+    0,
+    2000,
+    1333
+   ],
+   "square": false,
+   "ratio": 1.5,
+   "entities": [
+    "nón lá",
+    "Tràng An"
+   ]
+  },
+  "C025": {
+   "file": "01.jpg",
+   "size": [
+    650,
+    675
+   ],
+   "tight": [
+    0,
+    74,
+    598,
+    634
+   ],
+   "box": [
+    0,
+    40,
+    628,
+    668
+   ],
+   "square": true,
+   "ratio": 1.0,
+   "entities": [
+    "xích lô",
+    "Nhà thờ Lớn Hà Nội"
+   ]
+  },
+  "C033": {
+   "file": "01.jpg",
+   "size": [
+    640,
+    480
+   ],
+   "tight": [
+    0,
+    67,
+    531,
+    480
+   ],
+   "box": [
+    0,
+    0,
+    558,
+    480
+   ],
+   "square": false,
+   "ratio": 1.163,
+   "entities": [
+    "phở bò",
+    "rau thơm"
+   ]
+  },
+  "C038": {
+   "file": "01.webp",
+   "size": [
+    960,
+    971
+   ],
+   "tight": [
+    10,
+    107,
+    960,
+    913
+   ],
+   "box": [
+    0,
+    11,
+    960,
+    971
+   ],
+   "square": true,
+   "ratio": 1.0,
+   "entities": [
+    "áo dài",
+    "đàn tranh"
+   ]
+  },
+  "C039": {
+   "file": "01.jpg",
+   "size": [
+    1000,
+    625
+   ],
+   "tight": [
+    260,
+    125,
+    860,
+    625
+   ],
+   "box": [
+    230,
+    0,
+    890,
+    625
+   ],
+   "square": false,
+   "ratio": 1.056,
+   "entities": [
+    "áo the khăn xếp",
+    "bàn thờ gia tiên"
+   ]
+  },
+  "C042": {
+   "file": "01.jpg",
+   "size": [
+    974,
+    774
+   ],
+   "tight": [
+    341,
+    147,
+    653,
+    759
+   ],
+   "box": [
+    168,
+    116,
+    826,
+    774
+   ],
+   "square": true,
+   "ratio": 1.0,
+   "entities": [
+    "Tháp Rùa",
+    "hồ Hoàn Kiếm"
+   ]
+  },
+  "C043": {
+   "file": "01.jpg",
+   "size": [
+    2048,
+    1143
+   ],
+   "tight": [
+    410,
+    229,
+    1679,
+    903
+   ],
+   "box": [
+    347,
+    0,
+    1742,
+    1143
+   ],
+   "square": false,
+   "ratio": 1.22,
+   "entities": [
+    "vịnh Hạ Long",
+    "thuyền buồm cánh dơi"
+   ]
+  },
+  "C044": {
+   "file": "01.jpg",
+   "size": [
+    561,
+    356
+   ],
+   "tight": [
+    140,
+    0,
+    550,
+    356
+   ],
+   "box": [
+    120,
+    0,
+    561,
+    356
+   ],
+   "square": false,
+   "ratio": 1.239,
+   "entities": [
+    "múa lân",
+    "ông Địa",
+    "quạt mo"
+   ]
+  }
+ }
+}
