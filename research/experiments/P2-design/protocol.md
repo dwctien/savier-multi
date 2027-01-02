@@ -81,9 +81,18 @@ Ngưỡng 3 điểm nhỏ hơn nhiễu của 15 prompt (ở P1-pilot, KTC 95% c�
 Cách hiểu các chỗ quy tắc ở trên chưa nói rõ, chốt trước khi sinh ảnh.
 - **Hòa và ngưỡng:** hòa ở đầu bảng thì lấy bản đứng trước trong bảng của vòng đó; hơn đúng 3 điểm vẫn tính là thắng.
 - **Thực thể yếu nhất (R-d):** thực thể có một cue điểm thấp nhất trên I0. Không có điểm cue nào thì dùng ảnh đầu.
+  Hai thực thể cùng điểm thấp nhất thì theo thứ tự trong prompt; thực thể yếu nhất không có ảnh thì lấy thực thể yếu kế tiếp.
 - **K:** đếm mọi thực thể trong danh sách của prompt, kể cả loại theo sự kiện.
-- **Expansion mới:** một trong hai bản (C008, C019) hỏng thì bỏ cả hai prompt.
+- **Expansion mới:** một trong hai bản (C008, C019) hỏng thì bỏ cả hai prompt. Culture-TRIP có hai trần riêng: 30 phút cho phần cài đặt, 30 phút cho phần chạy; quá một trong hai trần thì coi như expansion mới hỏng.
 - **Hạn chế biết trước:** R-c chỉ có 1 ảnh ở 8/15 prompt, và ở đúng 8 prompt đó R-d trùng R-a. Vòng 2 chủ yếu so việc cắt và co ảnh.
+  T-short gần như trùng T-full ở C010, C013, C039, C044: số câu mở rộng bằng số thực thể, riêng C013 chỉ có 1 câu.
+- **Z và vòng 3:** Z không có agent **trong prompt**, và dùng đúng ảnh của bản thắng vòng 2. Vòng 3 chỉ đo phần chữ do agent viết, không đo lợi ích của việc agent chọn ảnh. Nếu FLUX chọn R-d (ảnh chọn theo điểm cue của agent) thì Z vẫn hưởng ảnh đó.
+- **Khác SAVIER gốc ở prompt cuối:** bỏ cả câu "Keep clearly visible…" lẫn câu "Preserve the current subject…". Giữ dòng "Make these additions clearly visible:" trước các action.
+- **Câu giữ lại ở T-short:** LLM được dặn không chọn câu trái với câu gốc, máy không kiểm được điều này; máy chỉ loại câu không nguyên văn, quá 40 từ hoặc chứa cụm Refiner bỏ. Người phụ trách đọc P1 của C005, C039, C042 trước khi sinh ảnh.
+- **Evidence Card:** mô tả phân biệt cũng phải có trích dẫn nguyên văn. Không dùng conditional cue.
+- **Thực thể không có trang riêng:** tìm theo tên đầy đủ, rồi bỏ dần âm tiết ở đầu hoặc cuối, tối thiểu 2 âm tiết, lấy mọi cụm cùng độ dài. Hạn chế: cụm ngắn có thể khớp câu lạc đề.
+- **Action:** action đạt từ 8 điểm trên I0 thì loại, như SAVIER gốc. Action không thuộc thực thể nào chỉ được nhận nếu là chi tiết của prompt.
+- **Đếm `_error`:** card dùng chung cho 5 unit của một prompt (3 seed SDXL, 2 seed FLUX), nên lỗi ở card tính là lỗi của cả 5 unit.
 
 ## Khóa
 Commit code: –  ·  Ngày: –  ·  Người duyệt: –
