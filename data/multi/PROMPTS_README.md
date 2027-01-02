@@ -46,6 +46,8 @@ Cả hai file dùng chung schema:
 **Cập nhật 2027-01-01:** C008 (7 thực thể) và C019 (6 thực thể) được viết lại còn 4 thực thể; số trong bảng trên đã tính lại. Câu cũ ở
 `research/experiments/P1-pilot/inputs/`. C008 bỏ category Festival, C019 bỏ Clothing.
 
+**Cập nhật 2027-01-02:** C006 ghi rõ nồi bánh chưng mở nắp; thực thể không đổi. Expansion Culture-TRIP của C006, C008, C019 chờ chạy lại.
+
 ## Thống kê category
 
 | Category | simple | complex | Tổng lượt |

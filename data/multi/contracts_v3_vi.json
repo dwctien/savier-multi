@@ -1,0 +1,1866 @@
+{
+ "bb_front_buttons": {
+  "en": "The woman's blouse is fastened by a row of buttons running down the centre front.",
+  "vi": "hàng nút cài dọc giữa ngực áo"
+ },
+ "bb_no_collar": {
+  "en": "The woman's blouse has an open neckline without a standing collar.",
+  "vi": "cổ áo hở, không có cổ đứng"
+ },
+ "bb_hip_length_slits": {
+  "en": "The woman's blouse reaches over the hips and is slit at both sides.",
+  "vi": "áo dài qua hông, xẻ hai bên"
+ },
+ "bb_loose_trousers": {
+  "en": "The woman wears long loose plain trousers with the blouse.",
+  "vi": "quần dài ống rộng, trơn"
+ },
+ "qipao_cheongsam": {
+  "en": "a fitted one-piece dress with a standing collar and side slits, worn without separate trousers",
+  "vi": "sườn xám Trung Quốc (áo liền thân bó, cổ đứng, xẻ tà, không có quần)"
+ },
+ "bb_tangzhuang": {
+  "en": "a jacket with a standing mandarin collar and knotted frog fastenings",
+  "vi": "áo Đường trang Trung Quốc (cổ đứng, khuy vải thắt nút)"
+ },
+ "bb_kebaya": {
+  "en": "a lace or embroidered blouse pinned closed at the front and worn with a long wrapped cloth skirt",
+  "vi": "kebaya Indonesia/Mã Lai (áo ren hoặc thêu, mặc với váy quấn dài)"
+ },
+ "kr_small_checks": {
+  "en": "Two crossing colours form small checks across the scarf, such as black-white, blue-white or red-white.",
+  "vi": "ô vuông nhỏ hai màu đan nhau (đen-trắng, xanh-trắng, đỏ-trắng)"
+ },
+ "kr_on_head_or_neck": {
+  "en": "The scarf is wrapped over the woman's head or draped around her neck.",
+  "vi": "khăn quấn trên đầu hoặc vắt quanh cổ"
+ },
+ "kr_long_rectangle": {
+  "en": "The scarf is a long narrow rectangle with two loose ends.",
+  "vi": "khăn dài, hẹp, hai đầu thả"
+ },
+ "kr_keffiyeh": {
+  "en": "a large square headscarf held on the head by a cord ring",
+  "vi": "keffiyeh Trung Đông (khăn vuông lớn, giữ bằng vòng dây trên đầu)"
+ },
+ "kr_tartan": {
+  "en": "a plaid with many coloured bands of different widths instead of small two-colour checks",
+  "vi": "vải tartan Scotland (sọc nhiều màu, to nhỏ khác nhau)"
+ },
+ "cn_many_boats": {
+  "en": "Many boats gather on a river to trade.",
+  "vi": "nhiều ghe thuyền tụ trên sông để buôn bán"
+ },
+ "cn_produce_boats": {
+  "en": "Several boats carry goods for sale, mainly fruit or vegetables.",
+  "vi": "vài chiếc chở hàng bán, chủ yếu là trái cây, rau củ"
+ },
+ "cn_sample_poles": {
+  "en": "Sample produce hangs from a tall pole on one or more boats.",
+  "vi": "hàng mẫu treo trên cây sào cao (cây bẹo)"
+ },
+ "cn_thai": {
+  "en": "vendors in blue shirts and wide-brimmed straw hats selling from small boats in a narrow canal lined with shops",
+  "vi": "chợ nổi Thái (người bán áo xanh, nón rơm rộng vành, kênh hẹp hai bên là cửa hàng)"
+ },
+ "c002_r_wears_scarf": {
+  "en": "The woman in the button-front blouse is the one wearing the checked scarf.",
+  "vi": "người mặc áo bà ba chính là người quàng khăn rằn"
+ },
+ "c002_r_stands_on_boat": {
+  "en": "The woman is standing on a wooden boat.",
+  "vi": "người phụ nữ đứng trên ghe gỗ"
+ },
+ "c002_r_boat_fruit": {
+  "en": "The boat the woman stands on is loaded with fruit.",
+  "vi": "chiếc ghe cô đứng chở đầy trái cây"
+ },
+ "c002_l_checked_blouse": {
+  "en": "The woman's blouse has the same small checks as the scarf.",
+  "vi": "áo có hoa văn ô vuông giống khăn"
+ },
+ "c002_s_purple": {
+  "en": "The woman's blouse is purple.",
+  "vi": "áo màu tím"
+ },
+ "c002_s_dawn": {
+  "en": "The light is that of early morning, with a low sun or a soft dawn sky.",
+  "vi": "ánh sáng sáng sớm"
+ },
+ "mr_on_water": {
+  "en": "The puppets perform on the surface of the water, which serves as the stage.",
+  "vi": "con rối diễn ngay trên mặt nước"
+ },
+ "mr_puppeteers_hidden": {
+  "en": "The puppeteers are out of sight during the show.",
+  "vi": "không thấy người điều khiển rối"
+ },
+ "mr_flags_parasols": {
+  "en": "Flags, fans or parasols decorate the stage area.",
+  "vi": "sân khấu có cờ, quạt hoặc lọng"
+ },
+ "mr_bunraku": {
+  "en": "puppeteers in black robes handling large puppets in full view on a dry stage",
+  "vi": "bunraku Nhật (người áo đen điều khiển rối lớn lộ rõ, sân khấu khô)"
+ },
+ "rg_carved_wood": {
+  "en": "The puppets are solid figures carved from wood.",
+  "vi": "con rối là khối gỗ tạc"
+ },
+ "rg_painted": {
+  "en": "The puppets are painted in several colours.",
+  "vi": "con rối sơn nhiều màu"
+ },
+ "rg_folk_figures": {
+  "en": "The puppets show villagers at work or festival animals such as dragons and lions.",
+  "vi": "con rối là dân làng lao động hoặc rồng, lân"
+ },
+ "rg_marionette": {
+  "en": "puppets hanging from strings or wires worked from above",
+  "vi": "rối dây phương Tây, treo và giật dây từ trên"
+ },
+ "td_in_pond": {
+  "en": "A roofed pavilion stands in the pond behind the puppets.",
+  "vi": "thủy đình có mái đứng trong ao, sau các con rối"
+ },
+ "td_curved_tiled_roof": {
+  "en": "The pavilion has a tiled roof with upturned corners.",
+  "vi": "mái ngói, góc mái cong lên"
+ },
+ "td_screen": {
+  "en": "A screen or curtain closes the front of the pavilion, facing the puppets.",
+  "vi": "có màn hoặc mành che mặt trước, hướng về con rối"
+ },
+ "td_chinese_ting": {
+  "en": "an open hexagonal or octagonal garden pavilion without any screen, used for sitting",
+  "vi": "đình hóng mát Trung Quốc (lục giác hoặc bát giác, để trống, không có mành)"
+ },
+ "td_pagoda": {
+  "en": "a tall tower with many stacked tiers of eaves",
+  "vi": "tháp nhiều tầng mái"
+ },
+ "c003_r_puppets_front": {
+  "en": "The puppets are on the water in front of the pavilion.",
+  "vi": "con rối ở trên mặt nước, trước thủy đình"
+ },
+ "c003_r_spectators": {
+  "en": "Spectators sit around the pond.",
+  "vi": "khán giả ngồi quanh ao"
+ },
+ "c003_l_human_performers": {
+  "en": "Living people in costume, not puppets, perform in the water.",
+  "vi": "người thật mặc trang phục diễn dưới nước thay cho con rối"
+ },
+ "c003_l_puppets_in_audience": {
+  "en": "Puppets sit among the spectators beside the pond.",
+  "vi": "con rối ngồi lẫn trong khán giả"
+ },
+ "c003_s_daytime": {
+  "en": "The show takes place in daylight.",
+  "vi": "diễn vào ban ngày"
+ },
+ "vx_pleated": {
+  "en": "The woman's skirt is full and has many narrow pleats.",
+  "vi": "váy xòe, nhiều nếp gấp nhỏ"
+ },
+ "vx_geometric_patterns": {
+  "en": "The woman's skirt is decorated with embroidered, appliqué or batik geometric patterns.",
+  "vi": "hoa văn hình học thêu, ghép vải hoặc vẽ sáp ong"
+ },
+ "vx_bright_colours": {
+  "en": "The decoration of the woman's skirt is brightly multicoloured.",
+  "vi": "trang trí nhiều màu rực rỡ"
+ },
+ "vx_sinh": {
+  "en": "a straight wrapped tube skirt without pleats",
+  "vi": "váy sinh Lào/Thái (váy ống thẳng, không xếp nếp)"
+ },
+ "vx_miao_silver": {
+  "en": "a large ornate silver headdress worn with heavy silver jewellery",
+  "vi": "trang phục lễ hội Miêu ở Trung Quốc (mũ bạc lớn, trang sức bạc nặng)"
+ },
+ "dv_exposed_limestone": {
+  "en": "Exposed limestone rock covers much of the ground and the mountainsides.",
+  "vi": "đá vôi lộ ra khắp mặt đất và sườn núi"
+ },
+ "dv_steep_valleys": {
+  "en": "Steep mountains rise around deep valleys.",
+  "vi": "núi dốc dựng quanh thung lũng sâu"
+ },
+ "dv_guilin": {
+  "en": "karst hills standing along a wide calm green river",
+  "vi": "núi Quế Lâm (dọc con sông xanh rộng, lặng)"
+ },
+ "dv_stone_forest": {
+  "en": "a dense cluster of tall narrow stone pillars standing side by side like a forest",
+  "vi": "rừng đá Thạch Lâm (cột đá cao, hẹp, đứng san sát)"
+ },
+ "c004_r_on_road": {
+  "en": "The woman in the skirt stands on a winding road.",
+  "vi": "người phụ nữ đứng trên con đường ngoằn ngoèo"
+ },
+ "c004_r_road_in_plateau": {
+  "en": "The road winds through the rocky mountain landscape.",
+  "vi": "con đường uốn qua vùng núi đá"
+ },
+ "c004_s_stone_road": {
+  "en": "The road is made of stone or cut through rock.",
+  "vi": "đường bằng đá hoặc xẻ qua đá"
+ },
+ "rbt_stacked_layers": {
+  "en": "Rice fields rise in many stacked steps up a mountain slope.",
+  "vi": "ruộng lúa xếp nhiều bậc lên sườn núi"
+ },
+ "rbt_curved_edges": {
+  "en": "The edges of the terraces curve around the hillside.",
+  "vi": "bờ ruộng uốn cong theo sườn đồi"
+ },
+ "rbt_rounded_mound": {
+  "en": "Some terraces circle a rounded hill like the rings of a mound.",
+  "vi": "có chỗ ruộng vòng quanh quả đồi tròn (dáng mâm xôi)"
+ },
+ "rbt_ifugao": {
+  "en": "terraces held up by high stone walls",
+  "vi": "ruộng bậc thang Ifugao, Philippines (bờ kè đá cao)"
+ },
+ "rbt_bali": {
+  "en": "terraced fields with a Balinese water temple or shrine among them",
+  "vi": "ruộng bậc thang Bali (có đền thờ nước giữa ruộng)"
+ },
+ "lg_curved_blade": {
+  "en": "The cutting tool has a curved blade.",
+  "vi": "dụng cụ cắt có lưỡi cong"
+ },
+ "lg_one_hand": {
+  "en": "The cutting tool is small and is held in one hand.",
+  "vi": "dụng cụ nhỏ, cầm một tay"
+ },
+ "lg_scythe": {
+  "en": "a long-handled scythe swung with both hands",
+  "vi": "lưỡi hái phương Tây cán dài, vung hai tay"
+ },
+ "bl_bundled_stalks": {
+  "en": "Cut rice stalks are gathered into separate bundles.",
+  "vi": "lúa cắt được bó thành từng bó riêng"
+ },
+ "bl_grain_heads": {
+  "en": "The grain heads are still on the stalks and point the same way in each bundle.",
+  "vi": "bông lúa còn trên thân, quay cùng một phía trong mỗi bó"
+ },
+ "bl_round_bales": {
+  "en": "large machine-rolled cylindrical bales",
+  "vi": "cuộn rơm tròn lớn do máy cuộn"
+ },
+ "bl_stook": {
+  "en": "tied sheaves standing upright and leaning together in groups on a flat field",
+  "vi": "bó lúa mì dựng đứng, tựa vào nhau trên đồng bằng phẳng"
+ },
+ "c007_r_cutting": {
+  "en": "Villagers are cutting the rice with the curved hand tools.",
+  "vi": "người dân đang cắt lúa bằng dụng cụ lưỡi cong"
+ },
+ "c007_r_on_terraces": {
+  "en": "The villagers are working on the terraced fields.",
+  "vi": "họ làm việc trên ruộng bậc thang"
+ },
+ "c007_r_bundles_edges": {
+  "en": "The rice bundles are stacked along the edges of the terraces.",
+  "vi": "các bó lúa xếp dọc bờ ruộng"
+ },
+ "c007_s_ripe": {
+  "en": "The rice is ripe and golden yellow.",
+  "vi": "lúa chín vàng"
+ },
+ "qh_male_female_groups": {
+  "en": "Male and female singers perform together.",
+  "vi": "nam và nữ cùng hát"
+ },
+ "qh_fan_or_hat_in_hand": {
+  "en": "Some female singers hold a fan or a hat in their hands while singing.",
+  "vi": "vài người nữ cầm quạt hoặc nón khi hát"
+ },
+ "qh_chinese_opera": {
+  "en": "performers with highly stylized painted faces and elaborate opera headdresses",
+  "vi": "kinh kịch Trung Quốc (vẽ mặt cách điệu, mũ tuồng cầu kỳ)"
+ },
+ "qh_geisha": {
+  "en": "performers in kimono with obi and white face makeup",
+  "vi": "geisha Nhật (kimono, obi, mặt trắng)"
+ },
+ "atp_four_panels": {
+  "en": "The front of a woman's long outer garment falls as two separate loose panels.",
+  "vi": "phía trước áo ngoài buông thành hai tà rời"
+ },
+ "atp_open_front": {
+  "en": "The woman's outer garment has no buttons and stays open at the front.",
+  "vi": "áo ngoài không cài nút, để hở phía trước"
+ },
+ "atp_yem_inner": {
+  "en": "A colourful yếm bodice and a light inner blouse show under the open outer garment.",
+  "vi": "thấy yếm màu và áo cánh sáng màu bên trong"
+ },
+ "atp_waist_sash": {
+  "en": "A coloured sash is tied at the woman's waist over a skirt.",
+  "vi": "dải lưng màu buộc ngang eo, ngoài váy"
+ },
+ "atp_hanfu": {
+  "en": "a Chinese robe closed with a crossed overlapping front",
+  "vi": "Hán phục (vạt trước chéo nhau)"
+ },
+ "atp_kimono": {
+  "en": "a wrapped robe closed left over right and secured with a broad obi sash",
+  "vi": "kimono Nhật (vạt quấn, đai obi rộng)"
+ },
+ "nqt_flat_wide": {
+  "en": "A very broad round hat has a flat top rather than a pointed cone.",
+  "vi": "nón tròn rất rộng, mặt phẳng, không nhọn"
+ },
+ "nqt_raised_rim": {
+  "en": "The broad flat hat has a shallow raised rim around its edge.",
+  "vi": "vành nón có gờ thấp quanh mép"
+ },
+ "nqt_silk_cords": {
+  "en": "Colourful silk cords or tassels hang from the broad flat hat.",
+  "vi": "quai hoặc tua lụa màu buông từ nón"
+ },
+ "nqt_conical": {
+  "en": "a pointed conical hat instead of a flat broad disc",
+  "vi": "nón nhọn thay cho nón dẹt rộng"
+ },
+ "ath_dark_long_tunic": {
+  "en": "A man wears a dark long traditional tunic reaching below the knees over trousers.",
+  "vi": "nam mặc áo dài sẫm màu qua gối, có quần"
+ },
+ "ath_collar_side_fastening": {
+  "en": "The man's tunic has a standing collar and fastens at the side.",
+  "vi": "áo cổ đứng, cài bên"
+ },
+ "kx_wrapped_headcloth": {
+  "en": "A man wears a dark, low, neatly wrapped or folded headcloth (khăn xếp).",
+  "vi": "nam đội khăn xếp thấp, sẫm màu, gấp gọn"
+ },
+ "ath_changshan": {
+  "en": "a Chinese changshan long gown worn with a round skullcap",
+  "vi": "trường sam Trung Quốc với mũ chỏm tròn"
+ },
+ "kx_turban_south_asian": {
+  "en": "a tall, voluminous South Asian turban",
+  "vi": "khăn turban Nam Á cao, phồng"
+ },
+ "c008_r_men_ao_the": {
+  "en": "The male singers wear dark long tunics.",
+  "vi": "người hát nam mặc áo dài sẫm màu"
+ },
+ "c008_r_men_khan": {
+  "en": "The male singers wear wrapped headcloths.",
+  "vi": "người hát nam đội khăn xếp"
+ },
+ "c008_r_women_tu_than": {
+  "en": "The female singers wear layered four-panel dresses.",
+  "vi": "người hát nữ mặc áo tứ thân"
+ },
+ "c008_r_women_quai_thao": {
+  "en": "The female singers wear broad flat hats.",
+  "vi": "người hát nữ đội nón dẹt rộng"
+ },
+ "c008_l_man_quai_thao": {
+  "en": "A male singer wears the broad flat hat with silk cords.",
+  "vi": "nam đội nón quai thao"
+ },
+ "c008_l_man_tu_than": {
+  "en": "A male singer wears a four-panel dress with a yếm bodice.",
+  "vi": "nam mặc áo tứ thân với yếm"
+ },
+ "c008_l_women_male_attire": {
+  "en": "The female singers wear the same dark long tunic and low folded headcloth as the men.",
+  "vi": "nữ mặc áo the khăn xếp như nam"
+ },
+ "c008_s_boat_lake": {
+  "en": "The singers are on a boat on a lake.",
+  "vi": "người hát ở trên thuyền giữa hồ"
+ },
+ "cm_flat_flakes": {
+  "en": "The food being wrapped is made of small flattened grains.",
+  "vi": "thứ được gói là những hạt nhỏ, dẹt"
+ },
+ "cm_green": {
+  "en": "The flattened grains are green.",
+  "vi": "hạt màu xanh"
+ },
+ "cm_lo_mai_gai": {
+  "en": "a leaf parcel holding a ball of cooked sticky rice with meat",
+  "vi": "lo mai gai Trung Quốc (gói lá bọc nắm xôi với thịt)"
+ },
+ "cm_mochi": {
+  "en": "a smooth white lump of pounded rice dough",
+  "vi": "mochi Nhật (khối bột gạo trắng mịn)"
+ },
+ "gls_around_flakes": {
+  "en": "The leaf is being folded around the green rice flakes.",
+  "vi": "lá đang được gấp quanh cốm"
+ },
+ "gls_round_leaf": {
+  "en": "The leaf is broad and round, with veins spreading out from its centre.",
+  "vi": "lá rộng, tròn, gân tỏa từ giữa"
+ },
+ "gls_zongzi": {
+  "en": "a tight pyramid-shaped or cone-shaped parcel made of narrow leaves",
+  "vi": "zongzi Trung Quốc (gói nhọn hình tháp, lá hẹp)"
+ },
+ "gls_tamale": {
+  "en": "a parcel wrapped in a pale dried corn husk",
+  "vi": "tamale Trung Mỹ (gói bằng vỏ ngô khô nhạt màu)"
+ },
+ "cdcg_stone_mortar": {
+  "en": "The mortar is made of stone.",
+  "vi": "cối bằng đá"
+ },
+ "cdcg_wooden_pestle": {
+  "en": "There is a wooden pestle with the mortar.",
+  "vi": "có chày gỗ đi cùng cối"
+ },
+ "cdcg_stick_pestle": {
+  "en": "The pestle is a long heavy stick.",
+  "vi": "chày là thanh dài, nặng"
+ },
+ "cdcg_molcajete": {
+  "en": "a small round bowl of rough volcanic rock standing on three short legs",
+  "vi": "molcajete Mexico (cối đá núi lửa nhỏ, ba chân ngắn)"
+ },
+ "cdcg_usu_kine": {
+  "en": "a large wooden mallet swung to pound white rice dough",
+  "vi": "bộ usu và kine Nhật (vồ gỗ lớn giã bột trắng)"
+ },
+ "rn_straw_strand": {
+  "en": "The leaf parcel is tied with strands of rice straw.",
+  "vi": "gói lá buộc bằng sợi rơm lúa"
+ },
+ "rn_dry_stalks": {
+  "en": "The tying strands are thin dry plant stalks.",
+  "vi": "sợi buộc là thân cây khô, mảnh"
+ },
+ "c009_r_worker_wraps": {
+  "en": "The worker is the one wrapping the rice flakes in the leaf.",
+  "vi": "người thợ là người đang gói cốm vào lá"
+ },
+ "c009_r_mortar_beside": {
+  "en": "The mortar and the pestle are beside the worker.",
+  "vi": "cối và chày ở cạnh người thợ"
+ },
+ "c009_l_stone_pestle": {
+  "en": "The pestle is made of stone like the mortar.",
+  "vi": "chày bằng đá giống cối"
+ },
+ "c009_l_wrapped_in_straw": {
+  "en": "The rice flakes are wrapped in straw instead of a leaf.",
+  "vi": "cốm bọc bằng rơm thay vì lá"
+ },
+ "dctt_singer": {
+  "en": "At least one person in the group is singing.",
+  "vi": "ít nhất một người đang hát"
+ },
+ "dctt_two_instruments": {
+  "en": "At least two different kinds of string instruments are played in the group.",
+  "vi": "ít nhất hai loại đàn dây khác nhau"
+ },
+ "dctt_everyday_clothes": {
+  "en": "The musicians wear ordinary everyday clothes, not stage costumes.",
+  "vi": "mặc đồ thường ngày, không phải đồ diễn"
+ },
+ "dctt_gamelan": {
+  "en": "players seated behind metal-keyed instruments and sets of gongs",
+  "vi": "gamelan Indonesia (ngồi sau dàn phím kim loại và cồng)"
+ },
+ "dctt_gagaku": {
+  "en": "musicians in Japanese court robes playing mouth organs",
+  "vi": "gagaku Nhật (áo cung đình, thổi khèn)"
+ },
+ "dk_round_body": {
+  "en": "The plucked lute has a flat round body shaped like a full moon.",
+  "vi": "đàn gảy có thùng tròn dẹt như trăng rằm"
+ },
+ "dk_long_neck": {
+  "en": "The plucked lute has a long slender neck.",
+  "vi": "cần đàn dài, mảnh"
+ },
+ "dk_two_strings": {
+  "en": "The plucked lute has two strings.",
+  "vi": "đàn gảy có hai dây"
+ },
+ "dk_pipa": {
+  "en": "a pear-shaped lute played instead of a round-bodied lute",
+  "vi": "đàn tỳ bà (hình quả lê) thay cho đàn thùng tròn"
+ },
+ "dk_guitar": {
+  "en": "a guitar with a waisted body played instead of a round-bodied lute",
+  "vi": "guitar thùng thắt eo thay cho đàn thùng tròn"
+ },
+ "dco_small_body": {
+  "en": "The bowed fiddle has a small sound body at the bottom end of a thin straight neck.",
+  "vi": "đàn kéo có bầu nhỏ ở cuối cần thẳng, mảnh"
+ },
+ "dco_upright": {
+  "en": "The bowed fiddle is held upright, not under the chin.",
+  "vi": "đàn kéo dựng đứng, không kẹp dưới cằm"
+ },
+ "dco_two_strings": {
+  "en": "The bowed fiddle has two strings.",
+  "vi": "đàn kéo có hai dây"
+ },
+ "dco_violin": {
+  "en": "a violin with an hourglass-shaped body",
+  "vi": "vĩ cầm phương Tây"
+ },
+ "dco_morin_khuur": {
+  "en": "a bowed fiddle with a carved horse's head at the top of the neck",
+  "vi": "đàn đầu ngựa Mông Cổ"
+ },
+ "vct_fruit": {
+  "en": "Fruit is visible on the trees.",
+  "vi": "thấy trái trên cây"
+ },
+ "vct_canal": {
+  "en": "A canal or narrow waterway runs beside the trees.",
+  "vi": "kênh hoặc rạch nhỏ chạy cạnh vườn"
+ },
+ "vct_grid_orchard": {
+  "en": "trees planted in a regular grid on an open mown lawn",
+  "vi": "vườn cây ôn đới trồng thẳng hàng trên thảm cỏ xén"
+ },
+ "c011_r_different_players": {
+  "en": "The plucked lute and the bowed fiddle are played by two different musicians.",
+  "vi": "đàn gảy và đàn kéo do hai người khác nhau chơi"
+ },
+ "c011_r_under_canopy": {
+  "en": "The musicians are under the canopy of the trees.",
+  "vi": "ban nhạc ngồi dưới tán cây"
+ },
+ "c011_l_lute_bowed": {
+  "en": "The round-bodied lute is played with a bow.",
+  "vi": "đàn thùng tròn lại kéo bằng vĩ"
+ },
+ "c011_l_fiddle_round_body": {
+  "en": "The bowed fiddle has the large flat round body of the lute.",
+  "vi": "đàn kéo lại có thùng tròn to của đàn kìm"
+ },
+ "ad14_side_slits": {
+  "en": "The girl's tunic is split at both sides from about the waist into a front panel and a back panel.",
+  "vi": "áo xẻ hai bên từ eo thành tà trước và tà sau"
+ },
+ "ad14_trousers": {
+  "en": "The girl wears long trousers under the tunic.",
+  "vi": "mặc quần dài bên trong"
+ },
+ "ad14_long_panels": {
+  "en": "The panels of the girl's tunic reach below the knees.",
+  "vi": "tà áo dài qua gối"
+ },
+ "ad14_fitted_bodice": {
+  "en": "The girl's tunic has a fitted upper part with long sleeves.",
+  "vi": "thân trên ôm, tay dài"
+ },
+ "ad14_sailor_uniform": {
+  "en": "a school uniform with a wide flap sailor collar",
+  "vi": "đồng phục thủy thủ Nhật"
+ },
+ "xd_pedals": {
+  "en": "The two-wheeled vehicle has pedals.",
+  "vi": "xe hai bánh có bàn đạp"
+ },
+ "xd_spoked_wheels": {
+  "en": "The two-wheeled vehicle has thin wheels with spokes.",
+  "vi": "bánh mảnh, có nan hoa"
+ },
+ "xd_scooter": {
+  "en": "a motor scooter with a step-through frame and a platform for the feet",
+  "vi": "xe máy tay ga"
+ },
+ "pv_red_flowers": {
+  "en": "The trees carry many bright red or orange-red flowers.",
+  "vi": "cây có nhiều hoa đỏ hoặc đỏ cam"
+ },
+ "pv_row": {
+  "en": "Several of these trees stand in a row.",
+  "vi": "vài cây đứng thành hàng"
+ },
+ "pv_wide_canopy": {
+  "en": "The trees have wide, spreading, dense canopies.",
+  "vi": "tán rộng, xòe, rậm"
+ },
+ "pv_cherry": {
+  "en": "trees covered with white or pale pink cherry blossoms",
+  "vi": "hoa anh đào (trắng hoặc hồng nhạt)"
+ },
+ "pv_jacaranda": {
+  "en": "trees covered with blue or purple-blue flowers",
+  "vi": "phượng tím (hoa xanh tím)"
+ },
+ "c014_r_walks_bicycle": {
+  "en": "The girl in the tunic is walking and pushing the bicycle, not riding it.",
+  "vi": "cô gái dắt xe đạp, không đạp xe"
+ },
+ "c014_r_under_trees": {
+  "en": "The girl is under the row of trees.",
+  "vi": "cô gái ở dưới hàng cây"
+ },
+ "c014_l_red_tunic": {
+  "en": "The girl's tunic is red or has red flowers like those on the trees.",
+  "vi": "áo dài màu đỏ hoặc có hoa đỏ như trên cây"
+ },
+ "c014_s_white_tunic": {
+  "en": "The girl's tunic is white.",
+  "vi": "áo dài màu trắng"
+ },
+ "c014_s_shade": {
+  "en": "The trees cast shade on the path.",
+  "vi": "cây đổ bóng mát xuống đường"
+ },
+ "lah15_procession": {
+  "en": "Several people walk one behind another in a line.",
+  "vi": "nhiều người đi nối nhau thành hàng"
+ },
+ "lah15_formal_bearers": {
+  "en": "The people in the line wear formal traditional clothes, such as red tunics.",
+  "vi": "người trong hàng mặc đồ lễ truyền thống"
+ },
+ "lah15_white_wedding": {
+  "en": "a bride in a white wedding gown",
+  "vi": "đám cưới phương Tây (cô dâu váy trắng)"
+ },
+ "tsd_red_lacquer": {
+  "en": "The carried trays or boxes are red and have a glossy lacquered surface.",
+  "vi": "tráp màu đỏ, sơn bóng"
+ },
+ "tsd_betel_areca": {
+  "en": "Green betel leaves and areca nuts are on at least one tray.",
+  "vi": "ít nhất một tráp có lá trầu và quả cau"
+ },
+ "tsd_several": {
+  "en": "Several similar trays or boxes are carried.",
+  "vi": "có vài tráp giống nhau"
+ },
+ "tsd_gift_basket": {
+  "en": "baskets of packaged gifts wrapped with ribbons",
+  "vi": "giỏ quà phương Tây thắt nơ"
+ },
+ "bpt_wrapped": {
+  "en": "The small cakes are individually wrapped in leaves, in paper or film, or in small boxes.",
+  "vi": "từng bánh nhỏ gói lá, giấy, màng, hoặc đựng hộp nhỏ"
+ },
+ "bpt_on_tray": {
+  "en": "The small cakes are arranged on one of the trays.",
+  "vi": "bánh xếp trên một tráp"
+ },
+ "bpt_translucent_yellow": {
+  "en": "An unwrapped cake is translucent yellow with thin coconut shreds inside.",
+  "vi": "bánh bóc ra vàng trong, có sợi dừa"
+ },
+ "bpt_wedding_cake": {
+  "en": "a tall tiered cake covered with white icing",
+  "vi": "bánh cưới nhiều tầng phủ kem trắng"
+ },
+ "c015_r_bearers_carry": {
+  "en": "The people walking in the line are the ones carrying the trays.",
+  "vi": "chính những người đi trong hàng bưng tráp"
+ },
+ "c015_r_courtyard": {
+  "en": "The line of people crosses a brick-paved courtyard.",
+  "vi": "đoàn người đi qua sân lát gạch"
+ },
+ "c015_l_betel_worn": {
+  "en": "Betel leaves or areca nuts decorate the bearers' clothes or heads.",
+  "vi": "trầu cau gắn lên quần áo hoặc đầu người bưng"
+ },
+ "hb_headdress": {
+  "en": "The actors wear large theatrical headdresses.",
+  "vi": "diễn viên đội mũ tuồng lớn"
+ },
+ "hb_long_beard": {
+  "en": "At least one actor wears a long beard.",
+  "vi": "ít nhất một diễn viên mang râu dài"
+ },
+ "hb_embroidered": {
+  "en": "The actors wear colourful embroidered costumes.",
+  "vi": "trang phục thêu nhiều màu"
+ },
+ "hb_noh": {
+  "en": "actors wearing carved masks over their faces",
+  "vi": "kịch Noh Nhật (đeo mặt nạ gỗ)"
+ },
+ "hb_kabuki": {
+  "en": "actors on a long walkway that runs from the stage through the audience",
+  "vi": "kabuki Nhật (lối đi dài xuyên qua khán giả)"
+ },
+ "vmt_painted": {
+  "en": "The actors' faces are covered with thick theatrical paint.",
+  "vi": "mặt phủ lớp hóa trang dày"
+ },
+ "vmt_colours": {
+  "en": "The face paint uses strong colours such as red, white, black or blue.",
+  "vi": "màu vẽ mạnh: đỏ, trắng, đen hoặc xanh"
+ },
+ "vmt_geisha": {
+  "en": "a face painted all white, without any other painted pattern",
+  "vi": "mặt trắng toàn bộ kiểu geisha, không có nét vẽ khác"
+ },
+ "dl_tiled_roof": {
+  "en": "The building has a large tiled roof with upturned corners.",
+  "vi": "mái ngói lớn, góc mái cong lên"
+ },
+ "dl_wooden_columns": {
+  "en": "Thick round wooden columns support the building.",
+  "vi": "cột gỗ tròn to đỡ mái"
+ },
+ "dl_ridge_dragons": {
+  "en": "Two dragons decorate the ridge of the roof.",
+  "vi": "hai con rồng trên nóc mái"
+ },
+ "dl_shinto": {
+  "en": "a Shinto shrine with a torii gate",
+  "vi": "đền Thần đạo Nhật có cổng torii"
+ },
+ "dl_pagoda": {
+  "en": "a tall tower with many stacked tiers of eaves",
+  "vi": "tháp nhiều tầng mái"
+ },
+ "tch_barrel": {
+  "en": "The drum is a large barrel-shaped wooden drum.",
+  "vi": "trống gỗ lớn hình thùng"
+ },
+ "tch_sticks": {
+  "en": "The drum is played with sticks.",
+  "vi": "đánh trống bằng dùi"
+ },
+ "tch_drum_kit": {
+  "en": "a set of several drums with metal cymbals",
+  "vi": "dàn trống phương Tây có chũm chọe"
+ },
+ "c016_r_painted_actors": {
+  "en": "The actors with painted faces are the same people who wear the headdresses.",
+  "vi": "diễn viên vẽ mặt cũng là người đội mũ"
+ },
+ "c016_r_on_stage": {
+  "en": "The actors perform on a stage.",
+  "vi": "diễn viên diễn trên sân khấu"
+ },
+ "c016_r_drum_side": {
+  "en": "The drum stands at the side of the stage.",
+  "vi": "trống đặt bên cạnh sân khấu"
+ },
+ "c016_l_audience_painted": {
+  "en": "Spectators or the drummer have painted faces like the actors.",
+  "vi": "khán giả hoặc người đánh trống cũng vẽ mặt"
+ },
+ "c016_l_drum_face": {
+  "en": "A painted actor's face appears on the drum.",
+  "vi": "mặt tuồng vẽ trên trống"
+ },
+ "c016_s_night": {
+  "en": "The performance takes place at night.",
+  "vi": "diễn vào ban đêm"
+ },
+ "dc_low_bushes": {
+  "en": "The land is covered with low, dense, trimmed green bushes.",
+  "vi": "đất phủ bụi cây xanh thấp, dày, được xén"
+ },
+ "dc_hills": {
+  "en": "The bushes grow over rounded hills or slopes.",
+  "vi": "bụi cây trải trên đồi hoặc sườn dốc"
+ },
+ "dc_vineyard": {
+  "en": "grapevines trained along trellises",
+  "vi": "vườn nho leo giàn"
+ },
+ "dc_rice_terraces": {
+  "en": "stepped flooded rice fields instead of bushes",
+  "vi": "ruộng bậc thang ngập nước"
+ },
+ "hc_by_hand": {
+  "en": "The woman's hands are picking leaves from the bushes.",
+  "vi": "tay người phụ nữ đang hái lá"
+ },
+ "hc_young_shoots": {
+  "en": "The leaves being picked are young shoots at the top of the bush.",
+  "vi": "hái búp non ở ngọn"
+ },
+ "hc_sickle": {
+  "en": "a person cutting plants with a curved blade",
+  "vi": "cắt cây bằng liềm"
+ },
+ "st_woven_bamboo": {
+  "en": "The basket is woven from bamboo strips.",
+  "vi": "sọt đan bằng nan tre"
+ },
+ "st_tea_buds": {
+  "en": "The basket is full of green tea leaves.",
+  "vi": "sọt đầy lá chè xanh"
+ },
+ "st_cylinder": {
+  "en": "The basket is tall and roughly cylindrical.",
+  "vi": "sọt cao, gần hình trụ"
+ },
+ "st_backpack": {
+  "en": "a fabric backpack",
+  "vi": "ba lô vải"
+ },
+ "hm_geometric": {
+  "en": "The woman's clothes carry embroidered, appliqué or batik geometric patterns.",
+  "vi": "hoa văn hình học thêu, ghép vải hoặc vẽ sáp ong"
+ },
+ "hm_bright_bands": {
+  "en": "Brightly coloured bands stand out on the woman's clothes.",
+  "vi": "có dải màu rực rỡ nổi bật"
+ },
+ "hm_pleated_skirt": {
+  "en": "The woman wears a full skirt with many narrow pleats.",
+  "vi": "váy xòe nhiều nếp gấp nhỏ"
+ },
+ "hm_sinh": {
+  "en": "a straight wrapped tube skirt without pleats",
+  "vi": "váy sinh Lào/Thái (váy ống thẳng)"
+ },
+ "hm_miao_silver": {
+  "en": "a large ornate silver headdress worn with heavy silver jewellery",
+  "vi": "trang phục lễ hội Miêu ở Trung Quốc (mũ bạc lớn)"
+ },
+ "c018_r_same_woman": {
+  "en": "The woman in the patterned clothes is the one picking the leaves.",
+  "vi": "người mặc trang phục hoa văn là người hái chè"
+ },
+ "c018_r_basket_on_back": {
+  "en": "The woman carries the basket on her back.",
+  "vi": "sọt đeo sau lưng người phụ nữ"
+ },
+ "c018_l_patterned_basket": {
+  "en": "The basket is covered with the same embroidered patterns as the woman's clothes.",
+  "vi": "sọt phủ hoa văn thêu giống quần áo"
+ },
+ "btt_cylinder": {
+  "en": "The wrapped cakes are thick cylindrical logs.",
+  "vi": "bánh hình trụ dài, to"
+ },
+ "btt_banana_leaf": {
+  "en": "The cakes are wrapped in green banana leaves.",
+  "vi": "gói lá chuối xanh"
+ },
+ "btt_round_slices": {
+  "en": "The cut cake forms thick round slices.",
+  "vi": "bánh cắt thành khoanh tròn dày"
+ },
+ "btt_ties": {
+  "en": "Strings are tied around the wrapped cakes.",
+  "vi": "có dây buộc quanh bánh"
+ },
+ "btt_banh_chung": {
+  "en": "square leaf-wrapped cakes instead of cylindrical ones",
+  "vi": "bánh chưng vuông thay cho bánh hình trụ"
+ },
+ "btt_zongzi": {
+  "en": "leaf-wrapped sticky rice shaped as a pyramid or a cone",
+  "vi": "zongzi Trung Quốc (hình tháp hoặc nón)"
+ },
+ "nd_mung_bean": {
+  "en": "A yellow layer of mung bean paste is visible in the cut cake.",
+  "vi": "thấy lớp đậu xanh vàng trong khoanh bánh"
+ },
+ "nd_fatty_pork": {
+  "en": "A piece of pork with pale fat is visible in the filling.",
+  "vi": "thấy miếng thịt heo có mỡ"
+ },
+ "nd_centre": {
+  "en": "Sticky rice surrounds the filling, which sits in the centre of the slice.",
+  "vi": "nhân ở giữa, nếp bao quanh"
+ },
+ "nd_makizushi": {
+  "en": "rice rolls wrapped in dark seaweed",
+  "vi": "sushi cuộn rong biển Nhật"
+ },
+ "c020_r_cakes_in_pot": {
+  "en": "Whole wrapped cakes are boiling inside a pot.",
+  "vi": "bánh nguyên đòn đang luộc trong nồi"
+ },
+ "c020_r_pot_on_fire": {
+  "en": "The pot sits over a wood fire.",
+  "vi": "nồi đặt trên bếp củi"
+ },
+ "c020_r_slices_beside": {
+  "en": "The sliced cake is beside the pot.",
+  "vi": "bánh đã cắt ở cạnh nồi"
+ },
+ "c020_l_filling_outside": {
+  "en": "Mung bean paste or pork covers the outside of the whole wrapped cakes.",
+  "vi": "đậu xanh hoặc thịt phủ ngoài đòn bánh"
+ },
+ "c020_l_slices_in_pot": {
+  "en": "Unwrapped slices of cake are boiling in the pot.",
+  "vi": "khoanh bánh đã bóc lại nằm trong nồi luộc"
+ },
+ "tru_bamboo_tubes": {
+  "en": "The sounding parts of the instrument are bamboo tubes.",
+  "vi": "bộ phận phát âm là ống tre"
+ },
+ "tru_graduated": {
+  "en": "The bamboo tubes are of graduated lengths and arranged side by side.",
+  "vi": "ống tre dài ngắn tăng dần, xếp cạnh nhau"
+ },
+ "tru_struck": {
+  "en": "The man strikes the tubes with sticks.",
+  "vi": "người đàn ông dùng dùi gõ"
+ },
+ "tru_stand": {
+  "en": "The row of tubes hangs on a stand or frame.",
+  "vi": "dãy ống treo trên giá"
+ },
+ "tru_xylophone": {
+  "en": "a xylophone with flat wooden bars",
+  "vi": "xylophone phương Tây (thanh gỗ dẹt)"
+ },
+ "tru_angklung": {
+  "en": "bamboo tubes in a small frame that is held in one hand and shaken",
+  "vi": "angklung Indonesia (khung nhỏ cầm tay, lắc)"
+ },
+ "gr_dark_cloth": {
+  "en": "The man's traditional clothes are made of dark indigo or black cloth.",
+  "vi": "đồ truyền thống bằng vải chàm sẫm hoặc đen"
+ },
+ "gr_bands": {
+  "en": "Woven bands with red and white patterns run along the edges of the dark cloth.",
+  "vi": "dải dệt đỏ trắng chạy dọc mép vải"
+ },
+ "gr_loincloth": {
+  "en": "The man wears a loincloth with tassels at its ends.",
+  "vi": "đóng khố có tua ở đầu"
+ },
+ "gr_headwrap": {
+  "en": "The man wears a dark cloth wrapped around his head.",
+  "vi": "quấn khăn sẫm màu trên đầu"
+ },
+ "gr_war_bonnet": {
+  "en": "a large feathered headdress",
+  "vi": "mũ lông chim của người da đỏ Bắc Mỹ"
+ },
+ "c022_r_man_plays": {
+  "en": "The man in the traditional clothes is the one playing the bamboo instrument.",
+  "vi": "người mặc đồ truyền thống là người chơi đàn"
+ },
+ "c022_r_beside_stream": {
+  "en": "The man and the instrument are beside a stream.",
+  "vi": "người và đàn ở bên bờ suối"
+ },
+ "c022_l_patterned_tubes": {
+  "en": "The bamboo tubes are covered with the woven patterns of the man's clothes.",
+  "vi": "ống tre phủ hoa văn thổ cẩm của quần áo"
+ },
+ "lg24_wheel": {
+  "en": "The potter works at a horizontal turning potter's wheel.",
+  "vi": "người thợ làm trên bàn xoay nằm ngang"
+ },
+ "lg24_hands_clay": {
+  "en": "The potter's hands are shaping wet clay.",
+  "vi": "hai tay đang nặn đất ướt"
+ },
+ "lg24_raw_vase": {
+  "en": "The vase being shaped is raw, unglazed clay.",
+  "vi": "bình đang làm là đất mộc, chưa tráng men"
+ },
+ "lg24_painting": {
+  "en": "a person painting a finished vase with a brush",
+  "vi": "vẽ trang trí lên bình đã xong"
+ },
+ "lb24_brick": {
+  "en": "The structure is a kiln built of old brick.",
+  "vi": "lò xây bằng gạch cũ"
+ },
+ "lb24_chambers": {
+  "en": "The kiln has several domed chambers joined in a row.",
+  "vi": "lò có nhiều bầu hình vòm nối thành dãy"
+ },
+ "lb24_slope": {
+  "en": "The kiln climbs gently, each chamber a little higher than the one before.",
+  "vi": "lò dốc dần, bầu sau cao hơn bầu trước"
+ },
+ "lb24_bottle_kiln": {
+  "en": "a single tall bottle-shaped brick kiln",
+  "vi": "lò hình chai của Anh, đứng một mình"
+ },
+ "c024_r_vase_on_wheel": {
+  "en": "The vase the potter is shaping stands on the wheel.",
+  "vi": "bình đang làm đặt trên bàn xoay"
+ },
+ "c024_r_kiln_behind": {
+  "en": "The kiln is behind the potter.",
+  "vi": "lò ở phía sau người thợ"
+ },
+ "c024_l_brick_vase": {
+  "en": "The vase has the brick pattern of the kiln.",
+  "vi": "bình có vân gạch của lò"
+ },
+ "cl_on_stage": {
+  "en": "The performer is on a theatre stage.",
+  "vi": "nghệ sĩ ở trên sân khấu"
+ },
+ "cl_acting": {
+  "en": "The performer is singing or acting out a role.",
+  "vi": "đang hát hoặc diễn một vai"
+ },
+ "cl_scenery": {
+  "en": "Painted scenery or other stage decoration is behind the performer.",
+  "vi": "có phông vẽ hoặc trang trí sân khấu phía sau"
+ },
+ "cl_peking_opera": {
+  "en": "a performer whose whole face is covered with a bold painted pattern",
+  "vi": "kinh kịch (cả mặt vẽ hoa văn đậm)"
+ },
+ "ptcl_glitter": {
+  "en": "The performer's costume glitters with sequins, beads or metallic thread.",
+  "vi": "trang phục lấp lánh kim sa, hạt cườm hoặc chỉ kim loại"
+ },
+ "ptcl_old_style": {
+  "en": "The costume is a long robe in the style of an old royal or folk tale.",
+  "vi": "áo dài kiểu cung đình hoặc truyện cổ"
+ },
+ "ptcl_showgirl": {
+  "en": "a revealing revue costume with feathers",
+  "vi": "đồ showgirl phương Tây (hở, gắn lông vũ)"
+ },
+ "mh_flowers": {
+  "en": "The performer's headdress is decorated with flowers.",
+  "vi": "mão trang trí bằng hoa"
+ },
+ "mh_built": {
+  "en": "The headdress is a built-up ornate crown, not a few loose flowers in the hair.",
+  "vi": "mão dựng cầu kỳ, không phải vài bông hoa cài tóc"
+ },
+ "mh_khon": {
+  "en": "a full mask that covers the performer's face",
+  "vi": "mặt nạ khon Thái che kín mặt"
+ },
+ "c026_r_same_performer": {
+  "en": "The same performer wears both the glittering costume and the flowered headdress.",
+  "vi": "cùng một người mặc đồ lóng lánh và đội mão hoa"
+ },
+ "c026_l_flowers_on_set": {
+  "en": "Large flowers cover the stage set instead of the performer's headdress.",
+  "vi": "hoa lớn phủ sân khấu thay vì ở trên mão"
+ },
+ "c026_s_coloured_lights": {
+  "en": "Coloured stage lights shine on the stage.",
+  "vi": "đèn màu chiếu lên sân khấu"
+ },
+ "lh_brick_yard": {
+  "en": "The ground of the yard is paved with brick.",
+  "vi": "sân lát gạch"
+ },
+ "lh_many_bundles": {
+  "en": "Dozens or hundreds of bundles cover the yard.",
+  "vi": "hàng chục, hàng trăm bó phủ kín sân"
+ },
+ "lh_in_sun": {
+  "en": "The bundles lie out in the open air to dry.",
+  "vi": "các bó phơi ngoài trời"
+ },
+ "lh_temple_burning": {
+  "en": "smoking incense sticks burning in a pot or burner",
+  "vi": "nhang đang cháy, bốc khói trong lư"
+ },
+ "bh_thin_sticks": {
+  "en": "Each bundle is made of many long thin sticks.",
+  "vi": "mỗi bó gồm nhiều que dài, mảnh"
+ },
+ "bh_fan": {
+  "en": "The bundles are spread open into round fans, like flowers.",
+  "vi": "các bó xòe tròn như bông hoa"
+ },
+ "bh_red": {
+  "en": "The sticks are dyed red or pink.",
+  "vi": "que nhuộm đỏ hoặc hồng"
+ },
+ "bh_coil": {
+  "en": "incense shaped as spiral coils",
+  "vi": "nhang vòng Trung Quốc"
+ },
+ "bh_chopsticks": {
+  "en": "pairs of short chopsticks",
+  "vi": "đũa ngắn"
+ },
+ "c027_r_worker_ties": {
+  "en": "A worker is tying a bundle of sticks.",
+  "vi": "người thợ đang bó một bó que"
+ },
+ "c027_r_worker_sits": {
+  "en": "The worker sits among the bundles in the yard.",
+  "vi": "người thợ ngồi giữa các bó trong sân"
+ },
+ "c027_l_stick_clothes": {
+  "en": "The worker's hat or clothes are made of incense sticks.",
+  "vi": "nón hoặc quần áo người thợ làm bằng que hương"
+ },
+ "adn_long_tunic": {
+  "en": "The man wears a long tunic that reaches to the knees or below.",
+  "vi": "áo dài tới gối hoặc dài hơn"
+ },
+ "adn_collar_side": {
+  "en": "The man's tunic has a standing collar and is fastened at the side.",
+  "vi": "cổ đứng, cài bên"
+ },
+ "adn_trousers": {
+  "en": "The man wears long trousers under the tunic.",
+  "vi": "mặc quần dài bên trong"
+ },
+ "adn_changshan": {
+  "en": "a Chinese changshan long gown worn with a round skullcap",
+  "vi": "trường sam Trung Quốc với mũ chỏm tròn"
+ },
+ "adn_kimono": {
+  "en": "a wrapped robe closed left over right and secured with a broad obi sash",
+  "vi": "kimono Nhật (vạt quấn, đai obi rộng)"
+ },
+ "kx29_ring": {
+  "en": "The man's headwear is a low ring of cloth around the head.",
+  "vi": "khăn là vành vải thấp quanh đầu"
+ },
+ "kx29_folds": {
+  "en": "The cloth lies in several even, stepped folds.",
+  "vi": "vải xếp thành nhiều nếp đều, so le"
+ },
+ "kx29_turban": {
+  "en": "a tall, voluminous South Asian turban",
+  "vi": "khăn turban Nam Á cao, phồng"
+ },
+ "db_single_string": {
+  "en": "The instrument has exactly one string.",
+  "vi": "đàn có đúng một dây"
+ },
+ "db_long_body": {
+  "en": "The body of the instrument is a long narrow box or tube lying flat.",
+  "vi": "thân đàn là hộp hoặc ống dài, hẹp, đặt nằm"
+ },
+ "db_rod": {
+  "en": "A thin flexible rod stands upright at one end of the instrument.",
+  "vi": "cần mảnh, dẻo dựng đứng ở một đầu"
+ },
+ "db_plectrum": {
+  "en": "The man plucks the string with a small stick.",
+  "vi": "gảy dây bằng que nhỏ"
+ },
+ "db_guzheng": {
+  "en": "a broad zither with about twenty strings",
+  "vi": "đàn tranh Trung Quốc (khoảng hai mươi dây)"
+ },
+ "db_erhu": {
+  "en": "a two-string fiddle played upright with a bow",
+  "vi": "đàn nhị hồ Trung Quốc (hai dây, kéo vĩ)"
+ },
+ "c029_r_man_plays": {
+  "en": "The man in the long tunic is the one playing the instrument.",
+  "vi": "người mặc áo dài là người chơi đàn"
+ },
+ "c029_r_same_man": {
+  "en": "The man in the long tunic is the one wearing the headwear.",
+  "vi": "người mặc áo dài là người đội khăn"
+ },
+ "clb_steel_truss": {
+  "en": "The bridge is built of steel trusses.",
+  "vi": "cầu bằng dàn thép"
+ },
+ "clb_many_spans": {
+  "en": "The bridge is long and low, with many spans resting on a row of piers.",
+  "vi": "cầu dài, thấp, nhiều nhịp đặt trên hàng trụ"
+ },
+ "clb_rust": {
+  "en": "The steel looks rusty and weathered.",
+  "vi": "thép rỉ sét, cũ"
+ },
+ "clb_rail_middle": {
+  "en": "A railway track runs along the middle of the bridge with a lane on each side.",
+  "vi": "đường ray ở giữa, hai bên là làn xe"
+ },
+ "clb_golden_gate": {
+  "en": "a suspension bridge hanging from cables between tall towers",
+  "vi": "cầu treo kiểu Cổng Vàng"
+ },
+ "clb_stone_arch": {
+  "en": "a bridge of stone arches",
+  "vi": "cầu vòm đá"
+ },
+ "sh_reddish": {
+  "en": "The river water looks muddy, brown or reddish brown.",
+  "vi": "nước đục, màu nâu hoặc nâu đỏ"
+ },
+ "sh_wide": {
+  "en": "The river is wide.",
+  "vi": "sông rộng"
+ },
+ "c030_r_spans_river": {
+  "en": "The bridge crosses over the river.",
+  "vi": "cầu bắc qua sông"
+ },
+ "c030_s_sunset": {
+  "en": "It is sunset.",
+  "vi": "lúc hoàng hôn"
+ },
+ "nl32_cone": {
+  "en": "The woman's hat is a pointed cone.",
+  "vi": "nón hình chóp nhọn"
+ },
+ "nl32_leaf": {
+  "en": "The hat is made of pale leaves on a fine frame.",
+  "vi": "nón bằng lá nhạt màu trên khung mảnh"
+ },
+ "nl32_strap": {
+  "en": "A chin strap holds the hat.",
+  "vi": "có quai dưới cằm"
+ },
+ "nl32_quai_thao": {
+  "en": "a broad flat-topped hat with a raised rim instead of a cone",
+  "vi": "nón quai thao (dẹt, rộng) thay cho nón nhọn"
+ },
+ "nl32_straw_hat": {
+  "en": "a straw hat with a rounded crown above a separate brim",
+  "vi": "mũ rơm phương Tây"
+ },
+ "gh_pole": {
+  "en": "The load hangs from a pole balanced on one shoulder.",
+  "vi": "hàng treo ở đòn gánh đặt trên một vai"
+ },
+ "gh_two_loads": {
+  "en": "A basket or another container hangs from each end of the pole.",
+  "vi": "mỗi đầu đòn treo một thúng hoặc quang"
+ },
+ "gh_goods": {
+  "en": "The containers hold goods for sale, such as fruit, flowers or food.",
+  "vi": "trong thúng có hàng bán: trái cây, hoa hoặc đồ ăn"
+ },
+ "gh_yoke": {
+  "en": "a yoke resting across both shoulders",
+  "vi": "ách gánh sữa phương Tây đặt ngang hai vai"
+ },
+ "gh_cart": {
+  "en": "goods carried on a wheeled cart",
+  "vi": "hàng chở bằng xe đẩy"
+ },
+ "c032_r_hat_and_pole": {
+  "en": "The woman with the hat is the one carrying the pole.",
+  "vi": "người đội nón là người gánh hàng"
+ },
+ "c032_r_along_street": {
+  "en": "The woman is walking along a street lined with old, low, narrow houses.",
+  "vi": "đi dọc phố có nhà cũ, thấp, hẹp"
+ },
+ "c032_l_hat_on_pole": {
+  "en": "The conical hat hangs from the pole or lies in a basket instead of being on the woman's head.",
+  "vi": "nón treo trên đòn gánh hoặc nằm trong thúng, không ở trên đầu"
+ },
+ "c032_s_early_morning": {
+  "en": "The light is that of early morning.",
+  "vi": "ánh sáng sáng sớm"
+ },
+ "bm_baguette": {
+  "en": "The bread is a short baguette with a thin crisp crust, split lengthwise.",
+  "vi": "ổ bánh ngắn, vỏ mỏng giòn, xẻ dọc"
+ },
+ "bm_pork": {
+  "en": "Slices or pieces of pork fill the bread.",
+  "vi": "có lát hoặc miếng thịt heo"
+ },
+ "bm_pickles_cilantro": {
+  "en": "Shredded pickled vegetables and fresh cilantro are visible in the filling.",
+  "vi": "thấy đồ chua bào sợi và rau mùi"
+ },
+ "bm_sub": {
+  "en": "a long soft roll filled with sliced cheese and deli meat",
+  "vi": "bánh mì sub Mỹ (ổ mềm dài, phô mai, thịt nguội)"
+ },
+ "bm_burger": {
+  "en": "a round bun with a ground-meat patty",
+  "vi": "hamburger"
+ },
+ "xd34_wheels": {
+  "en": "The cart has wheels.",
+  "vi": "xe có bánh"
+ },
+ "xd34_small": {
+  "en": "The cart is small enough for one person to push.",
+  "vi": "xe nhỏ, một người đẩy được"
+ },
+ "xd34_ingredients": {
+  "en": "Food or ingredients for sale are displayed on the cart.",
+  "vi": "trên xe bày đồ ăn hoặc nguyên liệu"
+ },
+ "xd34_food_truck": {
+  "en": "a large motor van with a serving window",
+  "vi": "xe tải bán đồ ăn kiểu Mỹ"
+ },
+ "c034_r_sandwich_on_cart": {
+  "en": "The sandwich is on the cart.",
+  "vi": "ổ bánh mì ở trên xe"
+ },
+ "c034_r_roadside": {
+  "en": "The cart stands at the side of a road.",
+  "vi": "xe đứng ven đường"
+ },
+ "dll_silk": {
+  "en": "The lanterns are covered with silk or a similar smooth cloth.",
+  "vi": "đèn lồng bọc lụa hoặc vải mịn"
+ },
+ "dll_many_colours": {
+  "en": "The lanterns have many different colours.",
+  "vi": "đèn nhiều màu khác nhau"
+ },
+ "dll_shapes": {
+  "en": "The lanterns have several shapes, such as round, oval or diamond-like.",
+  "vi": "đèn nhiều dáng: tròn, bầu dục, quả trám"
+ },
+ "dll_sky_lantern": {
+  "en": "paper lanterns floating up into the sky",
+  "vi": "đèn trời đang bay"
+ },
+ "dll_chochin": {
+  "en": "paper lanterns with Japanese writing on them",
+  "vi": "đèn giấy Nhật có chữ Nhật"
+ },
+ "hoi_ochre_walls": {
+  "en": "The walls of the buildings are ochre yellow.",
+  "vi": "tường nhà màu vàng đất"
+ },
+ "hoi_low_houses": {
+  "en": "The buildings are old houses of only one or two storeys.",
+  "vi": "nhà cũ chỉ một, hai tầng"
+ },
+ "hoi_narrow_street": {
+  "en": "The street is narrow.",
+  "vi": "phố hẹp"
+ },
+ "hoi_tiled_roofs": {
+  "en": "The houses have sloping roofs of curved clay tiles.",
+  "vi": "mái dốc lợp ngói âm dương"
+ },
+ "hoi_gion": {
+  "en": "a street of dark wooden Japanese townhouses",
+  "vi": "phố Gion Nhật (nhà gỗ sẫm màu)"
+ },
+ "hoi_high_rise": {
+  "en": "a street lined with modern high-rise buildings",
+  "vi": "phố hiện đại nhà cao tầng"
+ },
+ "c035_r_lanterns_on_walls": {
+  "en": "The lanterns hang along the walls of the houses.",
+  "vi": "đèn treo dọc tường nhà"
+ },
+ "c035_r_visitors": {
+  "en": "Many people are walking in the street.",
+  "vi": "nhiều người đi bộ trên phố"
+ },
+ "c035_l_coloured_walls": {
+  "en": "The house walls are painted in many bright colours like the lanterns.",
+  "vi": "tường nhà sơn nhiều màu sặc sỡ như đèn"
+ },
+ "c035_s_night": {
+  "en": "It is night.",
+  "vi": "ban đêm"
+ },
+ "cc_bronze_round": {
+  "en": "The instruments are round bronze gongs.",
+  "vi": "nhạc cụ là cồng chiêng đồng, tròn"
+ },
+ "cc_several_players": {
+  "en": "Several performers each play a gong.",
+  "vi": "vài người, mỗi người đánh một chiếc"
+ },
+ "cc_struck": {
+  "en": "The gongs are struck with a mallet or with the hand.",
+  "vi": "đánh bằng dùi hoặc bằng tay"
+ },
+ "cc_gamelan": {
+  "en": "players seated behind metal-keyed instruments and sets of gongs",
+  "vi": "gamelan Indonesia (ngồi sau dàn phím kim loại và cồng)"
+ },
+ "cc_single_gong": {
+  "en": "one large gong hanging from a fixed frame",
+  "vi": "một chiếc cồng lớn treo trên giá cố định"
+ },
+ "nr_tall_roof": {
+  "en": "The building has a very tall, steep roof, much higher than its walls.",
+  "vi": "mái rất cao, dốc, cao hơn vách nhiều"
+ },
+ "nr_stilts": {
+  "en": "The building is raised above the ground on wooden posts.",
+  "vi": "nhà dựng trên cột gỗ, sàn cao"
+ },
+ "nr_thatch": {
+  "en": "The roof is covered with thatch.",
+  "vi": "mái lợp tranh"
+ },
+ "nr_tongkonan": {
+  "en": "a house with a boat-shaped roof rising at both ends",
+  "vi": "nhà tongkonan Toraja (mái hình thuyền)"
+ },
+ "nr_rumah_gadang": {
+  "en": "a house with several horn-like curved roof points",
+  "vi": "nhà rumah gadang Minangkabau (mái cong nhiều sừng)"
+ },
+ "c036_r_circle_fire": {
+  "en": "The performers form a circle around a large fire.",
+  "vi": "người diễn đứng thành vòng quanh đống lửa lớn"
+ },
+ "c036_r_house_behind": {
+  "en": "The tall-roofed building stands behind the performers.",
+  "vi": "nhà mái cao ở phía sau họ"
+ },
+ "c036_l_gongs_on_house": {
+  "en": "Gongs are fixed to the building instead of being held by the performers.",
+  "vi": "cồng chiêng gắn lên nhà thay vì người cầm"
+ },
+ "dos_star": {
+  "en": "The lanterns are shaped like five-pointed stars.",
+  "vi": "đèn hình ngôi sao năm cánh"
+ },
+ "dos_stick": {
+  "en": "Each lantern is held on a stick.",
+  "vi": "mỗi đèn có cán cầm"
+ },
+ "dos_lit": {
+  "en": "The lanterns are glowing.",
+  "vi": "đèn đang sáng"
+ },
+ "dos_bright_paper": {
+  "en": "The lanterns are covered with brightly coloured paper or film.",
+  "vi": "dán giấy hoặc màng màu rực rỡ"
+ },
+ "dos_parol_hung": {
+  "en": "a star-shaped Christmas lantern hanging on a house or a tree",
+  "vi": "đèn sao parol Giáng sinh Philippines treo ở nhà hoặc trên cây"
+ },
+ "dos_round": {
+  "en": "children carrying only round lanterns",
+  "vi": "trẻ em chỉ cầm đèn lồng tròn"
+ },
+ "ttt_full_moon": {
+  "en": "A full moon is in the sky.",
+  "vi": "trăng tròn trên trời"
+ },
+ "ttt_children_parade": {
+  "en": "A group of children walks together in a parade.",
+  "vi": "một nhóm trẻ đi rước cùng nhau"
+ },
+ "ttt_halloween": {
+  "en": "carved pumpkin lanterns",
+  "vi": "Halloween (đèn bí ngô)"
+ },
+ "ttt_tsukimi": {
+  "en": "white rice dumplings displayed with pampas grass",
+  "vi": "tsukimi Nhật (bánh trắng bày với cỏ lau)"
+ },
+ "c037_r_children_carry": {
+  "en": "The children are the ones carrying the star lanterns.",
+  "vi": "trẻ em là người cầm đèn ông sao"
+ },
+ "c037_r_courtyard": {
+  "en": "The parade passes through a courtyard between homes.",
+  "vi": "đoàn rước đi qua sân giữa các nhà"
+ },
+ "c037_l_star_moon": {
+  "en": "The moon in the sky is shaped like a star.",
+  "vi": "mặt trăng có hình ngôi sao"
+ },
+ "c037_s_night": {
+  "en": "It is night.",
+  "vi": "ban đêm"
+ },
+ "cdcr_bride_slits": {
+  "en": "The woman wears a long tunic split at both sides over long trousers.",
+  "vi": "cô dâu mặc áo dài xẻ hai bên, có quần dài"
+ },
+ "cdcr_bride_red": {
+  "en": "The woman's tunic is red.",
+  "vi": "áo cô dâu màu đỏ"
+ },
+ "cdcr_groom_tunic": {
+  "en": "The man wears a long traditional tunic that reaches to the knees or below.",
+  "vi": "chú rể mặc áo dài truyền thống tới gối hoặc dài hơn"
+ },
+ "cdcr_headpieces": {
+  "en": "The woman or the man wears a round wrapped headpiece.",
+  "vi": "cô dâu hoặc chú rể đội khăn vành tròn"
+ },
+ "cdcr_hanbok": {
+  "en": "a short jacket worn over a full gathered skirt",
+  "vi": "hanbok Hàn Quốc"
+ },
+ "cdcr_shiromuku": {
+  "en": "a bride in a pure white kimono",
+  "vi": "áo cưới Thần đạo Nhật (kimono trắng)"
+ },
+ "cdcr_changshan": {
+  "en": "a Chinese changshan long gown worn with a round skullcap",
+  "vi": "trường sam Trung Quốc với mũ chỏm tròn"
+ },
+ "mqd_red_cloth": {
+  "en": "The trays are covered with red cloth.",
+  "vi": "mâm phủ khăn đỏ"
+ },
+ "mqd_several": {
+  "en": "There are several similar covered trays.",
+  "vi": "có vài mâm phủ khăn giống nhau"
+ },
+ "mqd_round": {
+  "en": "The trays or boxes are round.",
+  "vi": "mâm hoặc hộp hình tròn"
+ },
+ "mqd_gift_basket": {
+  "en": "baskets of packaged gifts wrapped with ribbons",
+  "vi": "giỏ quà phương Tây thắt nơ"
+ },
+ "lah40_couple": {
+  "en": "The man and the woman stand together, both in formal ceremonial dress.",
+  "vi": "hai người đứng cạnh nhau, đều mặc lễ phục"
+ },
+ "lah40_altar": {
+  "en": "A family altar or festive red decoration is in the room.",
+  "vi": "trong phòng có bàn thờ hoặc trang trí đỏ"
+ },
+ "lah40_white_wedding": {
+  "en": "a bride in a white wedding gown",
+  "vi": "đám cưới phương Tây (cô dâu váy trắng)"
+ },
+ "c040_r_side_by_side": {
+  "en": "The woman and the man stand next to each other.",
+  "vi": "cô dâu và chú rể đứng cạnh nhau"
+ },
+ "c040_r_trays_in_front": {
+  "en": "The covered trays are in front of the couple.",
+  "vi": "mâm phủ khăn ở trước mặt hai người"
+ },
+ "c040_l_bride_veiled": {
+  "en": "A red cloth like those on the trays covers the woman's head or face.",
+  "vi": "khăn đỏ như khăn phủ mâm trùm lên đầu hoặc mặt cô dâu"
+ },
+ "c040_l_groom_red": {
+  "en": "The man, not the woman, wears the red tunic.",
+  "vi": "chú rể mặc áo đỏ thay cho cô dâu"
+ },
+ "lx45_red": {
+  "en": "The object being handed over is a red envelope.",
+  "vi": "vật đang trao là phong bao đỏ"
+ },
+ "lx45_small_paper": {
+  "en": "The envelope is small and made of paper.",
+  "vi": "phong bao nhỏ, bằng giấy"
+ },
+ "lx45_gold": {
+  "en": "Gold decoration is printed on the envelope.",
+  "vi": "có in hoa văn vàng"
+ },
+ "lx45_cash": {
+  "en": "banknotes handed over without an envelope",
+  "vi": "đưa tiền mặt, không có bao"
+ },
+ "ctt_crossed_arms": {
+  "en": "The child's arms are crossed in front of the chest.",
+  "vi": "trẻ khoanh tay trước ngực"
+ },
+ "ctt_bow": {
+  "en": "The child is bowing slightly.",
+  "vi": "trẻ hơi cúi người"
+ },
+ "ctt_smiles": {
+  "en": "The adults are smiling.",
+  "vi": "người lớn mỉm cười"
+ },
+ "ctt_sebae": {
+  "en": "a child in hanbok bowing deeply down to the floor",
+  "vi": "sebae Hàn Quốc (trẻ mặc hanbok lạy sát đất)"
+ },
+ "tet45_flowers_fruit": {
+  "en": "Flowers or fruit are set out as festive decoration.",
+  "vi": "có hoa hoặc trái cây trang trí"
+ },
+ "tet45_red_couplets": {
+  "en": "Red paper couplets or other red decorations are displayed.",
+  "vi": "có câu đối đỏ hoặc trang trí đỏ"
+ },
+ "tet45_kadomatsu": {
+  "en": "an upright New Year decoration of cut bamboo stems and pine branches",
+  "vi": "kadomatsu Nhật (ống tre vát và cành thông)"
+ },
+ "tet45_christmas": {
+  "en": "a decorated Christmas tree",
+  "vi": "cây thông Giáng sinh"
+ },
+ "c045_r_elders_give": {
+  "en": "The elderly adults are handing the envelopes to the child.",
+  "vi": "ông bà là người trao bao lì xì cho trẻ"
+ },
+ "c045_r_wooden_bench": {
+  "en": "The elderly adults are sitting on a wooden bench.",
+  "vi": "ông bà ngồi trên ghế gỗ dài"
+ },
+ "c045_l_child_gives": {
+  "en": "The child is handing the envelope to the adults.",
+  "vi": "trẻ đưa bao lì xì cho người lớn"
+ },
+ "c045_l_adults_cross_arms": {
+  "en": "The adults, not the child, have their arms crossed and are bowing.",
+  "vi": "người lớn khoanh tay cúi chào thay cho trẻ"
+ },
+ "c045_s_grandparents": {
+  "en": "The two adults are an elderly man and an elderly woman.",
+  "vi": "hai người lớn là một ông và một bà lớn tuổi"
+ },
+ "ht_singing": {
+  "en": "The woman is singing.",
+  "vi": "người phụ nữ đang hát"
+ },
+ "ht_self_accompanied": {
+  "en": "The singer plays a string instrument while she sings.",
+  "vi": "vừa hát vừa đàn"
+ },
+ "ht_seated": {
+  "en": "The singer is seated.",
+  "vi": "ngồi khi hát"
+ },
+ "dti_gourd_body": {
+  "en": "The lute has a round body made from half a dried gourd.",
+  "vi": "bầu đàn tròn làm từ nửa quả bầu khô"
+ },
+ "dti_long_neck": {
+  "en": "The lute has a long thin neck without frets.",
+  "vi": "cần dài, mảnh, không có phím"
+ },
+ "dti_plucked": {
+  "en": "The lute is plucked with the fingers, not bowed.",
+  "vi": "gảy bằng ngón tay, không kéo vĩ"
+ },
+ "dti_few_strings": {
+  "en": "The lute has two or three strings.",
+  "vi": "hai hoặc ba dây"
+ },
+ "dti_banjo": {
+  "en": "a banjo with a round drum head held by a metal rim and metal hooks",
+  "vi": "banjo Mỹ (mặt tròn căng bằng vành và móc kim loại)"
+ },
+ "dti_sanxian": {
+  "en": "a long-necked lute with a small rounded body covered in snakeskin",
+  "vi": "đàn tam Trung Quốc (bầu nhỏ bọc da rắn)"
+ },
+ "ac_indigo": {
+  "en": "The woman's tunic is dark indigo or blue-black.",
+  "vi": "áo màu chàm sẫm hoặc xanh đen"
+ },
+ "ac_plain": {
+  "en": "The woman's tunic is plain, without embroidery or patterns.",
+  "vi": "áo trơn, không thêu, không hoa văn"
+ },
+ "ac_hmong": {
+  "en": "clothes densely covered with colourful embroidered geometric patterns",
+  "vi": "trang phục H'Mông thêu kín hoa văn nhiều màu"
+ },
+ "ac_yukata": {
+  "en": "a cotton robe wrapped at the front and tied with a wide sash",
+  "vi": "yukata Nhật (vạt quấn, đai rộng)"
+ },
+ "ns_wooden_wall": {
+  "en": "The wall behind the woman is made of wooden boards.",
+  "vi": "vách sau lưng bằng ván gỗ"
+ },
+ "ns_raised": {
+  "en": "The house stands on posts above the ground.",
+  "vi": "nhà dựng trên cột, sàn cao khỏi mặt đất"
+ },
+ "ns_log_cabin": {
+  "en": "a cabin wall of stacked round logs",
+  "vi": "nhà gỗ phương Tây, vách bằng thân gỗ tròn xếp chồng"
+ },
+ "c046_r_woman_plays": {
+  "en": "The woman in the dark tunic is the one playing the lute.",
+  "vi": "người mặc áo chàm là người gảy đàn"
+ },
+ "c046_r_wall_behind": {
+  "en": "The woman sits in front of the wooden wall.",
+  "vi": "người phụ nữ ngồi trước vách gỗ"
+ },
+ "c046_l_indigo_lute": {
+  "en": "The body of the lute is dark indigo like the woman's tunic.",
+  "vi": "bầu đàn màu chàm sẫm như áo"
+ },
+ "dtc_geometric": {
+  "en": "The cloth being woven shows geometric patterns.",
+  "vi": "tấm vải đang dệt có hoa văn hình học"
+ },
+ "dtc_multicoloured": {
+  "en": "The patterns on the cloth have several colours.",
+  "vi": "hoa văn nhiều màu"
+ },
+ "dtc_raised": {
+  "en": "The patterns stand out slightly from the cloth, as if embroidered.",
+  "vi": "hoa văn hơi nổi lên như thêu"
+ },
+ "dtc_carpet": {
+  "en": "a thick knotted pile carpet",
+  "vi": "thảm Ba Tư dày, thắt nút"
+ },
+ "kcg_wooden_frame": {
+  "en": "The loom has a wooden frame.",
+  "vi": "khung cửi bằng gỗ"
+ },
+ "kcg_warp": {
+  "en": "Many parallel threads are stretched tight on the loom.",
+  "vi": "nhiều sợi song song căng trên khung"
+ },
+ "kcg_treadles": {
+  "en": "The loom has foot pedals.",
+  "vi": "có bàn đạp chân"
+ },
+ "kcg_power_loom": {
+  "en": "a metal factory weaving machine",
+  "vi": "máy dệt công nghiệp bằng kim loại"
+ },
+ "kp_cloth_on_head": {
+  "en": "The woman's headwear is a cloth scarf laid or wrapped over the head.",
+  "vi": "khăn vải phủ hoặc quấn trên đầu"
+ },
+ "kp_embroidered": {
+  "en": "Colourful embroidery decorates the scarf.",
+  "vi": "khăn thêu nhiều màu"
+ },
+ "kp_dark_ground": {
+  "en": "The ground colour of the scarf is black or dark indigo.",
+  "vi": "nền khăn đen hoặc chàm sẫm"
+ },
+ "kp_hijab": {
+  "en": "a headscarf that covers all of the hair and neck",
+  "vi": "hijab che kín tóc và cổ"
+ },
+ "c047_r_woman_weaves": {
+  "en": "The woman with the embroidered scarf is the one weaving.",
+  "vi": "người đội khăn thêu là người đang dệt"
+ },
+ "c047_r_cloth_on_loom": {
+  "en": "The patterned cloth is on the loom.",
+  "vi": "tấm vải hoa văn ở trên khung cửi"
+ },
+ "c047_r_sits_at_loom": {
+  "en": "The woman sits at the loom.",
+  "vi": "người phụ nữ ngồi ở khung cửi"
+ },
+ "c047_l_scarf_from_loom": {
+  "en": "The woman's scarf is the same piece of cloth that is still on the loom.",
+  "vi": "khăn trên đầu chính là tấm vải còn trên khung"
+ },
+ "gc_translucent": {
+  "en": "The rolls have a soft translucent wrapper that is not fried.",
+  "vi": "vỏ cuốn mềm, trong, không chiên"
+ },
+ "gc_filling": {
+  "en": "Shrimp, noodles or green herbs show through the wrapper.",
+  "vi": "thấy tôm, bún hoặc rau qua lớp vỏ"
+ },
+ "gc_fried_roll": {
+  "en": "crisp golden fried rolls",
+  "vi": "chả giò chiên vàng"
+ },
+ "gc_maki": {
+  "en": "rice rolls wrapped in dark seaweed",
+  "vi": "sushi cuộn rong biển Nhật"
+ },
+ "btr_thin": {
+  "en": "The sheet is very thin.",
+  "vi": "tấm bánh rất mỏng"
+ },
+ "btr_moist": {
+  "en": "The sheet is moist, soft and see-through.",
+  "vi": "tấm bánh ẩm, mềm, nhìn xuyên được"
+ },
+ "btr_tortilla": {
+  "en": "an opaque flatbread baked on a griddle",
+  "vi": "tortilla Mexico (đục, nướng chảo)"
+ },
+ "btr_nori": {
+  "en": "a sheet of dark seaweed",
+  "vi": "lá rong biển sẫm màu"
+ },
+ "tdp_dark": {
+  "en": "The sauce in the bowl is dark brown.",
+  "vi": "nước chấm trong chén màu nâu sẫm"
+ },
+ "tdp_peanuts": {
+  "en": "Crushed peanuts are in or on the sauce.",
+  "vi": "có đậu phộng giã trong hoặc trên tương"
+ },
+ "tdp_thick": {
+  "en": "The sauce is thick, not watery.",
+  "vi": "tương sánh đặc"
+ },
+ "tdp_chilli": {
+  "en": "a thin watery sauce with slices of chilli",
+  "vi": "nước mắm ớt loãng, trong"
+ },
+ "c048_r_hands_roll": {
+  "en": "A pair of hands is rolling the filling in the thin sheet.",
+  "vi": "đôi tay đang cuốn nhân trong bánh tráng"
+ },
+ "c048_r_plate_beside": {
+  "en": "A plate of finished rolls is beside the hands.",
+  "vi": "đĩa gỏi cuốn đã xong ở cạnh đôi tay"
+ },
+ "c048_r_bowl_beside": {
+  "en": "The bowl of sauce is beside the hands or the plate.",
+  "vi": "chén tương ở cạnh đôi tay hoặc đĩa"
+ },
+ "c048_l_sauce_on_rolls": {
+  "en": "The finished rolls are covered with the dark sauce.",
+  "vi": "cuốn đã xong bị phủ tương đen"
+ },
+ "mct_tray": {
+  "en": "The food is arranged on one tray.",
+  "vi": "đồ ăn bày trên một mâm"
+ },
+ "mct_fruit": {
+  "en": "Fruit is set out together with the cake.",
+  "vi": "có trái cây bày cùng bánh"
+ },
+ "mct_pomelo": {
+  "en": "A pomelo is part of the display.",
+  "vi": "có quả bưởi"
+ },
+ "mct_tsukimi": {
+  "en": "white rice dumplings displayed with pampas grass",
+  "vi": "bánh dango Nhật trắng bày với cỏ lau"
+ },
+ "bnu_golden": {
+  "en": "The cake has a baked golden-brown crust.",
+  "vi": "vỏ bánh nướng vàng nâu"
+ },
+ "bnu_stamped": {
+  "en": "A decorative raised pattern is stamped on the top of the cake.",
+  "vi": "mặt bánh in hoa văn nổi"
+ },
+ "bnu_egg_yolk": {
+  "en": "A round orange or yellow egg yolk sits in the middle of the cut cake.",
+  "vi": "lòng đỏ trứng tròn, cam hoặc vàng, ở giữa bánh cắt"
+ },
+ "bnu_mixed": {
+  "en": "The filling around the yolk is a chunky mix of nuts, seeds and other pieces.",
+  "vi": "nhân quanh lòng đỏ lổn nhổn các loại hạt, mứt"
+ },
+ "bnu_pork_pie": {
+  "en": "a pastry pie filled with pork and jelly",
+  "vi": "bánh nướng nhân thịt heo đông của Anh"
+ },
+ "c050_r_cake_on_tray": {
+  "en": "The cake is on the tray.",
+  "vi": "bánh ở trên mâm"
+ },
+ "c050_r_cut_half": {
+  "en": "A cake is cut in half so that its filling is visible.",
+  "vi": "một chiếc bánh cắt đôi, thấy nhân"
+ },
+ "c050_l_stamped_fruit": {
+  "en": "The fruit is stamped with the decorative pattern of the cake.",
+  "vi": "trái cây bị in hoa văn của bánh"
+ },
+ "c050_l_loose_yolk": {
+  "en": "The egg yolk lies on the tray outside the cake.",
+  "vi": "lòng đỏ nằm ngoài bánh, trên mâm"
+ }
+}

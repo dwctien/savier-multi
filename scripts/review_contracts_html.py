@@ -115,7 +115,7 @@ function toast(t){const el=document.getElementById("toast");el.textContent=t;el.
 
 function fromReview(r){
   const s = { reviewer: r.reviewer || "", prompts: {} };
-  for (const [pid, p] of Object.entries(r.prompts || {})) s.prompts[pid] = { status: p.status || "llm_draft", note: p.note || "", presence: p.presence || {}, edits: p.edits || {}, added: p.added || [], ...(p.seen ? { seen: p.seen } : {}) };
+  for (const [pid, p] of Object.entries(r.prompts || {})) s.prompts[pid] = { status: p.status || "llm_draft", note: p.note || "", presence: p.presence || {}, edits: p.edits || {}, added: p.added || [], ...(p.review_level ? { review_level: p.review_level } : {}), ...(p.seen ? { seen: p.seen } : {}) };
   return s;
 }
 
@@ -175,7 +175,7 @@ function exportObj(){
   for (const pid of Object.keys(DATA.contracts)) {
     const p = st.prompts[pid]; if (!p) continue;
     const added = (p.added || []).filter(a => a.statement && a.statement.trim());
-    prompts[pid] = { status: p.status, note: p.note || "", changes_vi: changeLog(pid), presence: p.presence, edits: p.edits, added, ...(p.seen ? { seen: p.seen } : {}) };
+    prompts[pid] = { status: p.status, note: p.note || "", changes_vi: changeLog(pid), presence: p.presence, edits: p.edits, added, ...(p.status === "verified" ? { review_level: "full" } : p.review_level && p.review_level !== "full" ? { review_level: p.review_level } : {}), ...(p.seen ? { seen: p.seen } : {}) };
   }
   return { version: 1, reviewer: st.reviewer, exported_at: new Date().toISOString(), prompts };
 }

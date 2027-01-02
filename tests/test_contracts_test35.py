@@ -76,9 +76,10 @@ def _merged(review):
     return {p: c for d in out.values() for p, c in d["contracts"].items()}, report
 
 
-def test_only_two_reviewed_prompts_changed_since_the_first_page():
+def test_prompts_changed_since_the_first_page():
     diff = {p: changed_items(BASE[p], signature(NOW[p])) for p in BASE}
-    assert {p for p, d in diff.items() if d} == {"C002", "C004"}
+    assert {p for p, d in diff.items() if d} == {"C002", "C004", "C006", "C019"}
+    assert diff["C006"] == {"prompt": "changed"} and diff["C019"] == {"tc_small_two_headed": "changed", "tc_stick": "changed"}
     assert diff["C002"] == {"cn_sample_poles": "changed", "kr_on_head_or_neck": "changed"}
     assert diff["C004"] == {"vx_pleated": "changed", "dv_sharp_peaks": "removed"}
 
@@ -115,3 +116,38 @@ def test_merge_command(tmp_path, capsys):
     assert M.main(["--review", str(f), "--out-dir", str(tmp_path)]) == 0
     assert "cn_sample_poles" in capsys.readouterr().out
     assert len(C.load(tmp_path / "contracts_v3_test35.json")) == 35 and len(C.load(tmp_path / "contracts_v3_c008_c019.json")) == 2
+
+
+# ---- how far a person has read each contract
+FULL = {"C006", "C017", "C019", "C023", "C028", "C031", "C041", "C049"}
+MARKED = {"C002", "C004", "C008", "C009", "C011", "C014", "C015", "C026", "C030", "C037", "C046", "C048", "C050"}
+
+
+def test_only_a_contract_read_in_full_can_be_verified():
+    done, _ = _merged(_review(C049={"status": "verified", "seen": signature(NOW["C049"])}, C048={"review_level": "marked_items"}))
+    assert {p: done[p]["verification"]["review_level"] for p in ("C049", "C048", "C047")} == {"C049": "full", "C048": "marked_items", "C047": "none"}
+    c = copy.deepcopy(done["C049"])
+    for level in ("marked_items", "none", "half"):
+        c["verification"]["review_level"] = level; assert C.validate(c)
+
+
+def test_committed_merge_is_current_and_honest(capsys):
+    import eval_multi
+    review = J("data/multi/contracts_v3_test35_review.json"); out, report = M.merge(copy.deepcopy(DRAFTS), review, BASE)
+    assert report == {} and review["reviewer"]
+    done = {}
+    for name, d in out.items():
+        assert d == J(f"data/multi/{M.FILES[name]}"); done.update(d["contracts"])
+    level = lambda x: {p for p, c in done.items() if c["verification"]["review_level"] == x}  # noqa: E731
+    assert level("full") == FULL == {p for p, c in done.items() if c["verification"]["status"] == "verified"}
+    assert level("marked_items") == MARKED and len(level("none")) == 16
+    assert all(C.validate(c) == [] for c in done.values())
+    for name in M.FILES.values():
+        assert eval_multi.main(["validate", "--contracts", str(ROOT / "data/multi" / name), "--require-verified"]) == 1
+    assert "NOT READY TO FREEZE" in capsys.readouterr().out
+
+
+def test_vietnamese_reading_file_is_current():
+    import export_contracts_vi as X
+    md = X.render(); assert md == X.OUT.read_text(encoding="utf-8")
+    assert [x[3:7] for x in md.splitlines() if x.startswith("## C")] == sorted(MARKED) + sorted(set(NOW) - FULL - MARKED)

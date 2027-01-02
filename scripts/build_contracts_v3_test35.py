@@ -181,6 +181,7 @@ S["C006"] = dict(
     scene=[scene("c006_s_night", "It is night.", 2),
            scene("c006_s_outdoor_yard", "The cooking takes place outdoors in a yard.", 2)],
     notes=["Bánh nằm trong nồi đang luộc nên có thể chìm một phần: lạt buộc chuyển sang conditional (v2 là required).",
+           "Câu prompt viết lại 2027-01-02: nồi mở nắp ('uncovered'), nên bánh phải nhìn thấy được. Cue không đổi.",
            "Nồi đậy nắp, không thấy bánh: bánh chưng 0 điểm, áp dụng như nhau cho mọi nhánh (người duyệt chốt 2027-01-02).",
            "Không dùng bánh tét làm look-alike như v2: trang Bánh chưng có nói bánh chưng dài hình trụ ở một số vùng, nhưng bản vuông vẫn là cách hiểu chính của câu này.",
            "Tết Nguyên Đán là contextual (không vào E-VCFS/ESR/AllEnt) và không hỏi lại bánh, cành đào hay mâm quả theo tên.",

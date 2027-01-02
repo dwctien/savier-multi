@@ -15,7 +15,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT))
+sys.path[:0] = [str(ROOT), str(ROOT / "scripts")]
+from build_contracts_v3 import EN  # noqa: E402
 from savier_m.contracts import load, validate  # noqa: E402
 
 FROZEN = ROOT / "data/multi/contracts_v3_dev15.json"
@@ -57,10 +58,14 @@ def c008(old: dict, prompt: dict) -> dict:
 
 def c019(old: dict, prompt: dict) -> dict:
     c = keep(old, {"e1": "e1", "e2": "e2", "e3": "e3", "e4": "e4"}, {"c019_r_woman_tunic", "c019_r_woman_headband"})
+    for r in c["entities"][3]["required"]:               # the English page describes the drum and its stick (read 2027-01-02)
+        assert r["id"] in ("tc_small_two_headed", "tc_stick")
+        r["source"] = EN("Trống chầu"); r.pop("source_unverified", None)
     return finish(c, prompt, [
         "Lấy từ contract C019 đã duyệt của câu cũ. Bỏ áo dài the, khăn vấn và hai quan hệ gán chúng cho đào nương.",
         "Leak c019_l_woman_lute không còn phụ thuộc áo dài the, chỉ còn phụ thuộc đàn đáy.",
-        "Hộp đàn hình thang và hai cue trống chầu vẫn chưa có nguồn xác nhận (source_unverified), như bản cũ.",
+        "Hai cue trống chầu lấy nguồn từ trang en.wikipedia 'Trống chầu': 'a small double-headed drum, beaten with a long wooden stick' (người duyệt chốt 2027-01-02). Trang không nói trống đặt trước mặt người đánh.",
+        "Hộp đàn hình thang: trong bản nháp vẫn ghi chưa có nguồn; người duyệt đã đối chiếu trang Đàn đáy, xem file review.",
     ])
 
 

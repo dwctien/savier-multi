@@ -5,12 +5,14 @@ Công cụ chấm: `scripts/eval_multi.py` + `savier_m/` · test: `tests/test_ev
 Chỉ dùng để **đánh giá**, không dùng lúc inference. Phải duyệt và đóng băng trước khi sinh ảnh.
 
 C008 và C019 được viết lại còn 4 thực thể ngày 2027-01-01. File đóng băng ở trên giữ câu cũ (dùng cho P1-pilot); contract nháp cho câu mới ở
-`data/multi/contracts_v3_c008_c019_draft.json` (`scripts/build_contracts_v3_revised.py`), chưa duyệt.
+`data/multi/contracts_v3_c008_c019_draft.json` (`scripts/build_contracts_v3_revised.py`).
 
-35 prompt còn lại: `data/multi/contracts_v3_test35_draft.json` (`scripts/build_contracts_v3_test35.py`), đủ 35 bản nháp, chờ người duyệt.
+35 prompt còn lại: `data/multi/contracts_v3_test35_draft.json` (`scripts/build_contracts_v3_test35.py`), đủ 35 bản nháp.
 Trang duyệt chung với C008 và C019: `python -X utf8 scripts/review_contracts_html.py --split test35`. Trang Wikipedia cho Curator được chốt theo tên thực thể
 trước khi viết contract (`data/multi/wiki_pages_test35.json`). Thống kê các file contract: `scripts/contract_stats.py`.
 Ghép review vào bản nháp: `python -X utf8 scripts/merge_review_test35.py` → `contracts_v3_test35.json` và `contracts_v3_c008_c019.json` (chưa đóng băng).
+Mức duyệt ghi ở `verification.review_level`: `full` (một người đọc đủ contract), `marked_items` (chỉ duyệt mục được đánh dấu), `none` (chưa có người đọc). Chỉ `full` mới được
+ghi `verified`; `validate --require-verified` vẫn đòi mọi contract phải `verified`. Bản tiếng Việt để đọc hai nhóm sau: `python -X utf8 scripts/export_contracts_vi.py`.
 Bản nháp có thể đổi trong lúc duyệt: trang giữ tiến độ trong trình duyệt và nêu mục nào đổi sau khi duyệt; prompt có mục đổi mà chưa bấm "Đã xem thay đổi"
 thì lệnh ghép ghi là `llm_draft`. Mốc so cho tiến độ lưu từ bản trang đầu tiên: `contracts_v3_test35_review_base.json`.
 

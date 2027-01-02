@@ -6,6 +6,7 @@ from scripts/review_contracts_html.py, which exports data/multi/contracts_v3_dev
 {"version": 1, "reviewer": "<name>", "exported_at": "...",
  "prompts": {"C001": {"status": "verified" | "llm_draft",
                       "note": "free text",
+                      "review_level": "full" | "marked_items",      # optional; see contracts.REVIEW_LEVELS
                       "changes_vi": ["auto-generated change log"],
                       "presence": {"e1": "new presence sentence"},
                       "edits": {"<item id>": {"statement": "...", "importance": 2, "scoring": "conditional", "deleted": true}},
@@ -92,6 +93,8 @@ def apply_review(contracts: dict[str, dict], review: dict) -> dict[str, dict]:
         v["status"] = r.get("status", v["status"])
         v["reviewed_by"] = reviewer if v["status"] == "verified" else v.get("reviewed_by")
         v["changes_vi"] = list(r.get("changes_vi", []))
+        if "review_level" in r:
+            v["review_level"] = r["review_level"]
         if r.get("note"):
             v["review_note"] = r["note"]
     return out

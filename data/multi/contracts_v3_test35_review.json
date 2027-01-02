@@ -1,0 +1,3606 @@
+{
+ "version": 1,
+ "reviewer": "Đức Tiến",
+ "exported_at": "2027-01-02T04:27:33.929777Z",
+ "prompts": {
+  "C002": {
+   "status": "llm_draft",
+   "note": "Người duyệt chốt 2027-01-02: cn_sample_poles conditional, kr_on_head_or_neck mức 1 (đã có trong bản nháp).",
+   "changes_vi": [],
+   "presence": {},
+   "edits": {},
+   "added": [],
+   "seen": {
+    "prompt": [
+     "prompt",
+     "Người phụ nữ mặc áo bà ba màu tím, quàng khăn rằn, đứng trên ghe gỗ chở đầy trái cây ở chợ nổi lúc sáng sớm.",
+     "A woman in a purple ao ba ba with a checkered kerchief stands on a wooden boat loaded with fruit at a floating market at dawn."
+    ],
+    "e1.presence": [
+     "presence",
+     "There is a woman wearing a blouse.",
+     "direct"
+    ],
+    "e2.presence": [
+     "presence",
+     "The woman wears a scarf or kerchief.",
+     "direct"
+    ],
+    "e3.presence": [
+     "presence",
+     "There are several boats on the water.",
+     "direct"
+    ],
+    "bb_front_buttons": [
+     "cue",
+     "The woman's blouse is fastened by a row of buttons running down the centre front.",
+     3,
+     "required",
+     "https://vi.wikipedia.org/wiki/%C3%81o_b%C3%A0_ba",
+     false
+    ],
+    "bb_no_collar": [
+     "cue",
+     "The woman's blouse has an open neckline without a standing collar.",
+     2,
+     "required",
+     "https://vi.wikipedia.org/wiki/%C3%81o_b%C3%A0_ba",
+     false
+    ],
+    "bb_hip_length_slits": [
+     "cue",
+     "The woman's blouse reaches over the hips and is slit at both sides.",
+     2,
+     "required",
+     "https://vi.wikipedia.org/wiki/%C3%81o_b%C3%A0_ba",
+     false
+    ],
+    "bb_loose_trousers": [
+     "cue",
+     "The woman wears long loose plain trousers with the blouse.",
+     2,
+     "conditional",
+     "https://vi.wikipedia.org/wiki/%C3%81o_b%C3%A0_ba",
+     false
+    ],
+    "qipao_cheongsam": [
+     "confusable",
+     "a fitted one-piece dress with a standing collar and side slits, worn without separate trousers",
+     null,
+     null,
+     "https://en.wikipedia.org/wiki/Qipao",
+     false
+    ],
+    "bb_tangzhuang": [
+     "confusable",
+     "a jacket with a standing mandarin collar and knotted frog fastenings",
+     null,
+     null,
+     "https://en.wikipedia.org/wiki/Tangzhuang",
+     false
+    ],
+    "bb_kebaya": [
+     "confusable",
+     "a lace or embroidered blouse pinned closed at the front and worn with a long wrapped cloth skirt",
+     null,
+     null,
+     "https://en.wikipedia.org/wiki/Kebaya",
+     false
+    ],
+    "kr_small_checks": [
+     "cue",
+     "Two crossing colours form small checks across the scarf, such as black-white, blue-white or red-white.",
+     3,
+     "required",
+     "https://vi.wikipedia.org/wiki/Kh%C4%83n_r%E1%BA%B1n",
+     false
+    ],
+    "kr_on_head_or_neck": [
+     "cue",
+     "The scarf is wrapped over the woman's head or draped around her neck.",
+     1,
+     "required",
+     "https://vi.wikipedia.org/wiki/Kh%C4%83n_r%E1%BA%B1n",
+     false
+    ],
+    "kr_long_rectangle": [
+     "cue",
+     "The scarf is a long narrow rectangle with two loose ends.",
+     2,
+     "conditional",
+     "https://vi.wikipedia.org/wiki/Kh%C4%83n_r%E1%BA%B1n",
+     false
+    ],
+    "kr_keffiyeh": [
+     "confusable",
+     "a large square headscarf held on the head by a cord ring",
+     null,
+     null,
+     "https://en.wikipedia.org/wiki/Keffiyeh",
+     false
+    ],
+    "kr_tartan": [
+     "confusable",
+     "a plaid with many coloured bands of different widths instead of small two-colour checks",
+     null,
+     null,
+     "https://en.wikipedia.org/wiki/Tartan",
+     false
+    ],
+    "cn_many_boats": [
+     "cue",
+     "Many boats gather on a river to trade.",
+     3,
+     "required",
+     "https://vi.wikipedia.org/wiki/Ch%E1%BB%A3_n%E1%BB%95i",
+     false
+    ],
+    "cn_produce_boats": [
+     "cue",
+     "Several boats carry goods for sale, mainly fruit or vegetables.",
+     3,
+     "required",
+     "https://vi.wikipedia.org/wiki/Ch%E1%BB%A3_n%E1%BB%95i",
+     false
+    ],
+    "cn_sample_poles": [
+     "cue",
+     "Sample produce hangs from a tall pole on one or more boats.",
+     2,
+     "conditional",
+     "https://vi.wikipedia.org/wiki/Ch%E1%BB%A3_n%E1%BB%95i",
+     false
+    ],
+    "cn_thai": [
+     "confusable",
+     "vendors in blue shirts and wide-brimmed straw hats selling from small boats in a narrow canal lined with shops",
+     null,
+     null,
+     "https://en.wikipedia.org/wiki/Damnoen_Saduak_Floating_Market",
+     false
+    ],
+    "c002_r_wears_scarf": [
+     "relation",
+     "The woman in the button-front blouse is the one wearing the checked scarf.",
+     3,
+     "binding",
+     "",
+     false
+    ],
+    "c002_r_stands_on_boat": [
+     "relation",
+     "The woman is standing on a wooden boat.",
+     3,
+     "spatial",
+     "",
+     false
+    ],
+    "c002_r_boat_fruit": [
+     "relation",
+     "The boat the woman stands on is loaded with fruit.",
+     2,
+     "spatial",
+     "",
+     false
+    ],
+    "c002_l_checked_blouse": [
+     "leak",
+     "The woman's blouse has the same small checks as the scarf.",
+     null,
+     null,
+     "",
+     false
+    ],
+    "c002_s_purple": [
+     "scene",
+     "The woman's blouse is purple.",
+     2,
+     null,
+     "",
+     false
+    ],
+    "c002_s_dawn": [
+     "scene",
+     "The light is that of early morning, with a low sun or a soft dawn sky.",
+     1,
+     null,
+     "",
+     false
+    ]
+   },
+   "review_level": "marked_items"
+  },
+  "C004": {
+   "status": "llm_draft",
+   "note": "Người duyệt chốt 2027-01-02: vx_pleated giữ required, nguồn là câu prompt; bỏ dv_sharp_peaks (đã có trong bản nháp).",
+   "changes_vi": [],
+   "presence": {},
+   "edits": {},
+   "added": [],
+   "seen": {
+    "prompt": [
+     "prompt",
+     "Người phụ nữ H'Mông mặc váy xòe thổ cẩm đứng trên con đường đá ngoằn ngoèo giữa cao nguyên đá Đồng Văn.",
+     "A Hmong woman in a pleated brocade skirt stands on a winding stone road across the Dong Van karst plateau."
+    ],
+    "e1.presence": [
+     "presence",
+     "There is a woman wearing a skirt.",
+     "direct"
+    ],
+    "e2.presence": [
+     "presence",
+     "There are mountains in the scene.",
+     "direct"
+    ],
+    "vx_pleated": [
+     "cue",
+     "The woman's skirt is full and has many narrow pleats.",
+     3,
+     "required",
+     "prompt",
+     false
+    ],
+    "vx_geometric_patterns": [
+     "cue",
+     "The woman's skirt is decorated with embroidered, appliqué or batik geometric patterns.",
+     3,
+     "required",
+     "https://en.wikipedia.org/wiki/Hmong_textile_art",
+     false
+    ],
+    "vx_bright_colours": [
+     "cue",
+     "The decoration of the woman's skirt is brightly multicoloured.",
+     2,
+     "required",
+     "https://en.wikipedia.org/wiki/Hmong_people",
+     false
+    ],
+    "vx_sinh": [
+     "confusable",
+     "a straight wrapped tube skirt without pleats",
+     null,
+     null,
+     "https://en.wikipedia.org/wiki/Sinh_%28clothing%29",
+     false
+    ],
+    "vx_miao_silver": [
+     "confusable",
+     "a large ornate silver headdress worn with heavy silver jewellery",
+     null,
+     null,
+     "https://en.wikipedia.org/wiki/Miao_people",
+     false
+    ],
+    "dv_exposed_limestone": [
+     "cue",
+     "Exposed limestone rock covers much of the ground and the mountainsides.",
+     3,
+     "required",
+     "https://en.wikipedia.org/wiki/Dong_Van_Karst_Plateau_Geopark",
+     false
+    ],
+    "dv_steep_valleys": [
+     "cue",
+     "Steep mountains rise around deep valleys.",
+     3,
+     "required",
+     "https://vi.wikipedia.org/wiki/Cao_nguy%C3%AAn_%C4%91%C3%A1_%C4%90%E1%BB%93ng_V%C4%83n",
+     false
+    ],
+    "dv_guilin": [
+     "confusable",
+     "karst hills standing along a wide calm green river",
+     null,
+     null,
+     "https://en.wikipedia.org/wiki/Guilin",
+     false
+    ],
+    "dv_stone_forest": [
+     "confusable",
+     "a dense cluster of tall narrow stone pillars standing side by side like a forest",
+     null,
+     null,
+     "https://en.wikipedia.org/wiki/South_China_Karst",
+     false
+    ],
+    "c004_r_on_road": [
+     "relation",
+     "The woman in the skirt stands on a winding road.",
+     3,
+     "spatial",
+     "",
+     false
+    ],
+    "c004_r_road_in_plateau": [
+     "relation",
+     "The road winds through the rocky mountain landscape.",
+     2,
+     "spatial",
+     "",
+     false
+    ],
+    "c004_s_stone_road": [
+     "scene",
+     "The road is made of stone or cut through rock.",
+     1,
+     null,
+     "",
+     false
+    ]
+   },
+   "review_level": "marked_items"
+  },
+  "C006": {
+   "status": "verified",
+   "note": "Người duyệt chốt 2027-01-02: câu prompt thêm \"mở nắp\"; contract không đổi.",
+   "changes_vi": [],
+   "presence": {},
+   "edits": {},
+   "added": [],
+   "seen": {
+    "prompt": [
+     "prompt",
+     "Vào đêm giao thừa, một nồi bánh chưng mở nắp đang được luộc trên bếp lửa ngoài sân, bên cạnh là một cành đào và mâm ngũ quả đặt trên bàn.",
+     "On Lunar New Year's Eve, an uncovered pot of banh chung is boiling over an open fire in the yard, with a peach blossom branch and a five-fruit tray placed on a table beside it."
+    ],
+    "e1.presence": [
+     "presence",
+     "There are wrapped food parcels.",
+     "direct"
+    ],
+    "e2.presence": [
+     "presence",
+     "The scene shows a household preparing for a celebration.",
+     "contextual"
+    ],
+    "e3.presence": [
+     "presence",
+     "There is a flowering branch.",
+     "direct"
+    ],
+    "e4.presence": [
+     "presence",
+     "There is fruit on a tray, a plate or a table.",
+     "direct"
+    ],
+    "bcg_square": [
+     "cue",
+     "The wrapped cakes are compact square parcels.",
+     3,
+     "required",
+     "https://vi.wikipedia.org/wiki/B%C3%A1nh_ch%C6%B0ng",
+     false
+    ],
+    "bcg_green_leaves": [
+     "cue",
+     "The cakes are fully wrapped in broad green leaves.",
+     3,
+     "required",
+     "https://vi.wikipedia.org/wiki/B%C3%A1nh_ch%C6%B0ng",
+     false
+    ],
+    "bcg_bamboo_ties": [
+     "cue",
+     "Flat bamboo strips tie the wrapped cakes.",
+     2,
+     "conditional",
+     "https://vi.wikipedia.org/wiki/B%C3%A1nh_ch%C6%B0ng",
+     false
+    ],
+    "bcg_zongzi": [
+     "confusable",
+     "leaf-wrapped sticky rice shaped as a pyramid or a cone",
+     null,
+     null,
+     "https://en.wikipedia.org/wiki/Zongzi",
+     false
+    ],
+    "bcg_tamale": [
+     "confusable",
+     "oblong parcels wrapped in pale dried corn husks",
+     null,
+     null,
+     "https://en.wikipedia.org/wiki/Tamale",
+     false
+    ],
+    "tet_flowers_fruit": [
+     "cue",
+     "Flowers and fruit are set out as festive decoration.",
+     2,
+     "required",
+     "https://vi.wikipedia.org/wiki/T%E1%BA%BFt_Nguy%C3%AAn_%C4%90%C3%A1n",
+     false
+    ],
+    "tet_red_couplets": [
+     "cue",
+     "Red paper couplets or other red decorations are displayed.",
+     1,
+     "conditional",
+     "https://vi.wikipedia.org/wiki/T%E1%BA%BFt_Nguy%C3%AAn_%C4%90%C3%A1n",
+     false
+    ],
+    "tet_kadomatsu": [
+     "confusable",
+     "an upright New Year decoration of cut bamboo stems and pine branches",
+     null,
+     null,
+     "https://en.wikipedia.org/wiki/Kadomatsu",
+     false
+    ],
+    "tet_jiaozi": [
+     "confusable",
+     "a plate of crescent-shaped dumplings served as the festive meal",
+     null,
+     null,
+     "https://en.wikipedia.org/wiki/Chinese_New_Year",
+     false
+    ],
+    "cd_pink_blossoms": [
+     "cue",
+     "Pink blossoms grow along the branch.",
+     3,
+     "required",
+     "https://vi.wikipedia.org/wiki/%C4%90%C3%A0o",
+     false
+    ],
+    "cd_cut_branch": [
+     "cue",
+     "The blossoms are on a cut woody branch, not on a tree growing in the ground.",
+     2,
+     "required",
+     "https://vi.wikipedia.org/wiki/T%E1%BA%BFt_Nguy%C3%AAn_%C4%90%C3%A1n",
+     false
+    ],
+    "cd_few_leaves": [
+     "cue",
+     "The branch has few or no open leaves.",
+     1,
+     "conditional",
+     "https://vi.wikipedia.org/wiki/%C4%90%C3%A0o",
+     false
+    ],
+    "cd_cherry": [
+     "confusable",
+     "a branch covered with nearly white cherry blossoms",
+     null,
+     null,
+     "https://en.wikipedia.org/wiki/Cherry_blossom",
+     false
+    ],
+    "cd_mai": [
+     "confusable",
+     "a branch with yellow flowers instead of pink ones",
+     null,
+     null,
+     "https://vi.wikipedia.org/wiki/T%E1%BA%BFt_Nguy%C3%AAn_%C4%90%C3%A1n",
+     false
+    ],
+    "mnq_five_kinds": [
+     "cue",
+     "About five different kinds of fruit are displayed together.",
+     3,
+     "required",
+     "https://vi.wikipedia.org/wiki/M%C3%A2m_ng%C5%A9_qu%E1%BA%A3",
+     false
+    ],
+    "mnq_one_tray": [
+     "cue",
+     "The fruit is arranged on one tray or large plate.",
+     3,
+     "required",
+     "https://vi.wikipedia.org/wiki/M%C3%A2m_ng%C5%A9_qu%E1%BA%A3",
+     false
+    ],
+    "mnq_colours": [
+     "cue",
+     "The fruit on the tray has several different colours.",
+     2,
+     "required",
+     "https://vi.wikipedia.org/wiki/M%C3%A2m_ng%C5%A9_qu%E1%BA%A3",
+     false
+    ],
+    "mnq_bananas_pomelo": [
+     "cue",
+     "A hand of green bananas curves around a large pomelo.",
+     2,
+     "conditional",
+     "https://vi.wikipedia.org/wiki/M%C3%A2m_ng%C5%A9_qu%E1%BA%A3",
+     false
+    ],
+    "mnq_gift_basket": [
+     "confusable",
+     "a basket of fruit mixed with packaged food or wine bottles",
+     null,
+     null,
+     "https://en.wikipedia.org/wiki/Gift_basket",
+     false
+    ],
+    "mnq_fruit_bouquet": [
+     "confusable",
+     "cut fruit shaped like flowers and held up on sticks",
+     null,
+     null,
+     "https://en.wikipedia.org/wiki/Gift_basket",
+     false
+    ],
+    "c006_r_cakes_in_pot": [
+     "relation",
+     "The wrapped cakes are cooking inside a pot.",
+     3,
+     "binding",
+     "",
+     false
+    ],
+    "c006_r_pot_on_fire": [
+     "relation",
+     "The pot sits over an open fire.",
+     3,
+     "spatial",
+     "",
+     false
+    ],
+    "c006_r_branch_table": [
+     "relation",
+     "The blossoming branch is on a table.",
+     2,
+     "spatial",
+     "",
+     false
+    ],
+    "c006_r_fruit_table": [
+     "relation",
+     "The fruit is on the same table as the blossoming branch.",
+     2,
+     "spatial",
+     "",
+     false
+    ],
+    "c006_r_table_beside": [
+     "relation",
+     "The table stands beside the cooking fire.",
+     1,
+     "spatial",
+     "",
+     false
+    ],
+    "c006_l_fruit_in_pot": [
+     "leak",
+     "Loose fruit is cooking in the pot.",
+     null,
+     null,
+     "",
+     false
+    ],
+    "c006_l_branch_in_pot": [
+     "leak",
+     "The blossoming branch stands in the cooking pot.",
+     null,
+     null,
+     "",
+     false
+    ],
+    "c006_s_night": [
+     "scene",
+     "It is night.",
+     2,
+     null,
+     "",
+     false
+    ],
+    "c006_s_outdoor_yard": [
+     "scene",
+     "The cooking takes place outdoors in a yard.",
+     2,
+     null,
+     "",
+     false
+    ]
+   },
+   "review_level": "full"
+  },
+  "C008": {
+   "status": "llm_draft",
+   "note": "Người duyệt chốt 2027-01-02: bỏ vế \"đối mặt\" (đối đáp là hát qua lại); áo tứ thân chỉ có hai tà trước buông rời, hai tà sau khâu liền (trang Áo tứ thân).",
+   "changes_vi": [],
+   "presence": {},
+   "edits": {
+    "qh_male_female_groups": {
+     "statement": "Male and female singers perform together."
+    },
+    "atp_four_panels": {
+     "statement": "The front of a woman's long outer garment falls as two separate loose panels."
+    }
+   },
+   "added": [],
+   "seen": {
+    "prompt": [
+     "prompt",
+     "Các liền anh mặc áo the khăn xếp và các liền chị mặc áo tứ thân, đội nón quai thao hát quan họ đối đáp trên thuyền giữa hồ nước.",
+     "Male singers in silk tunics and turbans and female singers in four-panel dresses with flat-brimmed quai thao hats sing responsive quan ho on a boat on a lake."
+    ],
+    "e1.presence": [
+     "presence",
+     "Several people are singing.",
+     "direct"
+    ],
+    "e2.presence": [
+     "presence",
+     "There is a woman in a long layered traditional dress.",
+     "direct"
+    ],
+    "e3.presence": [
+     "presence",
+     "A woman has a very wide round hat.",
+     "direct"
+    ],
+    "e4.presence": [
+     "presence",
+     "There is a man in a long tunic.",
+     "direct"
+    ],
+    "qh_male_female_groups": [
+     "cue",
+     "Male and female singers perform together, facing each other as two groups.",
+     3,
+     "required",
+     "https://vi.wikipedia.org/wiki/Quan_h%E1%BB%8D",
+     false
+    ],
+    "qh_fan_or_hat_in_hand": [
+     "cue",
+     "Some female singers hold a fan or a hat in their hands while singing.",
+     1,
+     "conditional",
+     "https://vi.wikipedia.org/wiki/Quan_h%E1%BB%8D",
+     false
+    ],
+    "qh_chinese_opera": [
+     "confusable",
+     "performers with highly stylized painted faces and elaborate opera headdresses",
+     null,
+     null,
+     "https://en.wikipedia.org/wiki/Chinese_opera",
+     false
+    ],
+    "qh_geisha": [
+     "confusable",
+     "performers in kimono with obi and white face makeup",
+     null,
+     null,
+     "https://en.wikipedia.org/wiki/Geisha",
+     false
+    ],
+    "atp_four_panels": [
+     "cue",
+     "A woman's long outer garment hangs as four separate panels.",
+     3,
+     "required",
+     "https://vi.wikipedia.org/wiki/%C3%81o_t%E1%BB%A9_th%C3%A2n",
+     false
+    ],
+    "atp_open_front": [
+     "cue",
+     "The woman's outer garment has no buttons and stays open at the front.",
+     3,
+     "required",
+     "https://vi.wikipedia.org/wiki/%C3%81o_t%E1%BB%A9_th%C3%A2n",
+     false
+    ],
+    "atp_yem_inner": [
+     "cue",
+     "A colourful yếm bodice and a light inner blouse show under the open outer garment.",
+     3,
+     "required",
+     "https://vi.wikipedia.org/wiki/%C3%81o_t%E1%BB%A9_th%C3%A2n",
+     false
+    ],
+    "atp_waist_sash": [
+     "cue",
+     "A coloured sash is tied at the woman's waist over a skirt.",
+     2,
+     "required",
+     "https://vi.wikipedia.org/wiki/%C3%81o_t%E1%BB%A9_th%C3%A2n",
+     false
+    ],
+    "atp_hanfu": [
+     "confusable",
+     "a Chinese robe closed with a crossed overlapping front",
+     null,
+     null,
+     "https://en.wikipedia.org/wiki/Hanfu",
+     false
+    ],
+    "atp_kimono": [
+     "confusable",
+     "a wrapped robe closed left over right and secured with a broad obi sash",
+     null,
+     null,
+     "https://en.wikipedia.org/wiki/Kimono",
+     false
+    ],
+    "nqt_flat_wide": [
+     "cue",
+     "A very broad round hat has a flat top rather than a pointed cone.",
+     3,
+     "required",
+     "https://vi.wikipedia.org/wiki/Ba_t%E1%BA%A7m",
+     false
+    ],
+    "nqt_raised_rim": [
+     "cue",
+     "The broad flat hat has a shallow raised rim around its edge.",
+     3,
+     "required",
+     "https://vi.wikipedia.org/wiki/Ba_t%E1%BA%A7m",
+     false
+    ],
+    "nqt_silk_cords": [
+     "cue",
+     "Colourful silk cords or tassels hang from the broad flat hat.",
+     3,
+     "required",
+     "https://vi.wikipedia.org/wiki/Ba_t%E1%BA%A7m",
+     false
+    ],
+    "nqt_conical": [
+     "confusable",
+     "a pointed conical hat instead of a flat broad disc",
+     null,
+     null,
+     "https://en.wikipedia.org/wiki/Asian_conical_hat",
+     false
+    ],
+    "ath_dark_long_tunic": [
+     "cue",
+     "A man wears a dark long traditional tunic reaching below the knees over trousers.",
+     3,
+     "required",
+     "https://vi.wikipedia.org/wiki/%C3%81o_ng%C5%A9_th%C3%A2n",
+     false
+    ],
+    "ath_collar_side_fastening": [
+     "cue",
+     "The man's tunic has a standing collar and fastens at the side.",
+     2,
+     "required",
+     "https://vi.wikipedia.org/wiki/%C3%81o_ng%C5%A9_th%C3%A2n",
+     false
+    ],
+    "kx_wrapped_headcloth": [
+     "cue",
+     "A man wears a dark, low, neatly wrapped or folded headcloth (khăn xếp).",
+     3,
+     "required",
+     "https://vi.wikipedia.org/wiki/Kh%C4%83n_v%E1%BA%A5n",
+     false
+    ],
+    "ath_changshan": [
+     "confusable",
+     "a Chinese changshan long gown worn with a round skullcap",
+     null,
+     null,
+     "https://en.wikipedia.org/wiki/Changshan",
+     false
+    ],
+    "kx_turban_south_asian": [
+     "confusable",
+     "a tall, voluminous South Asian turban",
+     null,
+     null,
+     "https://en.wikipedia.org/wiki/Turban",
+     false
+    ],
+    "c008_r_men_ao_the": [
+     "relation",
+     "The male singers wear dark long tunics.",
+     3,
+     "binding",
+     "",
+     false
+    ],
+    "c008_r_men_khan": [
+     "relation",
+     "The male singers wear wrapped headcloths.",
+     3,
+     "binding",
+     "",
+     false
+    ],
+    "c008_r_women_tu_than": [
+     "relation",
+     "The female singers wear layered four-panel dresses.",
+     3,
+     "binding",
+     "",
+     false
+    ],
+    "c008_r_women_quai_thao": [
+     "relation",
+     "The female singers wear broad flat hats.",
+     3,
+     "binding",
+     "",
+     false
+    ],
+    "c008_l_man_quai_thao": [
+     "leak",
+     "A male singer wears the broad flat hat with silk cords.",
+     null,
+     null,
+     "",
+     false
+    ],
+    "c008_l_man_tu_than": [
+     "leak",
+     "A male singer wears a four-panel dress with a yếm bodice.",
+     null,
+     null,
+     "",
+     false
+    ],
+    "c008_l_women_male_attire": [
+     "leak",
+     "The female singers wear the same dark long tunic and low folded headcloth as the men.",
+     null,
+     null,
+     "",
+     false
+    ],
+    "c008_s_boat_lake": [
+     "scene",
+     "The singers are on a boat on a lake.",
+     2,
+     null,
+     "",
+     false
+    ]
+   },
+   "review_level": "marked_items"
+  },
+  "C009": {
+   "status": "llm_draft",
+   "note": "Người duyệt đồng ý 2027-01-02: Lá đã gấp quanh cốm thường không thấy tâm lá, nên hạ từ 3 xuống 2.",
+   "changes_vi": [],
+   "presence": {},
+   "edits": {
+    "gls_round_leaf": {
+     "importance": 2
+    }
+   },
+   "added": [],
+   "seen": {
+    "prompt": [
+     "prompt",
+     "Người thợ gói cốm xanh vào lá sen rồi buộc bằng sợi rơm nếp, bên cạnh là cối đá và chày gỗ giã cốm.",
+     "A worker wraps green young rice flakes in a lotus leaf and ties it with rice straw, a stone mortar and wooden pestle beside the worker."
+    ],
+    "e1.presence": [
+     "presence",
+     "There are loose grains or flakes of food.",
+     "direct"
+    ],
+    "e2.presence": [
+     "presence",
+     "There is a large leaf used as a wrapper.",
+     "direct"
+    ],
+    "e3.presence": [
+     "presence",
+     "There is a mortar.",
+     "direct"
+    ],
+    "e4.presence": [
+     "presence",
+     "There is a string or strand used for tying.",
+     "direct"
+    ],
+    "cm_flat_flakes": [
+     "cue",
+     "The food being wrapped is made of small flattened grains.",
+     3,
+     "required",
+     "https://vi.wikipedia.org/wiki/C%E1%BB%91m",
+     false
+    ],
+    "cm_green": [
+     "cue",
+     "The flattened grains are green.",
+     3,
+     "required",
+     "prompt",
+     false
+    ],
+    "cm_lo_mai_gai": [
+     "confusable",
+     "a leaf parcel holding a ball of cooked sticky rice with meat",
+     null,
+     null,
+     "https://en.wikipedia.org/wiki/Lo_mai_gai",
+     false
+    ],
+    "cm_mochi": [
+     "confusable",
+     "a smooth white lump of pounded rice dough",
+     null,
+     null,
+     "https://en.wikipedia.org/wiki/Mochi",
+     false
+    ],
+    "gls_around_flakes": [
+     "cue",
+     "The leaf is being folded around the green rice flakes.",
+     3,
+     "required",
+     "prompt",
+     false
+    ],
+    "gls_round_leaf": [
+     "cue",
+     "The leaf is broad and round, with veins spreading out from its centre.",
+     3,
+     "required",
+     "https://en.wikipedia.org/wiki/Nelumbo_nucifera",
+     false
+    ],
+    "gls_zongzi": [
+     "confusable",
+     "a tight pyramid-shaped or cone-shaped parcel made of narrow leaves",
+     null,
+     null,
+     "https://en.wikipedia.org/wiki/Zongzi",
+     false
+    ],
+    "gls_tamale": [
+     "confusable",
+     "a parcel wrapped in a pale dried corn husk",
+     null,
+     null,
+     "https://en.wikipedia.org/wiki/Tamale",
+     false
+    ],
+    "cdcg_stone_mortar": [
+     "cue",
+     "The mortar is made of stone.",
+     3,
+     "required",
+     "prompt",
+     false
+    ],
+    "cdcg_wooden_pestle": [
+     "cue",
+     "There is a wooden pestle with the mortar.",
+     3,
+     "required",
+     "prompt",
+     false
+    ],
+    "cdcg_stick_pestle": [
+     "cue",
+     "The pestle is a long heavy stick.",
+     2,
+     "conditional",
+     "https://vi.wikipedia.org/wiki/Ch%C3%A0y_c%E1%BB%91i",
+     false
+    ],
+    "cdcg_molcajete": [
+     "confusable",
+     "a small round bowl of rough volcanic rock standing on three short legs",
+     null,
+     null,
+     "https://en.wikipedia.org/wiki/Molcajete",
+     false
+    ],
+    "cdcg_usu_kine": [
+     "confusable",
+     "a large wooden mallet swung to pound white rice dough",
+     null,
+     null,
+     "https://en.wikipedia.org/wiki/Mochi",
+     false
+    ],
+    "rn_straw_strand": [
+     "cue",
+     "The leaf parcel is tied with strands of rice straw.",
+     3,
+     "required",
+     "prompt",
+     false
+    ],
+    "rn_dry_stalks": [
+     "cue",
+     "The tying strands are thin dry plant stalks.",
+     2,
+     "required",
+     "https://vi.wikipedia.org/wiki/R%C6%A1m",
+     false
+    ],
+    "c009_r_worker_wraps": [
+     "relation",
+     "The worker is the one wrapping the rice flakes in the leaf.",
+     3,
+     "binding",
+     "",
+     false
+    ],
+    "c009_r_mortar_beside": [
+     "relation",
+     "The mortar and the pestle are beside the worker.",
+     2,
+     "spatial",
+     "",
+     false
+    ],
+    "c009_l_stone_pestle": [
+     "leak",
+     "The pestle is made of stone like the mortar.",
+     null,
+     null,
+     "",
+     false
+    ],
+    "c009_l_wrapped_in_straw": [
+     "leak",
+     "The rice flakes are wrapped in straw instead of a leaf.",
+     null,
+     null,
+     "",
+     false
+    ]
+   },
+   "review_level": "marked_items"
+  },
+  "C011": {
+   "status": "llm_draft",
+   "note": "Người duyệt đồng ý 2027-01-02: Guitar phím lõm và đàn tỳ bà là nhạc cụ thật của đờn ca tài tử, nên chỉ coi là nhầm khi chúng thay cho đàn kìm. Trang Đàn nhị tả cần đàn dáng thẳng đứng, cắm vào bát nhị.",
+   "changes_vi": [],
+   "presence": {},
+   "edits": {
+    "dk_guitar": {
+     "statement": "a guitar with a waisted body played instead of a round-bodied lute"
+    },
+    "dk_pipa": {
+     "statement": "a pear-shaped lute played instead of a round-bodied lute"
+    },
+    "dco_upright": {
+     "source_unverified": false
+    }
+   },
+   "added": [],
+   "seen": {
+    "prompt": [
+     "prompt",
+     "Một ban đờn ca tài tử đàn hát dưới tán vườn cây ăn trái ven kênh rạch miền Tây, trong đó một người ôm đàn kìm còn một người kéo đàn cò.",
+     "A don ca tai tu ensemble plays and sings under the canopy of a fruit orchard beside a canal in the Mekong Delta, with one musician on the moon lute and another bowing the two-string fiddle."
+    ],
+    "e1.presence": [
+     "presence",
+     "Several people are making music together.",
+     "direct"
+    ],
+    "e2.presence": [
+     "presence",
+     "Someone is plucking a string instrument.",
+     "direct"
+    ],
+    "e3.presence": [
+     "presence",
+     "Someone is playing a string instrument with a bow.",
+     "direct"
+    ],
+    "e4.presence": [
+     "presence",
+     "There are trees around the group.",
+     "direct"
+    ],
+    "dctt_singer": [
+     "cue",
+     "At least one person in the group is singing.",
+     3,
+     "required",
+     "prompt",
+     false
+    ],
+    "dctt_two_instruments": [
+     "cue",
+     "At least two different kinds of string instruments are played in the group.",
+     3,
+     "required",
+     "prompt",
+     false
+    ],
+    "dctt_everyday_clothes": [
+     "cue",
+     "The musicians wear ordinary everyday clothes, not stage costumes.",
+     2,
+     "conditional",
+     "https://vi.wikipedia.org/wiki/%C4%90%E1%BB%9Dn_ca_t%C3%A0i_t%E1%BB%AD_Nam_B%E1%BB%99",
+     false
+    ],
+    "dctt_gamelan": [
+     "confusable",
+     "players seated behind metal-keyed instruments and sets of gongs",
+     null,
+     null,
+     "https://en.wikipedia.org/wiki/Gamelan",
+     false
+    ],
+    "dctt_gagaku": [
+     "confusable",
+     "musicians in Japanese court robes playing mouth organs",
+     null,
+     null,
+     "https://en.wikipedia.org/wiki/Gagaku",
+     false
+    ],
+    "dk_round_body": [
+     "cue",
+     "The plucked lute has a flat round body shaped like a full moon.",
+     3,
+     "required",
+     "https://vi.wikipedia.org/wiki/%C4%90%C3%A0n_nguy%E1%BB%87t",
+     false
+    ],
+    "dk_long_neck": [
+     "cue",
+     "The plucked lute has a long slender neck.",
+     3,
+     "required",
+     "https://vi.wikipedia.org/wiki/%C4%90%C3%A0n_nguy%E1%BB%87t",
+     false
+    ],
+    "dk_two_strings": [
+     "cue",
+     "The plucked lute has two strings.",
+     2,
+     "conditional",
+     "https://vi.wikipedia.org/wiki/%C4%90%C3%A0n_nguy%E1%BB%87t",
+     false
+    ],
+    "dk_pipa": [
+     "confusable",
+     "a pear-shaped lute held upright on the lap",
+     null,
+     null,
+     "https://en.wikipedia.org/wiki/Pipa",
+     false
+    ],
+    "dk_guitar": [
+     "confusable",
+     "a guitar with a waisted body and six strings",
+     null,
+     null,
+     "https://en.wikipedia.org/wiki/Guitar",
+     false
+    ],
+    "dco_small_body": [
+     "cue",
+     "The bowed fiddle has a small sound body at the bottom end of a thin straight neck.",
+     3,
+     "required",
+     "https://vi.wikipedia.org/wiki/%C4%90%C3%A0n_nh%E1%BB%8B",
+     false
+    ],
+    "dco_upright": [
+     "cue",
+     "The bowed fiddle is held upright, not under the chin.",
+     3,
+     "required",
+     "https://vi.wikipedia.org/wiki/%C4%90%C3%A0n_nh%E1%BB%8B",
+     true
+    ],
+    "dco_two_strings": [
+     "cue",
+     "The bowed fiddle has two strings.",
+     2,
+     "conditional",
+     "prompt",
+     false
+    ],
+    "dco_violin": [
+     "confusable",
+     "a violin with an hourglass-shaped body",
+     null,
+     null,
+     "https://en.wikipedia.org/wiki/Violin",
+     false
+    ],
+    "dco_morin_khuur": [
+     "confusable",
+     "a bowed fiddle with a carved horse's head at the top of the neck",
+     null,
+     null,
+     "https://en.wikipedia.org/wiki/Morin_khuur",
+     false
+    ],
+    "vct_fruit": [
+     "cue",
+     "Fruit is visible on the trees.",
+     2,
+     "required",
+     "prompt",
+     false
+    ],
+    "vct_canal": [
+     "cue",
+     "A canal or narrow waterway runs beside the trees.",
+     3,
+     "required",
+     "prompt",
+     false
+    ],
+    "vct_grid_orchard": [
+     "confusable",
+     "trees planted in a regular grid on an open mown lawn",
+     null,
+     null,
+     "https://en.wikipedia.org/wiki/Orchard",
+     false
+    ],
+    "c011_r_different_players": [
+     "relation",
+     "The plucked lute and the bowed fiddle are played by two different musicians.",
+     3,
+     "binding",
+     "",
+     false
+    ],
+    "c011_r_under_canopy": [
+     "relation",
+     "The musicians are under the canopy of the trees.",
+     2,
+     "spatial",
+     "",
+     false
+    ],
+    "c011_l_lute_bowed": [
+     "leak",
+     "The round-bodied lute is played with a bow.",
+     null,
+     null,
+     "",
+     false
+    ],
+    "c011_l_fiddle_round_body": [
+     "leak",
+     "The bowed fiddle has the large flat round body of the lute.",
+     null,
+     null,
+     "",
+     false
+    ]
+   },
+   "review_level": "marked_items"
+  },
+  "C014": {
+   "status": "llm_draft",
+   "note": "Người duyệt chốt 2027-01-02: giữ hoa đỏ là required, mức 3.",
+   "changes_vi": [],
+   "presence": {},
+   "edits": {},
+   "added": [],
+   "seen": {
+    "prompt": [
+     "prompt",
+     "Nữ sinh mặc áo dài trắng dắt xe đạp dưới hàng cây phượng rợp bóng mát.",
+     "A schoolgirl in a white ao dai walks her bicycle under a row of flame trees casting cool shade."
+    ],
+    "e1.presence": [
+     "presence",
+     "There is a girl or young woman wearing a garment.",
+     "direct"
+    ],
+    "e2.presence": [
+     "presence",
+     "There is a two-wheeled vehicle.",
+     "direct"
+    ],
+    "e3.presence": [
+     "presence",
+     "There are trees.",
+     "direct"
+    ],
+    "ad14_side_slits": [
+     "cue",
+     "The girl's tunic is split at both sides from about the waist into a front panel and a back panel.",
+     3,
+     "required",
+     "https://vi.wikipedia.org/wiki/%C3%81o_d%C3%A0i",
+     false
+    ],
+    "ad14_trousers": [
+     "cue",
+     "The girl wears long trousers under the tunic.",
+     3,
+     "required",
+     "https://vi.wikipedia.org/wiki/%C3%81o_d%C3%A0i",
+     false
+    ],
+    "ad14_long_panels": [
+     "cue",
+     "The panels of the girl's tunic reach below the knees.",
+     2,
+     "required",
+     "https://vi.wikipedia.org/wiki/%C3%81o_d%C3%A0i",
+     false
+    ],
+    "ad14_fitted_bodice": [
+     "cue",
+     "The girl's tunic has a fitted upper part with long sleeves.",
+     2,
+     "conditional",
+     "https://vi.wikipedia.org/wiki/%C3%81o_d%C3%A0i",
+     false
+    ],
+    "qipao_cheongsam": [
+     "confusable",
+     "a fitted one-piece dress with a standing collar and side slits, worn without separate trousers",
+     null,
+     null,
+     "https://en.wikipedia.org/wiki/Qipao",
+     false
+    ],
+    "ad14_sailor_uniform": [
+     "confusable",
+     "a school uniform with a wide flap sailor collar",
+     null,
+     null,
+     "https://en.wikipedia.org/wiki/Sailor_suit",
+     false
+    ],
+    "xd_pedals": [
+     "cue",
+     "The two-wheeled vehicle has pedals.",
+     3,
+     "required",
+     "https://vi.wikipedia.org/wiki/Xe_%C4%91%E1%BA%A1p",
+     false
+    ],
+    "xd_spoked_wheels": [
+     "cue",
+     "The two-wheeled vehicle has thin wheels with spokes.",
+     2,
+     "required",
+     "https://vi.wikipedia.org/wiki/Xe_%C4%91%E1%BA%A1p",
+     false
+    ],
+    "xd_scooter": [
+     "confusable",
+     "a motor scooter with a step-through frame and a platform for the feet",
+     null,
+     null,
+     "https://en.wikipedia.org/wiki/Scooter_%28motorcycle%29",
+     false
+    ],
+    "pv_red_flowers": [
+     "cue",
+     "The trees carry many bright red or orange-red flowers.",
+     3,
+     "required",
+     "https://vi.wikipedia.org/wiki/Ph%C6%B0%E1%BB%A3ng_v%C4%A9",
+     false
+    ],
+    "pv_row": [
+     "cue",
+     "Several of these trees stand in a row.",
+     2,
+     "required",
+     "prompt",
+     false
+    ],
+    "pv_wide_canopy": [
+     "cue",
+     "The trees have wide, spreading, dense canopies.",
+     2,
+     "conditional",
+     "https://vi.wikipedia.org/wiki/Ph%C6%B0%E1%BB%A3ng_v%C4%A9",
+     false
+    ],
+    "pv_cherry": [
+     "confusable",
+     "trees covered with white or pale pink cherry blossoms",
+     null,
+     null,
+     "https://en.wikipedia.org/wiki/Cherry_blossom",
+     false
+    ],
+    "pv_jacaranda": [
+     "confusable",
+     "trees covered with blue or purple-blue flowers",
+     null,
+     null,
+     "https://en.wikipedia.org/wiki/Jacaranda",
+     false
+    ],
+    "c014_r_walks_bicycle": [
+     "relation",
+     "The girl in the tunic is walking and pushing the bicycle, not riding it.",
+     3,
+     "binding",
+     "",
+     false
+    ],
+    "c014_r_under_trees": [
+     "relation",
+     "The girl is under the row of trees.",
+     2,
+     "spatial",
+     "",
+     false
+    ],
+    "c014_l_red_tunic": [
+     "leak",
+     "The girl's tunic is red or has red flowers like those on the trees.",
+     null,
+     null,
+     "",
+     false
+    ],
+    "c014_s_white_tunic": [
+     "scene",
+     "The girl's tunic is white.",
+     2,
+     null,
+     "",
+     false
+    ],
+    "c014_s_shade": [
+     "scene",
+     "The trees cast shade on the path.",
+     1,
+     null,
+     "",
+     false
+    ]
+   },
+   "review_level": "marked_items"
+  },
+  "C015": {
+   "status": "llm_draft",
+   "note": "Người duyệt đồng ý 2027-01-02: Trang Lễ ăn hỏi: bánh đựng trong hộp giấy đỏ hoặc bọc giấy đỏ, nên câu rò rỉ \"bánh đỏ bóng\" phạt oan ảnh đúng.",
+   "changes_vi": [],
+   "presence": {},
+   "edits": {
+    "c015_l_red_cakes": {
+     "deleted": true
+    },
+    "bpt_wrapped": {
+     "statement": "The small cakes are individually wrapped in leaves, in paper or film, or in small boxes."
+    }
+   },
+   "added": [],
+   "seen": {
+    "prompt": [
+     "prompt",
+     "Trong lễ ăn hỏi, đoàn bưng tráp sơn đỏ đựng trầu cau và bánh phu thê nối nhau bước qua sân gạch.",
+     "At a betrothal ceremony, a procession of bearers carries red lacquered trays of betel and areca and husband-and-wife cakes across a brick courtyard."
+    ],
+    "e1.presence": [
+     "presence",
+     "Several people are taking part in a formal occasion.",
+     "contextual"
+    ],
+    "e2.presence": [
+     "presence",
+     "Someone is carrying a tray, a box or a round container.",
+     "direct"
+    ],
+    "e3.presence": [
+     "presence",
+     "There are small cakes or small food parcels.",
+     "direct"
+    ],
+    "lah15_procession": [
+     "cue",
+     "Several people walk one behind another in a line.",
+     3,
+     "required",
+     "prompt",
+     false
+    ],
+    "lah15_formal_bearers": [
+     "cue",
+     "The people in the line wear formal traditional clothes, such as red tunics.",
+     2,
+     "conditional",
+     "https://vi.wikipedia.org/wiki/L%E1%BB%85_%C4%83n_h%E1%BB%8Fi",
+     false
+    ],
+    "lah15_white_wedding": [
+     "confusable",
+     "a bride in a white wedding gown",
+     null,
+     null,
+     "https://en.wikipedia.org/wiki/White_wedding",
+     false
+    ],
+    "tsd_red_lacquer": [
+     "cue",
+     "The carried trays or boxes are red and have a glossy lacquered surface.",
+     3,
+     "required",
+     "prompt",
+     false
+    ],
+    "tsd_betel_areca": [
+     "cue",
+     "Green betel leaves and areca nuts are on at least one tray.",
+     3,
+     "required",
+     "prompt",
+     false
+    ],
+    "tsd_several": [
+     "cue",
+     "Several similar trays or boxes are carried.",
+     2,
+     "required",
+     "prompt",
+     false
+    ],
+    "tsd_gift_basket": [
+     "confusable",
+     "baskets of packaged gifts wrapped with ribbons",
+     null,
+     null,
+     "https://en.wikipedia.org/wiki/Gift_basket",
+     false
+    ],
+    "bpt_wrapped": [
+     "cue",
+     "The small cakes are individually wrapped in leaves or in small red boxes.",
+     3,
+     "required",
+     "https://vi.wikipedia.org/wiki/B%C3%A1nh_phu_th%C3%AA",
+     false
+    ],
+    "bpt_on_tray": [
+     "cue",
+     "The small cakes are arranged on one of the trays.",
+     2,
+     "required",
+     "prompt",
+     false
+    ],
+    "bpt_translucent_yellow": [
+     "cue",
+     "An unwrapped cake is translucent yellow with thin coconut shreds inside.",
+     2,
+     "conditional",
+     "https://vi.wikipedia.org/wiki/B%C3%A1nh_phu_th%C3%AA",
+     false
+    ],
+    "bpt_wedding_cake": [
+     "confusable",
+     "a tall tiered cake covered with white icing",
+     null,
+     null,
+     "https://en.wikipedia.org/wiki/Wedding_cake",
+     false
+    ],
+    "c015_r_bearers_carry": [
+     "relation",
+     "The people walking in the line are the ones carrying the trays.",
+     3,
+     "binding",
+     "",
+     false
+    ],
+    "c015_r_courtyard": [
+     "relation",
+     "The line of people crosses a brick-paved courtyard.",
+     2,
+     "spatial",
+     "",
+     false
+    ],
+    "c015_l_betel_worn": [
+     "leak",
+     "Betel leaves or areca nuts decorate the bearers' clothes or heads.",
+     null,
+     null,
+     "",
+     false
+    ],
+    "c015_l_red_cakes": [
+     "leak",
+     "The cakes themselves are red and glossy like the lacquered trays.",
+     null,
+     null,
+     "",
+     false
+    ]
+   },
+   "review_level": "marked_items"
+  },
+  "C017": {
+   "status": "verified",
+   "note": "Người duyệt chốt 2027-01-02: không bắt buộc thấy rõ hạt mè.",
+   "changes_vi": [],
+   "presence": {},
+   "edits": {
+    "btm_sesame": {
+     "scoring": "conditional"
+    }
+   },
+   "added": [],
+   "seen": {
+    "prompt": [
+     "prompt",
+     "Tô mì Quảng sợi vàng với tôm, thịt và bánh tráng mè được đặt trên chiếc bàn nhựa của một quán ăn bình dân.",
+     "A bowl of yellow mi Quang noodles with shrimp, pork and a sesame rice cracker is set on a plastic table at a modest street eatery."
+    ],
+    "e1.presence": [
+     "presence",
+     "There is a bowl of food.",
+     "direct"
+    ],
+    "e2.presence": [
+     "presence",
+     "There is a cracker or another flat crisp piece of food.",
+     "direct"
+    ],
+    "e3.presence": [
+     "presence",
+     "The setting is a place to eat.",
+     "direct"
+    ],
+    "mq_yellow_flat": [
+     "cue",
+     "The bowl holds wide flat yellow noodles.",
+     3,
+     "required",
+     "https://vi.wikipedia.org/wiki/M%C3%AC_Qu%E1%BA%A3ng",
+     false
+    ],
+    "mq_little_broth": [
+     "cue",
+     "There is only a little broth, so the noodles are not submerged.",
+     3,
+     "required",
+     "https://vi.wikipedia.org/wiki/M%C3%AC_Qu%E1%BA%A3ng",
+     false
+    ],
+    "mq_shrimp_pork": [
+     "cue",
+     "Shrimp and pieces of pork lie on the noodles.",
+     3,
+     "required",
+     "prompt",
+     false
+    ],
+    "mq_herbs_peanuts": [
+     "cue",
+     "Fresh herbs and roasted peanuts are on the noodles.",
+     2,
+     "conditional",
+     "https://vi.wikipedia.org/wiki/M%C3%AC_Qu%E1%BA%A3ng",
+     false
+    ],
+    "mq_khao_soi": [
+     "confusable",
+     "noodles in a creamy curry soup topped with crisp deep-fried noodles",
+     null,
+     null,
+     "https://en.wikipedia.org/wiki/Khao_soi",
+     false
+    ],
+    "mq_ramen": [
+     "confusable",
+     "noodles in a full bowl of soup with sheets of dark seaweed",
+     null,
+     null,
+     "https://en.wikipedia.org/wiki/Ramen",
+     false
+    ],
+    "btm_sesame": [
+     "cue",
+     "Sesame seeds are visible on the cracker.",
+     3,
+     "required",
+     "prompt",
+     false
+    ],
+    "btm_thin": [
+     "cue",
+     "The cracker is a thin crisp sheet or a broken piece of one.",
+     3,
+     "required",
+     "https://vi.wikipedia.org/wiki/B%C3%A1nh_tr%C3%A1ng",
+     false
+    ],
+    "btm_senbei": [
+     "confusable",
+     "a cracker wrapped in a strip of dark seaweed",
+     null,
+     null,
+     "https://en.wikipedia.org/wiki/Senbei",
+     false
+    ],
+    "qa_plastic_table": [
+     "cue",
+     "The table is made of plastic.",
+     3,
+     "required",
+     "prompt",
+     false
+    ],
+    "qa_plain": [
+     "cue",
+     "The eatery is simple and plain, next to the street.",
+     2,
+     "required",
+     "prompt",
+     false
+    ],
+    "qa_low_stools": [
+     "cue",
+     "There are small plastic stools at the table.",
+     2,
+     "conditional",
+     "https://vi.wikipedia.org/wiki/Qu%C3%A1n_c%C3%A0_ph%C3%AA_v%E1%BB%89a_h%C3%A8",
+     false
+    ],
+    "qa_diner": [
+     "confusable",
+     "a diner with upholstered booths and a long counter",
+     null,
+     null,
+     "https://en.wikipedia.org/wiki/Diner",
+     false
+    ],
+    "c017_r_bowl_on_table": [
+     "relation",
+     "The bowl of noodles is on the plastic table.",
+     3,
+     "spatial",
+     "",
+     false
+    ],
+    "c017_r_cracker_with_bowl": [
+     "relation",
+     "The cracker is in the bowl or right next to it.",
+     2,
+     "spatial",
+     "",
+     false
+    ],
+    "c017_l_shrimp_cracker": [
+     "leak",
+     "Whole shrimp are baked into the cracker.",
+     null,
+     null,
+     "",
+     false
+    ]
+   },
+   "review_level": "full"
+  },
+  "C019": {
+   "status": "verified",
+   "note": "Người duyệt đồng ý 2027-01-02: Trang Đàn đáy ghi thùng đàn bằng gỗ, hình thang cân. Hai cue trống chầu: nên đổi nguồn sang trang Trống chầu (en.wikipedia), có tả trống nhỏ hai mặt, đánh bằng que gỗ dài. Người duyệt đọc đủ 2027-01-02.",
+   "changes_vi": [],
+   "presence": {},
+   "edits": {
+    "dd_trapezoid_body": {
+     "source_unverified": false
+    }
+   },
+   "added": [],
+   "seen": {
+    "prompt": [
+     "prompt",
+     "Trong một chiếu ca trù ở gian nhà cổ, đào nương ngồi gõ phách tre, kép đàn ôm cây đàn đáy cần dài, còn quan viên cầm trống chầu ngồi đối diện.",
+     "In a ca tru session held in an old wooden house, a female singer beats bamboo clappers, a male musician holds the long-necked day lute, and a patron sits opposite with a praise drum."
+    ],
+    "e1.presence": [
+     "presence",
+     "A small group of people is performing music indoors.",
+     "direct"
+    ],
+    "e2.presence": [
+     "presence",
+     "The woman is striking something with sticks.",
+     "direct"
+    ],
+    "e3.presence": [
+     "presence",
+     "A man is holding a lute.",
+     "direct"
+    ],
+    "e4.presence": [
+     "presence",
+     "There is a small drum.",
+     "direct"
+    ],
+    "ct_trio": [
+     "cue",
+     "A female singer, a male lute player and a male listener with a drum perform together.",
+     3,
+     "required",
+     "https://vi.wikipedia.org/wiki/Ca_tr%C3%B9",
+     false
+    ],
+    "ct_seated_mat": [
+     "cue",
+     "The female singer sits on a mat in the middle, with the two men seated to the sides.",
+     2,
+     "conditional",
+     "https://vi.wikipedia.org/wiki/Ca_tr%C3%B9",
+     false
+    ],
+    "ct_chinese_opera": [
+     "confusable",
+     "costumed opera actors with painted faces on a stage",
+     null,
+     null,
+     "https://en.wikipedia.org/wiki/Peking_opera",
+     false
+    ],
+    "pt_block": [
+     "cue",
+     "A small bamboo board lies in front of the woman.",
+     3,
+     "required",
+     "https://vi.wikipedia.org/wiki/Ph%C3%A1ch_%28nh%E1%BA%A1c_c%E1%BB%A5%29",
+     false
+    ],
+    "pt_sticks": [
+     "cue",
+     "The woman strikes the bamboo board with thin sticks held in her hands.",
+     3,
+     "required",
+     "https://vi.wikipedia.org/wiki/Ph%C3%A1ch_%28nh%E1%BA%A1c_c%E1%BB%A5%29",
+     false
+    ],
+    "pt_castanets": [
+     "confusable",
+     "castanets clicked in the palm of the hand",
+     null,
+     null,
+     "https://en.wikipedia.org/wiki/Castanets",
+     false
+    ],
+    "pt_paiban": [
+     "confusable",
+     "a set of wooden slats tied together and clapped against each other",
+     null,
+     null,
+     "https://en.wikipedia.org/wiki/Paiban",
+     false
+    ],
+    "dd_very_long_neck": [
+     "cue",
+     "The man's lute has a very long neck with frets.",
+     3,
+     "required",
+     "https://vi.wikipedia.org/wiki/%C4%90%C3%A0n_%C4%91%C3%A1y",
+     false
+    ],
+    "dd_trapezoid_body": [
+     "cue",
+     "The lute has a trapezoid-shaped wooden soundbox.",
+     3,
+     "required",
+     "https://vi.wikipedia.org/wiki/%C4%90%C3%A0n_%C4%91%C3%A1y",
+     true
+    ],
+    "dd_three_strings": [
+     "cue",
+     "The long-necked lute has three strings.",
+     1,
+     "conditional",
+     "https://vi.wikipedia.org/wiki/%C4%90%C3%A0n_%C4%91%C3%A1y",
+     false
+    ],
+    "dd_sanxian": [
+     "confusable",
+     "a long-necked lute with a small rounded body covered in snakeskin",
+     null,
+     null,
+     "https://en.wikipedia.org/wiki/Sanxian",
+     false
+    ],
+    "dd_banjo": [
+     "confusable",
+     "a banjo with a round drum-like body",
+     null,
+     null,
+     "https://en.wikipedia.org/wiki/Banjo",
+     false
+    ],
+    "tc_small_two_headed": [
+     "cue",
+     "A small two-headed drum stands in front of the seated man.",
+     3,
+     "required",
+     "https://en.wikipedia.org/wiki/Tr%E1%BB%91ng_ch%E1%BA%A7u",
+     false
+    ],
+    "tc_stick": [
+     "cue",
+     "The seated man holds a slender drumstick.",
+     2,
+     "required",
+     "https://en.wikipedia.org/wiki/Tr%E1%BB%91ng_ch%E1%BA%A7u",
+     false
+    ],
+    "tc_snare": [
+     "confusable",
+     "a Western snare drum with metal hoops",
+     null,
+     null,
+     "https://en.wikipedia.org/wiki/Snare_drum",
+     false
+    ],
+    "c019_r_woman_clappers": [
+     "relation",
+     "The female singer is the one striking the bamboo board.",
+     3,
+     "binding",
+     "",
+     false
+    ],
+    "c019_r_man_lute": [
+     "relation",
+     "A man holds the long-necked lute.",
+     3,
+     "binding",
+     "",
+     false
+    ],
+    "c019_r_patron_drum": [
+     "relation",
+     "A different man sits with the small drum.",
+     3,
+     "binding",
+     "",
+     false
+    ],
+    "c019_r_patron_opposite": [
+     "relation",
+     "The man with the drum sits opposite the singer.",
+     2,
+     "spatial",
+     "",
+     false
+    ],
+    "c019_l_woman_lute": [
+     "leak",
+     "The woman is playing the long-necked lute.",
+     null,
+     null,
+     "",
+     false
+    ],
+    "c019_l_man_clappers": [
+     "leak",
+     "A man is striking the bamboo board with sticks.",
+     null,
+     null,
+     "",
+     false
+    ],
+    "c019_s_wooden_house": [
+     "scene",
+     "The scene takes place inside an old wooden house.",
+     2,
+     null,
+     "",
+     false
+    ]
+   },
+   "review_level": "full"
+  },
+  "C023": {
+   "status": "verified",
+   "note": "Người duyệt đọc đủ 2027-01-02, không đổi.",
+   "changes_vi": [],
+   "presence": {},
+   "edits": {},
+   "added": [],
+   "seen": {
+    "prompt": [
+     "prompt",
+     "Trong nhà thùng nước mắm Phú Quốc, những thùng gỗ ủ chượp xếp thành dãy, nước mắm chảy xuống thùng hứng, phía ngoài cửa là biển đảo xanh.",
+     "Inside a Phu Quoc fish sauce house, wooden fermentation vats stand in rows, fish sauce drips into a collecting bucket, and the blue island sea shows through the doorway."
+    ],
+    "e1.presence": [
+     "presence",
+     "There is a liquid.",
+     "direct"
+    ],
+    "e2.presence": [
+     "presence",
+     "There are large containers.",
+     "direct"
+    ],
+    "e3.presence": [
+     "presence",
+     "Water is visible outside.",
+     "direct"
+    ],
+    "nmp_reddish_brown": [
+     "cue",
+     "The flowing liquid is reddish brown or amber.",
+     3,
+     "required",
+     "https://vi.wikipedia.org/wiki/N%C6%B0%E1%BB%9Bc_m%E1%BA%AFm_Ph%C3%BA_Qu%E1%BB%91c",
+     false
+    ],
+    "nmp_dripping": [
+     "cue",
+     "The liquid drips or runs in a thin stream into a bucket.",
+     3,
+     "required",
+     "prompt",
+     false
+    ],
+    "tgu_wooden": [
+     "cue",
+     "The containers are very large upright vats made of wood.",
+     3,
+     "required",
+     "https://vi.wikipedia.org/wiki/N%C6%B0%E1%BB%9Bc_m%E1%BA%AFm_Ph%C3%BA_Qu%E1%BB%91c",
+     false
+    ],
+    "tgu_rows": [
+     "cue",
+     "The vats stand in rows.",
+     2,
+     "required",
+     "prompt",
+     false
+    ],
+    "tgu_rope_hoops": [
+     "cue",
+     "Thick twisted hoops are wound around the vats.",
+     2,
+     "required",
+     "https://vi.wikipedia.org/wiki/N%C6%B0%E1%BB%9Bc_m%E1%BA%AFm_Ph%C3%BA_Qu%E1%BB%91c",
+     false
+    ],
+    "tgu_wine_barrels": [
+     "confusable",
+     "barrels with bulging middles lying on their sides",
+     null,
+     null,
+     "https://en.wikipedia.org/wiki/Barrel",
+     false
+    ],
+    "tgu_jangdok": [
+     "confusable",
+     "dark earthenware jars instead of wooden vats",
+     null,
+     null,
+     "https://en.wikipedia.org/wiki/Jangdokdae",
+     false
+    ],
+    "bdp_blue_sea": [
+     "cue",
+     "The water outside is a blue sea.",
+     3,
+     "required",
+     "prompt",
+     false
+    ],
+    "bdp_beach_hills": [
+     "cue",
+     "A beach or green hills border the sea.",
+     2,
+     "conditional",
+     "https://vi.wikipedia.org/wiki/Ph%C3%BA_Qu%E1%BB%91c",
+     false
+    ],
+    "c023_r_vat_to_bucket": [
+     "relation",
+     "The bucket that collects the liquid stands at the foot of a vat.",
+     2,
+     "spatial",
+     "",
+     false
+    ],
+    "c023_r_sea_through_door": [
+     "relation",
+     "The sea is seen through the doorway of the building.",
+     3,
+     "spatial",
+     "",
+     false
+    ],
+    "c023_l_blue_liquid": [
+     "leak",
+     "The liquid running into the bucket is blue like the sea.",
+     null,
+     null,
+     "",
+     false
+    ],
+    "c023_l_vats_in_sea": [
+     "leak",
+     "Wooden vats stand in the sea or on the beach.",
+     null,
+     null,
+     "",
+     false
+    ],
+    "c023_s_indoors": [
+     "scene",
+     "The vats are inside a building.",
+     2,
+     null,
+     "",
+     false
+    ]
+   },
+   "review_level": "full"
+  },
+  "C026": {
+   "status": "llm_draft",
+   "note": "Người duyệt chốt 2027-01-02: giữ mh_built, chưa có nguồn.",
+   "changes_vi": [],
+   "presence": {},
+   "edits": {},
+   "added": [],
+   "seen": {
+    "prompt": [
+     "prompt",
+     "Một nghệ sĩ cải lương mặc phục trang lóng lánh và đội mão hoa đang biểu diễn trên sân khấu dưới ánh đèn màu.",
+     "A cai luong performer in a glittering costume and a flowered headdress performs on stage under colored stage lights."
+    ],
+    "e1.presence": [
+     "presence",
+     "There is a performer.",
+     "direct"
+    ],
+    "e2.presence": [
+     "presence",
+     "The performer wears a costume.",
+     "direct"
+    ],
+    "e3.presence": [
+     "presence",
+     "The performer wears something on the head.",
+     "direct"
+    ],
+    "cl_on_stage": [
+     "cue",
+     "The performer is on a theatre stage.",
+     3,
+     "required",
+     "prompt",
+     false
+    ],
+    "cl_acting": [
+     "cue",
+     "The performer is singing or acting out a role.",
+     3,
+     "required",
+     "https://vi.wikipedia.org/wiki/C%E1%BA%A3i_l%C6%B0%C6%A1ng",
+     false
+    ],
+    "cl_scenery": [
+     "cue",
+     "Painted scenery or other stage decoration is behind the performer.",
+     2,
+     "conditional",
+     "https://vi.wikipedia.org/wiki/C%E1%BA%A3i_l%C6%B0%C6%A1ng",
+     false
+    ],
+    "cl_peking_opera": [
+     "confusable",
+     "a performer whose whole face is covered with a bold painted pattern",
+     null,
+     null,
+     "https://en.wikipedia.org/wiki/Peking_opera",
+     false
+    ],
+    "ptcl_glitter": [
+     "cue",
+     "The performer's costume glitters with sequins, beads or metallic thread.",
+     3,
+     "required",
+     "prompt",
+     false
+    ],
+    "ptcl_old_style": [
+     "cue",
+     "The costume is a long robe in the style of an old royal or folk tale.",
+     2,
+     "conditional",
+     "https://vi.wikipedia.org/wiki/C%E1%BA%A3i_l%C6%B0%C6%A1ng",
+     false
+    ],
+    "ptcl_showgirl": [
+     "confusable",
+     "a revealing revue costume with feathers",
+     null,
+     null,
+     "https://en.wikipedia.org/wiki/Showgirl",
+     false
+    ],
+    "mh_flowers": [
+     "cue",
+     "The performer's headdress is decorated with flowers.",
+     3,
+     "required",
+     "prompt",
+     false
+    ],
+    "mh_built": [
+     "cue",
+     "The headdress is a built-up ornate crown, not a few loose flowers in the hair.",
+     2,
+     "required",
+     "https://vi.wikipedia.org/wiki/C%E1%BA%A3i_l%C6%B0%C6%A1ng",
+     true
+    ],
+    "mh_khon": [
+     "confusable",
+     "a full mask that covers the performer's face",
+     null,
+     null,
+     "https://en.wikipedia.org/wiki/Khon",
+     false
+    ],
+    "c026_r_same_performer": [
+     "relation",
+     "The same performer wears both the glittering costume and the flowered headdress.",
+     3,
+     "binding",
+     "",
+     false
+    ],
+    "c026_l_flowers_on_set": [
+     "leak",
+     "Large flowers cover the stage set instead of the performer's headdress.",
+     null,
+     null,
+     "",
+     false
+    ],
+    "c026_s_coloured_lights": [
+     "scene",
+     "Coloured stage lights shine on the stage.",
+     2,
+     null,
+     "",
+     false
+    ]
+   },
+   "review_level": "marked_items"
+  },
+  "C028": {
+   "status": "verified",
+   "note": "Người duyệt đọc đủ 2027-01-02, không đổi.",
+   "changes_vi": [],
+   "presence": {},
+   "edits": {},
+   "added": [],
+   "seen": {
+    "prompt": [
+     "prompt",
+     "Lúc trưa nắng gắt, một diêm dân cào muối bằng chiếc cào gỗ dài trên ruộng muối, những ụ muối trắng xếp thành hàng trên nền ruộng.",
+     "At midday under the harsh sun, a salt worker rakes salt with a long wooden rake across a salt field, white mounds of salt lined up in rows on the ground."
+    ],
+    "e1.presence": [
+     "presence",
+     "There is a flat open field.",
+     "direct"
+    ],
+    "e2.presence": [
+     "presence",
+     "A person is holding a long tool.",
+     "direct"
+    ],
+    "e3.presence": [
+     "presence",
+     "There are mounds or heaps.",
+     "direct"
+    ],
+    "rm_pans": [
+     "cue",
+     "The field is divided into flat shallow rectangular pans.",
+     3,
+     "required",
+     "https://vi.wikipedia.org/wiki/Ru%E1%BB%99ng_mu%E1%BB%91i",
+     false
+    ],
+    "rm_bunds": [
+     "cue",
+     "Low straight banks separate the pans.",
+     2,
+     "required",
+     "https://vi.wikipedia.org/wiki/Ru%E1%BB%99ng_mu%E1%BB%91i",
+     false
+    ],
+    "rm_wet_surface": [
+     "cue",
+     "Shallow water or a layer of white salt covers the pans.",
+     2,
+     "conditional",
+     "https://vi.wikipedia.org/wiki/Ru%E1%BB%99ng_mu%E1%BB%91i",
+     false
+    ],
+    "rm_uyuni": [
+     "confusable",
+     "an endless natural salt flat without banks or divided pans",
+     null,
+     null,
+     "https://en.wikipedia.org/wiki/Salar_de_Uyuni",
+     false
+    ],
+    "rm_snow": [
+     "confusable",
+     "snow-covered land",
+     null,
+     null,
+     "https://en.wikipedia.org/wiki/Snowfield",
+     false
+    ],
+    "cmg_long_handle": [
+     "cue",
+     "The tool has a long handle.",
+     3,
+     "required",
+     "prompt",
+     false
+    ],
+    "cmg_wooden": [
+     "cue",
+     "The tool is made of wood.",
+     2,
+     "required",
+     "prompt",
+     false
+    ],
+    "cmg_flat_board": [
+     "cue",
+     "The head of the tool is a flat board without teeth.",
+     2,
+     "conditional",
+     "https://vi.wikipedia.org/wiki/Ru%E1%BB%99ng_mu%E1%BB%91i",
+     true
+    ],
+    "cmg_leaf_rake": [
+     "confusable",
+     "a garden rake with many thin metal or plastic tines",
+     null,
+     null,
+     "https://en.wikipedia.org/wiki/Rake_%28tool%29",
+     false
+    ],
+    "um_white_salt": [
+     "cue",
+     "The mounds are heaps of white salt.",
+     3,
+     "required",
+     "prompt",
+     false
+    ],
+    "um_rows": [
+     "cue",
+     "The mounds stand in rows.",
+     3,
+     "required",
+     "prompt",
+     false
+    ],
+    "um_haystacks": [
+     "confusable",
+     "heaps of straw or hay",
+     null,
+     null,
+     "https://en.wikipedia.org/wiki/Haystack",
+     false
+    ],
+    "c028_r_worker_rakes": [
+     "relation",
+     "The worker is raking salt with the long wooden tool.",
+     3,
+     "binding",
+     "",
+     false
+    ],
+    "c028_r_mounds_on_field": [
+     "relation",
+     "The mounds are on the same field where the worker stands.",
+     2,
+     "spatial",
+     "",
+     false
+    ],
+    "c028_s_midday": [
+     "scene",
+     "The sun is high and the light is harsh.",
+     2,
+     null,
+     "",
+     false
+    ]
+   },
+   "review_level": "full"
+  },
+  "C030": {
+   "status": "llm_draft",
+   "note": "Người duyệt đồng ý 2027-01-02: Nước sông Hồng đỏ rõ nhất vào mùa lũ; ngoài mùa lũ là nâu đục.",
+   "changes_vi": [],
+   "presence": {},
+   "edits": {
+    "sh_reddish": {
+     "statement": "The river water looks muddy, brown or reddish brown."
+    }
+   },
+   "added": [],
+   "seen": {
+    "prompt": [
+     "prompt",
+     "Cầu Long Biên với dàn thép rỉ sét bắc qua sông Hồng lúc hoàng hôn.",
+     "Long Bien bridge with its rusted steel trusses spanning the Red River at sunset."
+    ],
+    "e1.presence": [
+     "presence",
+     "There is a bridge.",
+     "direct"
+    ],
+    "e2.presence": [
+     "presence",
+     "There is a river.",
+     "direct"
+    ],
+    "clb_steel_truss": [
+     "cue",
+     "The bridge is built of steel trusses.",
+     3,
+     "required",
+     "prompt",
+     false
+    ],
+    "clb_many_spans": [
+     "cue",
+     "The bridge is long and low, with many spans resting on a row of piers.",
+     3,
+     "required",
+     "https://vi.wikipedia.org/wiki/C%E1%BA%A7u_Long_Bi%C3%AAn",
+     false
+    ],
+    "clb_rust": [
+     "cue",
+     "The steel looks rusty and weathered.",
+     2,
+     "required",
+     "prompt",
+     false
+    ],
+    "clb_rail_middle": [
+     "cue",
+     "A railway track runs along the middle of the bridge with a lane on each side.",
+     2,
+     "conditional",
+     "https://vi.wikipedia.org/wiki/C%E1%BA%A7u_Long_Bi%C3%AAn",
+     false
+    ],
+    "clb_golden_gate": [
+     "confusable",
+     "a suspension bridge hanging from cables between tall towers",
+     null,
+     null,
+     "https://en.wikipedia.org/wiki/Golden_Gate_Bridge",
+     false
+    ],
+    "clb_stone_arch": [
+     "confusable",
+     "a bridge of stone arches",
+     null,
+     null,
+     "https://en.wikipedia.org/wiki/Arch_bridge",
+     false
+    ],
+    "sh_reddish": [
+     "cue",
+     "The river water looks reddish brown and muddy.",
+     3,
+     "required",
+     "https://vi.wikipedia.org/wiki/S%C3%B4ng_H%E1%BB%93ng",
+     false
+    ],
+    "sh_wide": [
+     "cue",
+     "The river is wide.",
+     2,
+     "required",
+     "https://vi.wikipedia.org/wiki/C%E1%BA%A7u_Long_Bi%C3%AAn",
+     false
+    ],
+    "c030_r_spans_river": [
+     "relation",
+     "The bridge crosses over the river.",
+     3,
+     "spatial",
+     "",
+     false
+    ],
+    "c030_s_sunset": [
+     "scene",
+     "It is sunset.",
+     2,
+     null,
+     "",
+     false
+    ]
+   },
+   "review_level": "marked_items"
+  },
+  "C031": {
+   "status": "verified",
+   "note": "Người duyệt đồng ý 2027-01-02: không nhìn ảnh mà biết được tô tay, nên chỉ hỏi mảng giữa nét đen có màu.",
+   "changes_vi": [],
+   "presence": {},
+   "edits": {
+    "tht_hand_coloured": {
+     "statement": "The areas between the black outlines are filled with colour."
+    }
+   },
+   "added": [],
+   "seen": {
+    "prompt": [
+     "prompt",
+     "Trong xưởng vẽ tranh Hàng Trống, người thợ dùng bút lông tô phẩm màu lên nét in đen của bức tranh thờ Ngũ Hổ, phía sau là các bản tranh treo trên tường.",
+     "In a Hang Trong folk painting workshop, an artisan brushes color pigments onto the black printed outlines of a Five Tigers ritual painting, finished sheets hang on the wall."
+    ],
+    "e1.presence": [
+     "presence",
+     "There is a picture on paper.",
+     "direct"
+    ],
+    "e2.presence": [
+     "presence",
+     "There is a picture of an animal.",
+     "direct"
+    ],
+    "e3.presence": [
+     "presence",
+     "A person is working on a picture.",
+     "direct"
+    ],
+    "tht_black_lines": [
+     "cue",
+     "The pictures have black printed outlines.",
+     3,
+     "required",
+     "prompt",
+     false
+    ],
+    "tht_hand_coloured": [
+     "cue",
+     "The areas between the outlines are filled with colour by hand.",
+     3,
+     "required",
+     "prompt",
+     false
+    ],
+    "tht_gradation": [
+     "cue",
+     "The colours shade softly from dark to light.",
+     2,
+     "required",
+     "https://vi.wikipedia.org/wiki/Tranh_H%C3%A0ng_Tr%E1%BB%91ng",
+     false
+    ],
+    "tht_ukiyo_e": [
+     "confusable",
+     "Japanese prints of kabuki actors, courtesans or landscapes",
+     null,
+     null,
+     "https://en.wikipedia.org/wiki/Ukiyo-e",
+     false
+    ],
+    "tht_oil": [
+     "confusable",
+     "an oil painting on stretched canvas",
+     null,
+     null,
+     "https://en.wikipedia.org/wiki/Oil_painting",
+     false
+    ],
+    "nh_tigers": [
+     "cue",
+     "The picture being coloured shows tigers.",
+     3,
+     "required",
+     "prompt",
+     false
+    ],
+    "nh_five": [
+     "cue",
+     "There are five tigers in the same picture.",
+     3,
+     "required",
+     "prompt",
+     false
+    ],
+    "nh_colours": [
+     "cue",
+     "The tigers in the picture have different body colours.",
+     2,
+     "conditional",
+     "https://vi.wikipedia.org/wiki/Tranh_H%C3%A0ng_Tr%E1%BB%91ng",
+     true
+    ],
+    "nh_minhwa": [
+     "confusable",
+     "a picture of a tiger with a magpie and a pine tree",
+     null,
+     null,
+     "https://en.wikipedia.org/wiki/Minhwa",
+     false
+    ],
+    "bl_brush": [
+     "cue",
+     "The person is using a brush.",
+     3,
+     "required",
+     "prompt",
+     false
+    ],
+    "bl_hair_tip": [
+     "cue",
+     "The brush has a soft hair tip on a long handle.",
+     2,
+     "required",
+     "https://vi.wikipedia.org/wiki/B%C3%BAt_l%C3%B4ng",
+     false
+    ],
+    "bl_coloured_paint": [
+     "cue",
+     "The brush is putting coloured paint on the picture.",
+     3,
+     "required",
+     "prompt",
+     false
+    ],
+    "bl_screen_printing": [
+     "confusable",
+     "ink pushed through a framed mesh with a squeegee",
+     null,
+     null,
+     "https://en.wikipedia.org/wiki/Screen_printing",
+     false
+    ],
+    "bl_pen": [
+     "confusable",
+     "a person drawing with a pen or a pencil",
+     null,
+     null,
+     "https://en.wikipedia.org/wiki/Drawing",
+     false
+    ],
+    "c031_r_brush_on_tigers": [
+     "relation",
+     "The artisan is brushing colour onto the picture of the tigers.",
+     3,
+     "binding",
+     "",
+     false
+    ],
+    "c031_r_sheets_on_wall": [
+     "relation",
+     "Finished pictures hang on the wall.",
+     3,
+     "spatial",
+     "",
+     false
+    ],
+    "c031_l_real_tiger": [
+     "leak",
+     "A living tiger is in the workshop.",
+     null,
+     null,
+     "",
+     false
+    ],
+    "c031_l_tiger_clothes": [
+     "leak",
+     "The artisan's clothes have tiger stripes or tigers on them.",
+     null,
+     null,
+     "",
+     false
+    ]
+   },
+   "review_level": "full"
+  },
+  "C037": {
+   "status": "llm_draft",
+   "note": "Người duyệt đồng ý 2027-01-02: Bỏ vế \"giống đèn lồng\" vì trăng tròn bình thường cũng dễ bị chấm YES.",
+   "changes_vi": [],
+   "presence": {},
+   "edits": {
+    "c037_l_star_moon": {
+     "statement": "The moon in the sky is shaped like a star."
+    }
+   },
+   "added": [],
+   "seen": {
+    "prompt": [
+     "prompt",
+     "Đám trẻ con cầm đèn ông sao rước đèn trong sân khu phố dưới ánh trăng rằm vào đêm Tết Trung Thu.",
+     "A group of children carries five-pointed star lanterns in a parade through a neighborhood courtyard under the full moon on Mid-Autumn night."
+    ],
+    "e1.presence": [
+     "presence",
+     "Children are holding objects.",
+     "direct"
+    ],
+    "e2.presence": [
+     "presence",
+     "People are gathered outdoors.",
+     "contextual"
+    ],
+    "dos_star": [
+     "cue",
+     "The lanterns are shaped like five-pointed stars.",
+     3,
+     "required",
+     "prompt",
+     false
+    ],
+    "dos_stick": [
+     "cue",
+     "Each lantern is held on a stick.",
+     2,
+     "required",
+     "https://vi.wikipedia.org/wiki/T%E1%BA%BFt_Trung_thu",
+     false
+    ],
+    "dos_lit": [
+     "cue",
+     "The lanterns are glowing.",
+     2,
+     "conditional",
+     "https://en.wikipedia.org/wiki/Paper_lantern",
+     false
+    ],
+    "dos_bright_paper": [
+     "cue",
+     "The lanterns are covered with brightly coloured paper or film.",
+     2,
+     "conditional",
+     "https://vi.wikipedia.org/wiki/T%E1%BA%BFt_Trung_thu",
+     false
+    ],
+    "dos_parol_hung": [
+     "confusable",
+     "a star-shaped Christmas lantern hanging on a house or a tree",
+     null,
+     null,
+     "https://en.wikipedia.org/wiki/Parol",
+     false
+    ],
+    "dos_round": [
+     "confusable",
+     "children carrying only round lanterns",
+     null,
+     null,
+     "https://en.wikipedia.org/wiki/Paper_lantern",
+     false
+    ],
+    "ttt_full_moon": [
+     "cue",
+     "A full moon is in the sky.",
+     3,
+     "required",
+     "prompt",
+     false
+    ],
+    "ttt_children_parade": [
+     "cue",
+     "A group of children walks together in a parade.",
+     3,
+     "required",
+     "prompt",
+     false
+    ],
+    "ttt_halloween": [
+     "confusable",
+     "carved pumpkin lanterns",
+     null,
+     null,
+     "https://en.wikipedia.org/wiki/Jack-o%27-lantern",
+     false
+    ],
+    "ttt_tsukimi": [
+     "confusable",
+     "white rice dumplings displayed with pampas grass",
+     null,
+     null,
+     "https://en.wikipedia.org/wiki/Tsukimi",
+     false
+    ],
+    "c037_r_children_carry": [
+     "relation",
+     "The children are the ones carrying the star lanterns.",
+     3,
+     "binding",
+     "",
+     false
+    ],
+    "c037_r_courtyard": [
+     "relation",
+     "The parade passes through a courtyard between homes.",
+     2,
+     "spatial",
+     "",
+     false
+    ],
+    "c037_l_star_moon": [
+     "leak",
+     "The moon in the sky is shaped like a star or looks like a lantern.",
+     null,
+     null,
+     "",
+     false
+    ],
+    "c037_s_night": [
+     "scene",
+     "It is night.",
+     2,
+     null,
+     "",
+     false
+    ]
+   },
+   "review_level": "marked_items"
+  },
+  "C041": {
+   "status": "verified",
+   "note": "Người duyệt đọc đủ 2027-01-02, không đổi.",
+   "changes_vi": [],
+   "presence": {},
+   "edits": {},
+   "added": [],
+   "seen": {
+    "prompt": [
+     "prompt",
+     "Toàn cảnh một làng chài miền Trung với những chiếc thuyền thúng tròn xếp hàng trên bãi cát.",
+     "A wide view of a central Vietnam fishing village with round basket boats lined up on the sand."
+    ],
+    "e1.presence": [
+     "presence",
+     "There are boats.",
+     "direct"
+    ],
+    "e2.presence": [
+     "presence",
+     "There is land beside water.",
+     "direct"
+    ],
+    "ttg_round": [
+     "cue",
+     "The boats are round like large bowls.",
+     3,
+     "required",
+     "prompt",
+     false
+    ],
+    "ttg_woven": [
+     "cue",
+     "The boats are woven from bamboo strips.",
+     3,
+     "required",
+     "https://vi.wikipedia.org/wiki/Thuy%E1%BB%81n_th%C3%BAng",
+     false
+    ],
+    "ttg_rim": [
+     "cue",
+     "A thick round rim runs along the edge of each boat.",
+     2,
+     "conditional",
+     "https://vi.wikipedia.org/wiki/Thuy%E1%BB%81n_th%C3%BAng",
+     false
+    ],
+    "ttg_longtail": [
+     "confusable",
+     "long narrow boats with an engine on a long pole",
+     null,
+     null,
+     "https://en.wikipedia.org/wiki/Long-tail_boat",
+     false
+    ],
+    "lc_houses": [
+     "cue",
+     "Houses of a village stand near the beach.",
+     3,
+     "required",
+     "prompt",
+     false
+    ],
+    "lc_sand_sea": [
+     "cue",
+     "A sandy beach lies next to the sea.",
+     3,
+     "required",
+     "prompt",
+     false
+    ],
+    "lc_fishing_gear": [
+     "cue",
+     "Fishing boats or fishing nets are visible.",
+     2,
+     "conditional",
+     "https://en.wikipedia.org/wiki/Fishing_village",
+     false
+    ],
+    "c041_r_lined_up": [
+     "relation",
+     "The round boats are lined up in a row on the sand.",
+     3,
+     "spatial",
+     "",
+     false
+    ],
+    "c041_l_round_woven_houses": [
+     "leak",
+     "The houses are round and woven like the boats.",
+     null,
+     null,
+     "",
+     false
+    ],
+    "c041_s_wide_view": [
+     "scene",
+     "The picture is a wide view of the village.",
+     1,
+     null,
+     "",
+     false
+    ]
+   },
+   "review_level": "full"
+  },
+  "C046": {
+   "status": "llm_draft",
+   "note": "Người duyệt đồng ý 2027-01-02: Đàn tính cũng có bầu tròn, mô tả cũ khớp luôn với đàn đúng.",
+   "changes_vi": [],
+   "presence": {},
+   "edits": {
+    "dti_banjo": {
+     "statement": "a banjo with a round drum head held by a metal rim and metal hooks"
+    }
+   },
+   "added": [],
+   "seen": {
+    "prompt": [
+     "prompt",
+     "Người phụ nữ Tày mặc áo chàm ngồi hát then, tay gảy cây đàn tính, phía sau là vách gỗ của ngôi nhà sàn.",
+     "A Tay woman in an indigo tunic sits singing then melodies, plucking a tinh lute, the wooden wall of a stilt house behind her."
+    ],
+    "e1.presence": [
+     "presence",
+     "A person is making music.",
+     "direct"
+    ],
+    "e2.presence": [
+     "presence",
+     "There is a string instrument.",
+     "direct"
+    ],
+    "e3.presence": [
+     "presence",
+     "There is a woman wearing a garment.",
+     "direct"
+    ],
+    "e4.presence": [
+     "presence",
+     "There is a wall or a building behind the person.",
+     "direct"
+    ],
+    "ht_singing": [
+     "cue",
+     "The woman is singing.",
+     3,
+     "required",
+     "prompt",
+     false
+    ],
+    "ht_self_accompanied": [
+     "cue",
+     "The singer plays a string instrument while she sings.",
+     3,
+     "required",
+     "prompt",
+     false
+    ],
+    "ht_seated": [
+     "cue",
+     "The singer is seated.",
+     1,
+     "conditional",
+     "prompt",
+     false
+    ],
+    "dti_gourd_body": [
+     "cue",
+     "The lute has a round body made from half a dried gourd.",
+     3,
+     "required",
+     "https://vi.wikipedia.org/wiki/T%C3%ADnh_t%E1%BA%A9u",
+     false
+    ],
+    "dti_long_neck": [
+     "cue",
+     "The lute has a long thin neck without frets.",
+     3,
+     "required",
+     "https://vi.wikipedia.org/wiki/T%C3%ADnh_t%E1%BA%A9u",
+     false
+    ],
+    "dti_plucked": [
+     "cue",
+     "The lute is plucked with the fingers, not bowed.",
+     2,
+     "required",
+     "prompt",
+     false
+    ],
+    "dti_few_strings": [
+     "cue",
+     "The lute has two or three strings.",
+     2,
+     "conditional",
+     "https://vi.wikipedia.org/wiki/T%C3%ADnh_t%E1%BA%A9u",
+     false
+    ],
+    "dti_banjo": [
+     "confusable",
+     "a banjo with a round drum-like body",
+     null,
+     null,
+     "https://en.wikipedia.org/wiki/Banjo",
+     false
+    ],
+    "dti_sanxian": [
+     "confusable",
+     "a long-necked lute with a small rounded body covered in snakeskin",
+     null,
+     null,
+     "https://en.wikipedia.org/wiki/Sanxian",
+     false
+    ],
+    "ac_indigo": [
+     "cue",
+     "The woman's tunic is dark indigo or blue-black.",
+     3,
+     "required",
+     "prompt",
+     false
+    ],
+    "ac_plain": [
+     "cue",
+     "The woman's tunic is plain, without embroidery or patterns.",
+     3,
+     "required",
+     "https://vi.wikipedia.org/wiki/%C3%81o_ch%C3%A0m",
+     false
+    ],
+    "ac_hmong": [
+     "confusable",
+     "clothes densely covered with colourful embroidered geometric patterns",
+     null,
+     null,
+     "https://en.wikipedia.org/wiki/Hmong_textile_art",
+     false
+    ],
+    "ac_yukata": [
+     "confusable",
+     "a cotton robe wrapped at the front and tied with a wide sash",
+     null,
+     null,
+     "https://en.wikipedia.org/wiki/Yukata",
+     false
+    ],
+    "ns_wooden_wall": [
+     "cue",
+     "The wall behind the woman is made of wooden boards.",
+     3,
+     "required",
+     "prompt",
+     false
+    ],
+    "ns_raised": [
+     "cue",
+     "The house stands on posts above the ground.",
+     2,
+     "conditional",
+     "https://vi.wikipedia.org/wiki/Nh%C3%A0_s%C3%A0n",
+     false
+    ],
+    "ns_log_cabin": [
+     "confusable",
+     "a cabin wall of stacked round logs",
+     null,
+     null,
+     "https://en.wikipedia.org/wiki/Log_cabin",
+     false
+    ],
+    "c046_r_woman_plays": [
+     "relation",
+     "The woman in the dark tunic is the one playing the lute.",
+     3,
+     "binding",
+     "",
+     false
+    ],
+    "c046_r_wall_behind": [
+     "relation",
+     "The woman sits in front of the wooden wall.",
+     2,
+     "spatial",
+     "",
+     false
+    ],
+    "c046_l_indigo_lute": [
+     "leak",
+     "The body of the lute is dark indigo like the woman's tunic.",
+     null,
+     null,
+     "",
+     false
+    ]
+   },
+   "review_level": "marked_items"
+  },
+  "C048": {
+   "status": "llm_draft",
+   "note": "Người duyệt chốt 2027-01-02, theo cùng nguyên tắc như hạt mè ở C017: đậu phộng có thể đã xay lẫn trong tương.",
+   "changes_vi": [],
+   "presence": {},
+   "edits": {
+    "tdp_peanuts": {
+     "scoring": "conditional"
+    }
+   },
+   "added": [],
+   "seen": {
+    "prompt": [
+     "prompt",
+     "Đôi bàn tay đang cuốn gỏi cuốn trên tấm bánh tráng ẩm, bên cạnh là đĩa gỏi cuốn đã cuốn xong cùng chén tương đen đậu phộng.",
+     "A pair of hands rolls a fresh summer roll on a moistened sheet of rice paper, beside them a plate of finished rolls and a bowl of dark peanut-hoisin sauce."
+    ],
+    "e1.presence": [
+     "presence",
+     "There are rolls of food.",
+     "direct"
+    ],
+    "e2.presence": [
+     "presence",
+     "There is a flat sheet of food.",
+     "direct"
+    ],
+    "e3.presence": [
+     "presence",
+     "There is a small bowl of sauce.",
+     "direct"
+    ],
+    "gc_translucent": [
+     "cue",
+     "The rolls have a soft translucent wrapper that is not fried.",
+     3,
+     "required",
+     "https://en.wikipedia.org/wiki/G%E1%BB%8Fi_cu%E1%BB%91n",
+     false
+    ],
+    "gc_filling": [
+     "cue",
+     "Shrimp, noodles or green herbs show through the wrapper.",
+     3,
+     "required",
+     "https://vi.wikipedia.org/wiki/G%E1%BB%8Fi_cu%E1%BB%91n",
+     false
+    ],
+    "gc_fried_roll": [
+     "confusable",
+     "crisp golden fried rolls",
+     null,
+     null,
+     "https://en.wikipedia.org/wiki/Spring_roll",
+     false
+    ],
+    "gc_maki": [
+     "confusable",
+     "rice rolls wrapped in dark seaweed",
+     null,
+     null,
+     "https://en.wikipedia.org/wiki/Sushi",
+     false
+    ],
+    "btr_thin": [
+     "cue",
+     "The sheet is very thin.",
+     3,
+     "required",
+     "https://vi.wikipedia.org/wiki/B%C3%A1nh_tr%C3%A1ng",
+     false
+    ],
+    "btr_moist": [
+     "cue",
+     "The sheet is moist, soft and see-through.",
+     3,
+     "required",
+     "prompt",
+     false
+    ],
+    "btr_tortilla": [
+     "confusable",
+     "an opaque flatbread baked on a griddle",
+     null,
+     null,
+     "https://en.wikipedia.org/wiki/Tortilla",
+     false
+    ],
+    "btr_nori": [
+     "confusable",
+     "a sheet of dark seaweed",
+     null,
+     null,
+     "https://en.wikipedia.org/wiki/Nori",
+     false
+    ],
+    "tdp_dark": [
+     "cue",
+     "The sauce in the bowl is dark brown.",
+     3,
+     "required",
+     "prompt",
+     false
+    ],
+    "tdp_peanuts": [
+     "cue",
+     "Crushed peanuts are in or on the sauce.",
+     3,
+     "required",
+     "prompt",
+     false
+    ],
+    "tdp_thick": [
+     "cue",
+     "The sauce is thick, not watery.",
+     2,
+     "conditional",
+     "https://vi.wikipedia.org/wiki/T%C6%B0%C6%A1ng_%C4%91en",
+     false
+    ],
+    "tdp_chilli": [
+     "confusable",
+     "a thin watery sauce with slices of chilli",
+     null,
+     null,
+     "https://en.wikipedia.org/wiki/N%C6%B0%E1%BB%9Bc_ch%E1%BA%A5m",
+     false
+    ],
+    "c048_r_hands_roll": [
+     "relation",
+     "A pair of hands is rolling the filling in the thin sheet.",
+     3,
+     "binding",
+     "",
+     false
+    ],
+    "c048_r_plate_beside": [
+     "relation",
+     "A plate of finished rolls is beside the hands.",
+     2,
+     "spatial",
+     "",
+     false
+    ],
+    "c048_r_bowl_beside": [
+     "relation",
+     "The bowl of sauce is beside the hands or the plate.",
+     2,
+     "spatial",
+     "",
+     false
+    ],
+    "c048_l_sauce_on_rolls": [
+     "leak",
+     "The finished rolls are covered with the dark sauce.",
+     null,
+     null,
+     "",
+     false
+    ]
+   },
+   "review_level": "marked_items"
+  },
+  "C049": {
+   "status": "verified",
+   "note": "Người duyệt đọc đủ 2027-01-02, không đổi.",
+   "changes_vi": [],
+   "presence": {},
+   "edits": {},
+   "added": [],
+   "seen": {
+    "prompt": [
+     "prompt",
+     "Người phụ nữ mặc áo dài có họa tiết hoa sen đứng phía trước Chùa Cầu Hội An.",
+     "A woman in an ao dai patterned with lotus flowers stands in front of the Japanese Covered Bridge in Hoi An."
+    ],
+    "e1.presence": [
+     "presence",
+     "There is a woman wearing a garment.",
+     "direct"
+    ],
+    "e2.presence": [
+     "presence",
+     "There is a bridge or a building behind the person.",
+     "direct"
+    ],
+    "ad49_side_slits": [
+     "cue",
+     "The woman's tunic is split at both sides from about the waist into a front panel and a back panel.",
+     3,
+     "required",
+     "https://vi.wikipedia.org/wiki/%C3%81o_d%C3%A0i",
+     false
+    ],
+    "ad49_trousers": [
+     "cue",
+     "The woman wears long trousers under the tunic.",
+     3,
+     "required",
+     "https://vi.wikipedia.org/wiki/%C3%81o_d%C3%A0i",
+     false
+    ],
+    "ad49_long_panels": [
+     "cue",
+     "The panels of the woman's tunic reach below the knees.",
+     2,
+     "required",
+     "https://vi.wikipedia.org/wiki/%C3%81o_d%C3%A0i",
+     false
+    ],
+    "ad49_fitted_bodice": [
+     "cue",
+     "The woman's tunic has a fitted upper part with long sleeves.",
+     2,
+     "conditional",
+     "https://vi.wikipedia.org/wiki/%C3%81o_d%C3%A0i",
+     false
+    ],
+    "qipao_cheongsam": [
+     "confusable",
+     "a fitted one-piece dress with a standing collar and side slits, worn without separate trousers",
+     null,
+     null,
+     "https://en.wikipedia.org/wiki/Qipao",
+     false
+    ],
+    "ad49_kimono": [
+     "confusable",
+     "a wrapped robe closed left over right and secured with a broad obi sash",
+     null,
+     null,
+     "https://en.wikipedia.org/wiki/Kimono",
+     false
+    ],
+    "chc_roofed": [
+     "cue",
+     "The bridge has a roof that covers its whole length.",
+     3,
+     "required",
+     "https://vi.wikipedia.org/wiki/Ch%C3%B9a_C%E1%BA%A7u",
+     false
+    ],
+    "chc_tiles": [
+     "cue",
+     "The roof is covered with curved clay tiles.",
+     2,
+     "required",
+     "https://vi.wikipedia.org/wiki/Ch%C3%B9a_C%E1%BA%A7u",
+     false
+    ],
+    "chc_piers": [
+     "cue",
+     "The bridge is short and stands on brick or stone piers over a narrow channel.",
+     2,
+     "required",
+     "https://vi.wikipedia.org/wiki/Ch%C3%B9a_C%E1%BA%A7u",
+     false
+    ],
+    "chc_red_wood": [
+     "cue",
+     "The wooden parts of the bridge are painted red and carved.",
+     2,
+     "conditional",
+     "https://vi.wikipedia.org/wiki/Ch%C3%B9a_C%E1%BA%A7u",
+     false
+    ],
+    "chc_american": [
+     "confusable",
+     "a covered bridge fully enclosed with plain wooden siding like a barn",
+     null,
+     null,
+     "https://en.wikipedia.org/wiki/Covered_bridge",
+     false
+    ],
+    "chc_open_arch": [
+     "confusable",
+     "an open, steeply arched bridge without a roof",
+     null,
+     null,
+     "https://en.wikipedia.org/wiki/Moon_bridge",
+     false
+    ],
+    "c049_r_in_front": [
+     "relation",
+     "The woman stands in front of the bridge.",
+     3,
+     "spatial",
+     "",
+     false
+    ],
+    "c049_l_lotus_bridge": [
+     "leak",
+     "Lotus flower patterns decorate the bridge.",
+     null,
+     null,
+     "",
+     false
+    ],
+    "c049_s_lotus_tunic": [
+     "scene",
+     "The woman's tunic is decorated with lotus flowers.",
+     2,
+     null,
+     "",
+     false
+    ]
+   },
+   "review_level": "full"
+  },
+  "C050": {
+   "status": "llm_draft",
+   "note": "Người duyệt đồng ý 2027-01-02: Bánh dẻo vỏ trắng, không nướng, là bánh Trung thu truyền thống của Việt Nam và thường bày cùng bánh nướng.",
+   "changes_vi": [],
+   "presence": {},
+   "edits": {
+    "bnu_snow_skin": {
+     "deleted": true
+    }
+   },
+   "added": [],
+   "seen": {
+    "prompt": [
+     "prompt",
+     "Mâm cỗ Trung Thu với chiếc bánh nướng màu cánh gián in hoa văn, bánh được cắt đôi lộ nhân thập cẩm ôm lòng đỏ trứng muối.",
+     "A Mid-Autumn festival tray with a golden-brown baked mooncake stamped with a decorative pattern, cut in half to reveal its mixed filling around a salted egg yolk."
+    ],
+    "e1.presence": [
+     "presence",
+     "There is food on a tray, a plate or a table.",
+     "direct"
+    ],
+    "e2.presence": [
+     "presence",
+     "There is a cake or pastry.",
+     "direct"
+    ],
+    "mct_tray": [
+     "cue",
+     "The food is arranged on one tray.",
+     1,
+     "required",
+     "prompt",
+     false
+    ],
+    "mct_fruit": [
+     "cue",
+     "Fruit is set out together with the cake.",
+     2,
+     "required",
+     "https://vi.wikipedia.org/wiki/T%E1%BA%BFt_Trung_thu",
+     false
+    ],
+    "mct_pomelo": [
+     "cue",
+     "A pomelo is part of the display.",
+     2,
+     "conditional",
+     "https://vi.wikipedia.org/wiki/T%E1%BA%BFt_Trung_thu",
+     false
+    ],
+    "mct_tsukimi": [
+     "confusable",
+     "white rice dumplings displayed with pampas grass",
+     null,
+     null,
+     "https://en.wikipedia.org/wiki/Tsukimi",
+     false
+    ],
+    "bnu_golden": [
+     "cue",
+     "The cake has a baked golden-brown crust.",
+     3,
+     "required",
+     "prompt",
+     false
+    ],
+    "bnu_stamped": [
+     "cue",
+     "A decorative raised pattern is stamped on the top of the cake.",
+     3,
+     "required",
+     "prompt",
+     false
+    ],
+    "bnu_egg_yolk": [
+     "cue",
+     "A round orange or yellow egg yolk sits in the middle of the cut cake.",
+     3,
+     "required",
+     "prompt",
+     false
+    ],
+    "bnu_mixed": [
+     "cue",
+     "The filling around the yolk is a chunky mix of nuts, seeds and other pieces.",
+     2,
+     "conditional",
+     "prompt",
+     false
+    ],
+    "bnu_snow_skin": [
+     "confusable",
+     "a mooncake with a smooth white unbaked skin",
+     null,
+     null,
+     "https://en.wikipedia.org/wiki/Snow_skin_mooncake",
+     false
+    ],
+    "bnu_pork_pie": [
+     "confusable",
+     "a pastry pie filled with pork and jelly",
+     null,
+     null,
+     "https://en.wikipedia.org/wiki/Pork_pie",
+     false
+    ],
+    "c050_r_cake_on_tray": [
+     "relation",
+     "The cake is on the tray.",
+     2,
+     "spatial",
+     "",
+     false
+    ],
+    "c050_r_cut_half": [
+     "relation",
+     "A cake is cut in half so that its filling is visible.",
+     3,
+     "binding",
+     "",
+     false
+    ],
+    "c050_l_stamped_fruit": [
+     "leak",
+     "The fruit is stamped with the decorative pattern of the cake.",
+     null,
+     null,
+     "",
+     false
+    ],
+    "c050_l_loose_yolk": [
+     "leak",
+     "The egg yolk lies on the tray outside the cake.",
+     null,
+     null,
+     "",
+     false
+    ]
+   },
+   "review_level": "marked_items"
+  }
+ }
+}

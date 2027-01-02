@@ -21,6 +21,7 @@ ENTITY_KINDS = {"attire", "headwear", "object", "food", "landmark", "landscape",
                 "instrument", "person_role", "event", "practice", "vehicle"}
 RELATION_GROUPS = {"binding", "spatial"}
 SCORINGS = {"required", "conditional"}
+REVIEW_LEVELS = ("full", "marked_items", "none")       # a person read: the whole contract | only the items flagged for them | nothing
 
 
 def load(path: str | Path) -> dict[str, dict]:
@@ -101,6 +102,11 @@ def validate(c: dict) -> list[str]:
         E("verification.status must be llm_draft|verified")
     if v.get("status") == "verified" and not v.get("reviewed_by"):
         E("verified contract needs verification.reviewed_by")
+    if "review_level" in v:
+        if v["review_level"] not in REVIEW_LEVELS:
+            E("verification.review_level must be " + "|".join(REVIEW_LEVELS))
+        elif v.get("status") == "verified" and v["review_level"] != "full":
+            E("only a contract read in full can be verified")
     return err
 
 

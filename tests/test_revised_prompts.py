@@ -45,7 +45,7 @@ def test_draft_contracts():
 
 def test_stale_expansions_are_refused(tmp_path):
     ct = ROOT / "data/culture_trip"
-    pending = [p for p in ("C008", "C019") if J(f"data/culture_trip/{p}.json").get("status") == "pending_rerun"]
+    pending = [p for p in ("C006", "C008", "C019") if J(f"data/culture_trip/{p}.json").get("status") == "pending_rerun"]
     assert staged.stale_expansions(PROMPTS, list(PROMPTS), ct) == pending
     simple = load_prompts(ROOT / "data/prompts_simple.json"); assert staged.stale_expansions(simple, list(simple), ct) == []
     (tmp_path / "C001.json").write_text(json.dumps({"prompt_en": "Another wording.", "refined_prompt": "Another wording. More."}), encoding="utf-8")

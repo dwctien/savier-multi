@@ -440,16 +440,14 @@
        "statement": "A small two-headed drum stands in front of the seated man.",
        "importance": 3,
        "scoring": "required",
-       "source": "https://vi.wikipedia.org/wiki/Tr%E1%BB%91ng_%C4%91%E1%BA%BF",
-       "source_unverified": true
+       "source": "https://en.wikipedia.org/wiki/Tr%E1%BB%91ng_ch%E1%BA%A7u"
       },
       {
        "id": "tc_stick",
        "statement": "The seated man holds a slender drumstick.",
        "importance": 2,
        "scoring": "required",
-       "source": "https://vi.wikipedia.org/wiki/Ca_tr%C3%B9",
-       "source_unverified": true
+       "source": "https://en.wikipedia.org/wiki/Tr%E1%BB%91ng_ch%E1%BA%A7u"
       }
      ],
      "confusables": [
@@ -532,7 +530,8 @@
     "notes_vi": [
      "Lấy từ contract C019 đã duyệt của câu cũ. Bỏ áo dài the, khăn vấn và hai quan hệ gán chúng cho đào nương.",
      "Leak c019_l_woman_lute không còn phụ thuộc áo dài the, chỉ còn phụ thuộc đàn đáy.",
-     "Hộp đàn hình thang và hai cue trống chầu vẫn chưa có nguồn xác nhận (source_unverified), như bản cũ."
+     "Hai cue trống chầu lấy nguồn từ trang en.wikipedia 'Trống chầu': 'a small double-headed drum, beaten with a long wooden stick' (người duyệt chốt 2027-01-02). Trang không nói trống đặt trước mặt người đánh.",
+     "Hộp đàn hình thang: trong bản nháp vẫn ghi chưa có nguồn; người duyệt đã đối chiếu trang Đàn đáy, xem file review."
     ],
     "changes_vi": []
    }
